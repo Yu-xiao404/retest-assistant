@@ -1,6 +1,6 @@
 # 异常复测漏项助手 · 低压双通道对照板
 
-依据 [12 月 21 日更新的接手卡](https://docs.google.com/document/d/1XvdOGF9JgYHySxKdkbF0nvo_jE5KTKSEFoprph6wckg/edit)。立项已通过。用户确认新立项仅有接手卡，本目录为项目首个 Git 仓库。仅使用虚构交接与模拟件，不接产线，不判断根因或放行。硬件参数待定。
+依据 [12 月 21 日更新的接手卡](https://docs.google.com/document/d/1XvdOGF9JgYHySxKdkbF0nvo_jE5KTKSEFoprph6wckg/edit)。立项已通过。用户确认新立项仅有接手卡，本目录为项目首个 Git 仓库。仅使用虚构交接与模拟件，不接产线，不判断根因或放行。硬件 R1 已完成工程验证，尚未实测。
 
 两项独立对照为同件换至已核正常通道、已知正常参考件走原通道。缺哪项只提示哪项。身份含糊先追问，同向或冲突保持未隔离。
 
@@ -11,7 +11,7 @@
 - 案例 01–03 逐字取自接手卡，04–05 为虚构路径与样件分流示例。输入可用 A/B 互换、S 加数字编号，结果须明示正常或偏高。可附括号读数，支持 Ω、kΩ、MΩ、V、mV，不做数值判级。未能完整识别的记录先人工复核。页面修改输入会清除旧结论。
 - 两项都缺时约定先做同件换通道。两项同向或记录不一致时均不判单因。下一阶段若接入模型，只允许提取带原文的字段，分流仍由同一规则执行。
 - 在仓库根目录执行 `node test.cjs` 验证规则。已用 Node 24 运行，输出在 evidence/rules.txt。可选用 Python 3、Playwright 和 /usr/bin/chromium 执行 `python validation/build.py`，以 375 像素宽离线渲染页面、验证题卡并重新生成 PDF 与 questions.csv。打印需中文字体。
-- hardware/README.md 记录测点需求和工程验收条件。测点试验工程已重开验证。正式电路、DRC、制造包、打样、实测与参赛交付均未完成。提交作品前需公开 GitHub 源码并提供中文复现与真实演示。
+- [硬件 R1](hardware/r1/README.md) 包含已验证的工程、DRC、Gerber 和装配手册。未下单，未实测。提交作品前需公开 GitHub 源码并提供中文复现与真实演示。
 
 ## 第一轮文字盲题 v1.0
 

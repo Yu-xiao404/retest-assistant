@@ -2,7 +2,7 @@
   "ok": true,
   "input": {
     "kind": "file",
-    "bytes": 118985,
+    "bytes": 119013,
     "records": 401,
     "bom": false,
     "crlf": false,
@@ -147,7 +147,7 @@
       "docType": "PCB",
       "recordIndex": 86,
       "fileLine": 87,
-      "offset": 27629,
+      "offset": 27657,
       "type": "META",
       "id": "META"
     }

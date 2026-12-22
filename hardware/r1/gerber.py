@@ -42,7 +42,7 @@ for l in drill.splitlines():
         holes[pt]=size
 assert holes.keys()==top.keys()
 for pt,p in expected.items():
-    assert holes[pt]==(.9144 if p.startswith('R') else 1.016)
+    assert holes[pt]==(.9144 if p.startswith('R') else 1.1 if p.startswith('JP') else 1.016)
     assert top[pt]==(3.683 if p[0] in 'AB' else 1.905)
 outline=layer('GKO')[1]
 assert [a for a,b,w in outline]==[(0,0),(0,40.64),(66.04,40.64),(66.04,0)]

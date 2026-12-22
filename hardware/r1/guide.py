@@ -32,7 +32,7 @@ section:last-of-type td{padding:1mm 2mm}section:last-of-type h2{margin-top:3mm}<
 </section>
 <section><header>异常复测漏项助手　 /　 硬件 R1 <span>02　台架验收 · 主持人保管</span></header>
 <h1>先核基线，再做交叉对照</h1>
-<p>两路均短接，先记录表笔短接值，再用同一参考件轮流确认 A、B 基线。每种状态独立插拔三次，保留原始读数。异常范围重叠、开路或读数不稳时停止盲测。</p>
+<p>两路均短接，先记录表笔短接值，再用同一参考件轮流确认 A、B 基线。每种状态独立插拔三次，保留原始读数。两种单异常初读重叠符合预期。正常与偏高分不清、带件开路或换路读数不稳才停测。</p>
 <h2>已知正常的另一通道始终保持短接</h2>
 <table><tr><th>注入状态</th><th>原路跳线</th><th>原测</th><th>① 同件换路</th><th>② 参考件回原路</th></tr>
 <tr><td>正常基线</td><td>短接</td><td>100 Ω</td><td>100 Ω</td><td>100 Ω</td></tr>
@@ -42,8 +42,8 @@ section:last-of-type td{padding:1mm 2mm}section:last-of-type h2{margin-top:3mm}<
 <small>表内全部为理论标称值。接触电阻、表笔、器件容差和仪表精度均会影响实测。</small>
 <h2>对照时保持跳线位置不变</h2>
 <p>① 正常、② 偏高，优先核查原路径。① 偏高、② 正常，优先核查样件。两项同向则未隔离。缺一项只补该项，身份不明先追问。首答须引用原文。</p>
-<p>主持人遮住电阻色环、跳线和答案。两组使用相同信息，同一人不重复拿同一道题。原始读数从接题界面分开保存，防止用绝对值猜注入状态。</p>
-<div class=grid><div><b>打样前核对插头和孔距</b><p>右图按 1∶1 设置。打印选实际大小，先确认下方标尺长度。排针与母座孔径 1.016 mm，需按实物焊脚与制板公差复核。</p>
+<p>主持人遮住电阻色环、跳线和答案。两组均看相同的仪表原数、单位、基线、判级和交班原文。每人用两种工具都做 A、B 题，题目不重复。</p>
+<div class=grid><div><b>打样前核对插头和孔距</b><p>右图按 1∶1 设置。打印选实际大小，先确认下方标尺长度。JP 孔 1.100 mm，J 孔 1.016 mm。按 FIT.md 筛选焊尾并试插，尚未放行。</p>
 <div style="width:50mm;border-bottom:1pt solid #17373a;text-align:center">50 mm</div></div><div style="flex:0 0 66.04mm">BOARD</div></div>
 <aside>进入纸卡对照前，交换 A/B 重复验收。所有试验数据单独记录，不能用本页标称值代填。</aside></section>
 <section><header>异常复测漏项助手　 /　 硬件 R1 <span>03　原理图与首件记录</span></header>

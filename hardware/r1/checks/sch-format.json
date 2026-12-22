@@ -2,7 +2,7 @@
   "ok": true,
   "input": {
     "kind": "file",
-    "bytes": 81285,
+    "bytes": 81313,
     "records": 232,
     "bom": false,
     "crlf": false,
@@ -147,7 +147,7 @@
       "docType": "SCH_PAGE",
       "recordIndex": 90,
       "fileLine": 91,
-      "offset": 28015,
+      "offset": 28043,
       "type": "META",
       "id": "META"
     }

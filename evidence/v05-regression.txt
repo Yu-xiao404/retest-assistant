@@ -1,0 +1,15 @@
++ node test.cjs
+1 请补测 S01 → 已核正常的 B 通道。
+2 两项对照已齐，结果均为偏高。仍未隔离，停止复测，保留两笔记录，不判单一原因。
+3 未隔离。先问换的是哪件、在哪条通道测的？请核对原件编号、原通道及结果。
+4 优先核查原通道 B 的测量路径。
+5 优先核查待测件 S03。
+104 项软件用例通过，含原 62 项
++ python -B validation/test_schedule.py
+200 个模拟排程序号 × 2 轮，每人每轮每工具 A3/B3，各类别 A1/B1。配对反转、展示隔离、空题库和重复题拦截通过。实测与评分均 0 行。
++ python hardware/r1/verify.py
+10 components, 16 pins, 6 networks, 2 isolated paths. DRC reports and file checks passed.
++ python hardware/r1/gerber.py
+66.04 x 40.64 mm | plated holes 16 | copper and mask centers aligned | 14 tracks match source
++ python validation/build.py
+离线页面通过 12 张题卡、5 个示例及清空测试

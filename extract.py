@@ -80,5 +80,6 @@ if __name__=='__main__':
     model=load_model(sys.argv[1]) if len(sys.argv)>1 else None
     if model is None:
         HOST='127.0.0.1:8764'
-    print('http://'+HOST,flush=True)
-    HTTPServer(('127.0.0.1',int(HOST.split(':')[1])),Handler).serve_forever()
+    with HTTPServer(('127.0.0.1',int(HOST.split(':')[1])),Handler) as server:
+        print('http://'+HOST,flush=True)
+        server.serve_forever()

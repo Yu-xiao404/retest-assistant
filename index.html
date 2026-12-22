@@ -80,7 +80,7 @@ function assess(raw,bands={},fields=null) {
     const x=rows[0].text.match(swap),y=rows[1]?.text.match(missing);
     if(rows.length===2 && x && y && x[1]!==y[1] && rows.every(r=>!r.value)){
       if(!record(0,'同件',x[1],x[2],false)||!record(1,'参考件',y[1],'待测',false))return mismatch();
-      return reply('ref',remind(y[1])+'原始异常、件号及 '+x[1]+' 通道资格待核，暂不分流。');
+      return reply('ref','先核实原始异常、件号及 '+x[1]+' 通道资格。记录提示缺已知正常参考件 → '+y[1]+'，暂不分流。');
     }
     return ask();
   }
@@ -94,7 +94,7 @@ function assess(raw,bands={},fields=null) {
       const key=gap?'ref':'cross';
       if((gap && gap[1]!==origin)||pending.has(key)||seen[key])return hold();
       pending.add(key);
-      if(!record(i,gap?'参考件':id,gap?origin:other,'待测',false))return mismatch();
+      if(!record(i,gap?'参考件':id,gap?origin:other,'待测',!gap))return mismatch();
       continue;
     }
     const ref=text.match(/^已知正常参考件在([AB])通道(?:测量)?(?:也)?(偏高|正常)$/);
@@ -144,7 +144,8 @@ function assess(raw,bands={},fields=null) {
     return reply('cross',next+(seen.ref?'':'参考件对照也未见记录，完成后再核对。'),
       known?{channel:other,item:id}:null);
   }
-  if(!seen.ref)return reply('ref',remind(origin)+(seen.cross.qualified?'':'请核实 '+other+' 通道资格，暂不分流。'),
+  if(!seen.ref)return reply('ref',seen.cross.qualified?remind(origin):
+    '先核实 '+other+' 通道资格。未见已知正常参考件 → '+origin+' 的记录，暂不分流。',
     seen.cross.qualified?{channel:origin,item:'已知正常参考件'}:null);
   if(!seen.cross.qualified)return hold('换路通道资格未核实。');
   if(numeric.length && (numeric.length!==3||!bands.A||!bands.B))
@@ -205,7 +206,7 @@ async function show(r){
   el('result').dataset.hold=['ask','hold','same'].includes(r.code);
   el('answer').textContent=r.action;
   el('basis').textContent=[r.evidence,...r.observations.map(o=>
-    '「'+o.quote+'」 → '+[o.id,o.channel,o.result,o.value,o.qualified?'':'资格待核'].filter(Boolean).join(' · ')),
+    '「'+o.quote+'」 → '+[o.id,o.channel,o.result,o.value,o.qualified?'':o.result==='待测'?'':'资格待核'].filter(Boolean).join(' · ')),
     ...(r.fields||[]).map(f=>'模型「'+f.quote+'」 → '+f.field)].join('\n');
 }
 function check(){invalidate();show(assess(note.value,bands()))}

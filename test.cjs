@@ -72,4 +72,6 @@ for(const [a,b] of [['A','B'],['B','A']]){
   run(raw.replace('已核正常的',''),'hold',{},fields);
   run(raw,'hold',{},fields.with(1,{...fields[1],field:'待测件'+b+'偏高'}));
 }
+assert.equal(run(mixed,'hold',demo).observations[1].value,'100mV');
+run('S01在A通道偏高，只缺参考件回A','hold');
 console.log(count,'项软件用例通过，含原 62 项');

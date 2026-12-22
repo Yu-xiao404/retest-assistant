@@ -65,7 +65,6 @@ function assess(raw,bands={},fields=null) {
   }
   const rows=lines.map(parse);
   if(!rows.length)return ask();
-  if(rows.some(r=>r.unit && r.unit!=='Ω'))return hold('单位不一致或非 Ω。请核对仪表档位与原始读数。');
   function record(i,id,channel,result,qualified=true){
     const {value,quote}=rows[i];
     const field=(id.includes('参考件')?'参考件':'待测件')+channel+result;
@@ -123,6 +122,8 @@ function assess(raw,bands={},fields=null) {
     if(!record(i,key==='ref'?'已知正常参考件':id,channel,result,qualified))return mismatch();
     seen[key]={result,qualified};
   }
+  if(rows.some(r=>r.unit && r.unit!=='Ω'))return hold('单位不一致或非 Ω。请核对仪表档位与原始读数。');
+  if(pending.has('ref')&&!seen.cross)return hold('仅缺参考件的描述与同件换路记录不符。');
   const measured=observations.filter(o=>o.result!=='待测');
   const numeric=measured.filter(o=>o.value);
   for(const o of numeric){

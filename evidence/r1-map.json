@@ -1,0 +1,251 @@
+{
+  "project": "Retest-AB-R1",
+  "revision": "R1",
+  "projectId": "d56a23b36b5cf89d3f0108615a4b1f437ec12b6c9bfeece76e920051150d4793",
+  "source": "hardware/r1",
+  "commit": "62a3e33ed7b09de475f5234f64351951b8582c7a",
+  "sha256": {
+    "checks/files.json": "35d4c8d04d95bb12477a5e5d087562b1a096fbddb67995986495ea8d9d05bd37",
+    "checks/pcb-net.json": "2df97c883adeb047c2175fd29b5abc0a3dc66743759ee29397c62df0f2e6a3d2",
+    "checks/sch-net.json": "0144bc49eb3dc29c3aa5d7bf38d7b30f7186310cd9a1c83f92052f86c3f1237a",
+    "checks/placement.json": "c6c840aa5183689a0d230414d568c67bb8b8c77b55189c317e7263da6cd5bc61",
+    "Retest-AB-R1/eprj3-intro.md": "562c143f175d6d8f86f9566f28444a5154caa9d4c01ee4d57eea092910486c5f",
+    "Retest-AB-R1/Retest-AB-R1.eprj3": "aca0e11875ecb5cd91968c2f4dfeeae7cd688d2248ac716cabd2ee7e59e9a406",
+    "Retest-AB-R1/pcb/PCB1.epcb2": "c7c47a629c70bb0e5af31d3a648f0641f129bf71a6302d421f2962ff3f9cef5c",
+    "Retest-AB-R1/panel/Panel1.epan2": "cdb66d20c2b610bfc75dd876785ba9d9d8451b4a4fb5c04ab9974c2febc71c13",
+    "Retest-AB-R1/sch/Schematic1/P1.esch2": "23fe79f9f97578d425b7349742dcfd0d6ac7907dcb15c02d2b73669ae14e3047",
+    "Retest-AB-R1/sch/Schematic1/Schematic1.ecfg": "b34403e794c5b8ff09ae3ce0413982e8e6a86cabec12fea261cfe58f0f89911a"
+  },
+  "channels": {
+    "A": {
+      "nets": {
+        "A_IN": [
+          "A1.1",
+          "R1.1",
+          "JP1.1"
+        ],
+        "A_MID": [
+          "R1.2",
+          "JP1.2",
+          "J1.1"
+        ],
+        "A_OUT": [
+          "J1.2",
+          "A2.1"
+        ]
+      },
+      "probes": [
+        "A1.1",
+        "A2.1"
+      ],
+      "socket": [
+        "J1.1",
+        "J1.2"
+      ]
+    },
+    "B": {
+      "nets": {
+        "B_IN": [
+          "B1.1",
+          "R2.1",
+          "JP2.1"
+        ],
+        "B_MID": [
+          "R2.2",
+          "JP2.2",
+          "J2.1"
+        ],
+        "B_OUT": [
+          "J2.2",
+          "B2.1"
+        ]
+      },
+      "probes": [
+        "B1.1",
+        "B2.1"
+      ],
+      "socket": [
+        "J2.1",
+        "J2.2"
+      ]
+    }
+  },
+  "pins": {
+    "A1.1": {
+      "uid": "8a95b1ee6416bfe9",
+      "ref": "A1",
+      "kind": "PROBE",
+      "footprint": "a2d741dd77c7588d",
+      "net": "A_IN",
+      "xy": [
+        300,
+        1140
+      ]
+    },
+    "R1.1": {
+      "uid": "3f26097443159094",
+      "ref": "R1",
+      "kind": "100R 1%",
+      "footprint": "c5b9f9c362c36b36",
+      "net": "A_IN",
+      "xy": [
+        800,
+        1140
+      ]
+    },
+    "R1.2": {
+      "uid": "3f26097443159094",
+      "ref": "R1",
+      "kind": "100R 1%",
+      "footprint": "c5b9f9c362c36b36",
+      "net": "A_MID",
+      "xy": [
+        1200,
+        1140
+      ]
+    },
+    "JP1.1": {
+      "uid": "5568a4676011a248",
+      "ref": "JP1",
+      "kind": "BYPASS",
+      "footprint": "d8a7ace79f3dc94e",
+      "net": "A_IN",
+      "xy": [
+        950,
+        940
+      ]
+    },
+    "JP1.2": {
+      "uid": "5568a4676011a248",
+      "ref": "JP1",
+      "kind": "BYPASS",
+      "footprint": "d8a7ace79f3dc94e",
+      "net": "A_MID",
+      "xy": [
+        1050,
+        940
+      ]
+    },
+    "J1.1": {
+      "uid": "5b9ece51ee1b7239",
+      "ref": "J1",
+      "kind": "SAMPLE",
+      "footprint": "98a9388abd301cc3",
+      "net": "A_MID",
+      "xy": [
+        1650,
+        1140
+      ]
+    },
+    "J1.2": {
+      "uid": "5b9ece51ee1b7239",
+      "ref": "J1",
+      "kind": "SAMPLE",
+      "footprint": "98a9388abd301cc3",
+      "net": "A_OUT",
+      "xy": [
+        1750,
+        1140
+      ]
+    },
+    "A2.1": {
+      "uid": "d850f95170495a41",
+      "ref": "A2",
+      "kind": "PROBE",
+      "footprint": "a2d741dd77c7588d",
+      "net": "A_OUT",
+      "xy": [
+        2300,
+        1140
+      ]
+    },
+    "B1.1": {
+      "uid": "1e07947c74703467",
+      "ref": "B1",
+      "kind": "PROBE",
+      "footprint": "a2d741dd77c7588d",
+      "net": "B_IN",
+      "xy": [
+        300,
+        500
+      ]
+    },
+    "R2.1": {
+      "uid": "093fe89cd6ec7d09",
+      "ref": "R2",
+      "kind": "100R 1%",
+      "footprint": "c5b9f9c362c36b36",
+      "net": "B_IN",
+      "xy": [
+        800,
+        500
+      ]
+    },
+    "R2.2": {
+      "uid": "093fe89cd6ec7d09",
+      "ref": "R2",
+      "kind": "100R 1%",
+      "footprint": "c5b9f9c362c36b36",
+      "net": "B_MID",
+      "xy": [
+        1200,
+        500
+      ]
+    },
+    "JP2.1": {
+      "uid": "4b923269e1b74dcb",
+      "ref": "JP2",
+      "kind": "BYPASS",
+      "footprint": "d8a7ace79f3dc94e",
+      "net": "B_IN",
+      "xy": [
+        950,
+        300
+      ]
+    },
+    "JP2.2": {
+      "uid": "4b923269e1b74dcb",
+      "ref": "JP2",
+      "kind": "BYPASS",
+      "footprint": "d8a7ace79f3dc94e",
+      "net": "B_MID",
+      "xy": [
+        1050,
+        300
+      ]
+    },
+    "J2.1": {
+      "uid": "d5ea3b9a0bb3851b",
+      "ref": "J2",
+      "kind": "SAMPLE",
+      "footprint": "98a9388abd301cc3",
+      "net": "B_MID",
+      "xy": [
+        1650,
+        500
+      ]
+    },
+    "J2.2": {
+      "uid": "d5ea3b9a0bb3851b",
+      "ref": "J2",
+      "kind": "SAMPLE",
+      "footprint": "98a9388abd301cc3",
+      "net": "B_OUT",
+      "xy": [
+        1750,
+        500
+      ]
+    },
+    "B2.1": {
+      "uid": "3e70e15b7115e38f",
+      "ref": "B2",
+      "kind": "PROBE",
+      "footprint": "a2d741dd77c7588d",
+      "net": "B_OUT",
+      "xy": [
+        2300,
+        500
+      ]
+    }
+  }
+}

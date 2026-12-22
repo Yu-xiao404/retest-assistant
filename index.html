@@ -14,14 +14,15 @@ textarea{width:100%;min-height:132px;resize:vertical;margin:10px 0;color:#122e37
 button:hover{background:#ecf8f5}button.primary{background:#00685f;color:white;font-weight:bold;padding:10px 24px}
 label,b{font-weight:650}small,summary,footer{font-size:14px;color:#45636b}summary{cursor:pointer}
 details{margin-top:16px}#answer{font-size:21px;display:block;margin:4px 0 18px}#result{border-top:5px solid #00746b}
-#result[data-hold=true]{border-top-color:#bc7319}#basis{white-space:pre-wrap;overflow-wrap:anywhere;margin:6px 0}
+#result[data-hold=true]{border-top-color:#bc7319}#wiring,#basis{white-space:pre-wrap;overflow-wrap:anywhere;margin:6px 0}
 </style>
 <main>
-<header><span>双通道对照板　/　交班复核</span><span>v0.4 · 固定规则</span></header>
+<header><span>双通道对照板　/　交班复核</span><span>v0.5 · R1 离线核对</span></header>
 <h1>异常复测漏项助手</h1>
 <p>核对同件换通道、参考件走原通道两项记录。仅用于模拟件练习。</p>
 <nav id="examples"><small>虚构示例</small></nav>
 <section>
+<label>练习板版 <input id="revision" value="R1" size="5" autocomplete="off"></label><br>
 <label for="note">交班原文</label>
 <textarea id="note" maxlength="2000" placeholder="粘贴一条交班记录，或选择上方示例。"></textarea>
 <nav><button class="primary" id="check">核对下一步</button><button id="model" hidden>本机模型抽取并核对</button><button id="clear">清空</button></nav>
@@ -33,7 +34,7 @@ details{margin-top:16px}#answer{font-size:21px;display:block;margin:4px 0 18px}#
 <label>B 路 <input id="bandB" autocomplete="off"></label></details>
 <small id="mode">当前仅用离线规则。可按 README 启动本机 Qwen 抽取。</small>
 </section>
-<section id="result" hidden aria-live="polite"><small>下一步</small><b id="answer"></b><small>依据 · 交班原句</small><p id="basis"></p></section>
+<section id="result" hidden aria-live="polite"><small>下一步</small><b id="answer"></b><p id="wiring" hidden></p><small>依据 · 交班原句</small><p id="basis"></p></section>
 <footer>不保存输入，模型模式仅向本机抽取器发送原句。请勿输入公司资料。结果仅提示复测或排查顺序，不判根因或放行。</footer>
 </main>
 <script id="rules">
@@ -49,7 +50,7 @@ const splitNote = s=>s.split(/[。；;，,、\n]/).map(x=>x.trim()).filter(Boole
 function assess(raw,bands={},fields=null) {
   const lines=splitNote(raw);
   const observations=[];
-  const reply=(code,action)=>({code,action,evidence:raw||'未提供交班记录',observations,fields});
+  const reply=(code,action,target=null)=>({code,action,target,evidence:raw||'未提供交班记录',observations,fields});
   const hold=(why='请核对样件、通道、对照资格和读数。')=>reply('hold','未隔离。'+why);
   const ask=()=>reply('ask','未隔离。先问换的是哪件、在哪条通道测的？请核对原件编号、原通道及结果。');
   const mismatch=()=>hold('模型字段与原文不符或无法核实，请人工核对。');
@@ -136,13 +137,19 @@ function assess(raw,bands={},fields=null) {
     if(!(o.result==='正常'?a<=n&&n<=b:c<=n&&n<=d))
       return hold('读数与登记判级不符或落在区间外，请核查原记录。');
   }
-  if(!seen.cross)return reply('cross','请补测 '+id+' → 已核正常的 '+other+' 通道。'+
-    (seen.ref?'':'参考件对照也未见记录，完成后再核对。'));
-  if(!seen.ref)return reply('ref',remind(origin)+(seen.cross.qualified?'':'请核实 '+other+' 通道资格，暂不分流。'));
+  if(!seen.cross){
+    const known=pending.has('cross');
+    const next=known?'请补测 '+id+' → 已核正常的 '+other+' 通道。':
+      '未见 '+id+' 换路记录。先确认 '+other+' 通道是否已核正常、是否已测该件。';
+    return reply('cross',next+(seen.ref?'':'参考件对照也未见记录，完成后再核对。'),
+      known?{channel:other,item:id}:null);
+  }
+  if(!seen.ref)return reply('ref',remind(origin)+(seen.cross.qualified?'':'请核实 '+other+' 通道资格，暂不分流。'),
+    seen.cross.qualified?{channel:origin,item:'已知正常参考件'}:null);
   if(!seen.cross.qualified)return hold('换路通道资格未核实。');
   if(numeric.length && (numeric.length!==3||!bands.A||!bands.B))
     return hold('含数字的完整对照须有三笔 Ω 原数和两路已登记实测区间。');
-  if(seen.cross.result===seen.ref.result)return reply('same','两项对照已齐，结果均为'+seen.ref.result+'。仍未隔离，保留两笔记录，不判单一原因。');
+  if(seen.cross.result===seen.ref.result)return reply('same','两项对照已齐，结果均为'+seen.ref.result+'。仍未隔离，停止复测，保留两笔记录，不判单一原因。');
   return seen.cross.result==='正常'?reply('path','优先核查原通道 '+origin+' 的测量路径。'):reply('sample','优先核查待测件 '+id+'。');
 }
 </script>
@@ -159,7 +166,41 @@ function bands(){
   }
   return data;
 }
-function show(r){
+async function show(r){
+  const stamp=version;
+  let wiring='';
+  if(r.target){
+    const revision=el('revision').value.trim();
+    let reason='';
+    if(revision!=='R1')reason='板版未知或与 R1 不符';
+    else if(!['http://127.0.0.1:8764','http://127.0.0.1:8765'].includes(location.origin))
+      reason='请用 python extract.py 启动本机服务并打开其地址';
+    else try{
+      const response=await fetch('/board.json',{cache:'no-store',signal:AbortSignal.timeout(4000)});
+      if(!response.ok)throw Error();
+      const board=await response.json();
+      if(board.error)reason=board.error;
+      else if(board.revision!==revision||board.project!=='Retest-AB-R1')reason='工程板版不符';
+      else{
+        const {channel,item}=r.target;
+        const {socket,probes,nets}=board.channels[channel];
+        if(socket.length!==2||probes.length!==2||new Set([...socket,...probes]).size!==4)throw Error();
+        const [a,b]=probes.map(key=>board.pins[key].ref);
+        const path=Object.entries(nets).map(([net,keys])=>net+'  '+keys.join(' · '));
+        wiring=item+' 接 '+socket.join(' / ')+'，电阻档测 '+a+'–'+b+'（无源练习板）。\n'+
+          '工程依据 · '+board.project+' · '+board.source+'/checks/ · 离线导出\n'+
+          ['pcb-net','sch-net','placement'].map(key=>key+'.json #'+board.sha256['checks/'+key+'.json'].slice(0,12)).join(' · ')+
+          '\n'+path.join('\n')+'\n网表仅说明连接，通道资格与已测结果以交班记录为据。';
+      }
+    }catch{reason='无法核验本机工程文件'}
+    if(reason){
+      wiring='点位未知。'+reason+'。暂停接线，先核对工程。';
+      r={...r,code:'hold',action:'待核对照为 '+r.target.item+' → '+r.target.channel+' 通道。'};
+    }
+  }
+  if(stamp!==version)return;
+  el('wiring').hidden=!wiring;
+  el('wiring').textContent=wiring;
   el('result').hidden=false;
   el('result').dataset.hold=['ask','hold','same'].includes(r.code);
   el('answer').textContent=r.action;
@@ -197,7 +238,7 @@ examples.forEach((s,i)=>{
   b.onclick=()=>{note.value=s;check()};
   el('examples').append(b);
 });
-note.oninput=el('bandA').oninput=el('bandB').oninput=invalidate;
+el('revision').oninput=note.oninput=el('bandA').oninput=el('bandB').oninput=invalidate;
 el('clear').onclick=()=>{note.value=el('bandA').value=el('bandB').value='';note.oninput();note.focus()};
 el('check').onclick=check;
 </script>

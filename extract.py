@@ -4,7 +4,7 @@ import json
 import sys
 from pathlib import Path
 from http.server import BaseHTTPRequestHandler, HTTPServer
-from llama_cpp import Llama, LlamaGrammar
+from board import read_board
 
 SHA = '6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e'
 HOST = '127.0.0.1:8765'
@@ -17,6 +17,7 @@ S88在B通道偏高 → 待测件B偏高
 仅差参考件走B → 参考件B待测"""
 
 def load_model(path):
+    from llama_cpp import Llama
     h = hashlib.sha256()
     with open(path,'rb') as f:
         for chunk in iter(lambda:f.read(1048576), b''):
@@ -26,6 +27,7 @@ def load_model(path):
     return Llama(model_path=path,n_ctx=2048,n_threads=3,n_threads_batch=3,verbose=False)
 
 def extract(model, lines):
+    from llama_cpp import LlamaGrammar
     if not isinstance(lines,list) or not 1<=len(lines)<=6 or not all(
             isinstance(x,str) and 0<len(x)<=120 and '<|' not in x for x in lines):
         raise ValueError()
@@ -54,11 +56,15 @@ class Handler(BaseHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(body)
     def do_GET(self):
-        if self.path!='/' or self.headers.get('Host')!=HOST:
+        if self.headers.get('Host')!=HOST:
+            return self.send_error(404)
+        if self.path=='/board.json':
+            return self.send(json.dumps(read_board()).encode(),'application/json')
+        if self.path!='/':
             return self.send_error(404)
         self.send(Path(__file__).with_name('index.html').read_bytes(),'text/html')
     def do_POST(self):
-        if (self.path!='/extract' or self.headers.get('Host')!=HOST or
+        if (model is None or self.path!='/extract' or self.headers.get('Host')!=HOST or
             self.headers.get('Origin')!='http://'+HOST or
             self.headers.get('Content-Type')!='application/json'):
             return self.send_error(403)
@@ -71,6 +77,8 @@ class Handler(BaseHTTPRequestHandler):
         self.send(json.dumps(result).encode(),'application/json')
 
 if __name__=='__main__':
-    model=load_model(sys.argv[1])
+    model=load_model(sys.argv[1]) if len(sys.argv)>1 else None
+    if model is None:
+        HOST='127.0.0.1:8764'
     print('http://'+HOST,flush=True)
-    HTTPServer(('127.0.0.1',8765),Handler).serve_forever()
+    HTTPServer(('127.0.0.1',int(HOST.split(':')[1])),Handler).serve_forever()

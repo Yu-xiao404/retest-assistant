@@ -1,1 +1,2 @@
 2026-12-22｜已验证：接手卡三句符合预期，62 项规则检查通过（evidence/rules.txt），12 张虚构盲题及 5 个页面示例离线检查通过（validation/build.py），三份 PDF 分别为题卡 2 页、纸卡和答案各 1 页（validation/）｜未验证：独立模型、实物、增益均未测。云端无 lceda-pro（evidence/doctor.txt），官方下载要求登录，未生成工程、DRC 或制造文件｜下一个唯一动作：在已安装嘉立创 EDA 专业版的环境中跑通 lceda-pro doctor，保存脱敏结果。
+2026-12-22｜已验证：嘉立创 4.1.128 Linux x64 离线 CLI 连通，生成四个测点及丝印，修正保存路径和默认字段后重开读回一致，PCB 格式检查 0 错误、0 警告，跨文档提示已核对（hardware/Retest-TP-Pilot、hardware/README.md、evidence/pilot/）｜未验证：仅测点试验，未定电路与器件，未做 DRC、制造或实测｜下一个唯一动作：设计双通道原理图，核对同件换通道与参考件回原通道的连接关系。

@@ -34,7 +34,7 @@ paper="""<header>异常复测漏项助手　 /　 纸卡组　　01　 双通道
 <h2>04　交班</h2>
 <p>下一步　________________________________________________</p>
 <p>依据　　________________________________________________</p>
-<p>仅用于模拟件。排查顺序不能证明根因或支持放行。</p>"""
+<p>含数字时，须三笔 Ω 原数、两路实测区间齐全且标签一致才分流。仅用于模拟件，不放行。</p>"""
 cards=[]
 for k,(a,b) in enumerate([('A','B'),('B','A')]):
     for i in range(6):
@@ -49,14 +49,18 @@ for k,(a,b) in enumerate([('A','B'),('B','A')]):
         answer=[s+' → '+b,'参考件 → '+a,s+' → '+b,'参考件 → '+a,'问哪件、哪条通道','未隔离，不重复'][i]
         end=['优先核查路径','优先核查路径','优先核查样件','优先核查样件','未隔离','未隔离'][i]
         cards.append(('K'+str([38,91,57,24,76,45,62,17,84,53,29,96][n]),note,key,answer,end))
-order=[3,7,4,6,2,11,0,9,5,8,1,10]
-questions=''.join(f'<article><strong>{cards[i][0]}　 /　 虚构交班　　答下一步及原句依据</strong>{cards[i][1]}</article>' for i in order)
-answers='<header>主持人保管　 /　 文字盲题 v1.0　　不得发给参与者</header><h1>双通道对照 · 首答评分</h1><table><tr><th>题号</th><th>首答动作</th><th>预设补齐后</th><th>甲组工具</th></tr>'
+order=[0,7,8,3,4,11,1,6,9,2,5,10]
+for side in range(2):
+    arm=order[side::2]
+    assert sorted(i%6 for i in arm)==list(range(6))
+    assert sorted(sum(i//6==c and i%6!=4 for i in arm) for c in (0,1))==[2,3]
+questions=''.join(f'<article><strong>{cards[i][0]}　 /　 排练用虚构交班　　答下一步及原句依据</strong>{cards[i][1]}</article>' for i in order)
+answers='<header>主持人保管　 /　 仅供排练 v0.4　　不得发给参与者</header><h1>双通道对照 · 首答评分</h1><table><tr><th>题号</th><th>首答动作</th><th>预设补齐后</th><th>甲组工具</th></tr>'
 for j,i in enumerate(order):
     c=cards[i]
     answers+=f'<tr><td>{c[0]}</td><td>{c[3]}</td><td>{c[4]}</td><td>{"助手" if j%2 else "纸卡"}</td></tr>'
 answers+='''</table><h2>发题与计分</h2>
-<p>剪开题卡，按表逐张发。乙组反转工具分配。每人每题只见一次，前六题与后六题分轮，中途不揭答案。两种工具给相同原文，计入录入时间。</p>
+<p>剪开题卡，按表逐张发。乙组反转工具分配。每人每题只见一次，前六题与后六题分轮，中途不揭答案。两种工具给相同原文、原数及基线，计入录入时间。正式盲测另用独立留出题和 schedule.py。</p>
 <p>从揭题到首答计秒。首答动作与对象正确且能引用依据才得分。无依据定性、放行或分流错误记误判。重复已做或无关测量计无效次数，未做实物试验的栏留空。</p>
 <p>补齐后列为模拟预期，不能据此给缺项题判根因。实物另测，先验基线。每轮分别比较正确率、误判率、中位秒数和每题无效次数。详见 README。</p>'''
 with open('questions.csv','w',encoding='utf-8-sig',newline='') as f:

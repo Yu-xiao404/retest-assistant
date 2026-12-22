@@ -17,7 +17,7 @@ details{margin-top:16px}#answer{font-size:21px;display:block;margin:4px 0 18px}#
 #result[data-hold=true]{border-top-color:#bc7319}#wiring,#basis{white-space:pre-wrap;overflow-wrap:anywhere;margin:6px 0}
 </style>
 <main>
-<header><span>双通道对照板　/　交班复核</span><span>v0.5 · R1 离线核对</span></header>
+<header><span>双通道对照板　/　交班复核</span><span>v0.6 · R1 交班核对</span></header>
 <h1>异常复测漏项助手</h1>
 <p>核对同件换通道、参考件走原通道两项记录。仅用于模拟件练习。</p>
 <nav id="examples"><small>虚构示例</small></nav>
@@ -27,7 +27,7 @@ details{margin-top:16px}#answer{font-size:21px;display:block;margin:4px 0 18px}#
 <textarea id="note" maxlength="2000" placeholder="粘贴一条交班记录，或选择上方示例。"></textarea>
 <nav><button class="primary" id="check">核对下一步</button><button id="model" hidden>本机模型抽取并核对</button><button id="clear">清空</button></nav>
 <details><summary>可识别的写法与限制</summary>
-先写「S01 在 A 通道偏高」。再分别写「S01 在已核正常的 B 通道正常」「已知正常参考件在 A 通道偏高」。可交换 A/B。结果后可加括号读数，如（123 Ω）。仅支持 Ω。若交班含数字，分流前须有三笔原数和两路实测区间。纯文字练习按已核标签处理。可写「同件换 B 正常、只缺参考件回 A」，未说明 B 已核正常时仅提示补项。请保留原文，不补写未知条件。</details>
+可使用字母加数字的件号、A/B 路或通道。示例原测为「S01 在 A 通道偏高」。两项对照可写「S01 在已核正常的 B 通道正常」「已知正常参考件在 A 通道偏高」。可交换 A/B。结果后可加括号读数，如（123 Ω）。仅支持 Ω。若交班含读数，分流前须有三笔原数和两路实测区间。纯文字练习按已核标签处理。可写「同件换 B 正常、只缺参考件回 A」，未说明 B 已核正常时仅提示补项。请保留原文，不补写未知条件。</details>
 <details><summary>登记本次实测区间（Ω）</summary>
 <p>按正常下限、正常上限、偏高下限、偏高上限顺序输入，逗号分隔。禁止填入理论值。关闭页面后清除。</p>
 <label>A 路 <input id="bandA" autocomplete="off"></label>
@@ -48,6 +48,15 @@ const examples = [
 
 const splitNote = s=>s.split(/[。；;，,、\n]/).map(x=>x.trim()).filter(Boolean);
 function assess(raw,bands={},fields=null) {
+  if(Array.isArray(fields)&&fields[0]?.start!==undefined)return review(raw,bands,fields);
+  if(fields!==null)return structured(raw,bands,fields);
+  // Keep strict legacy records (including their conflict checks) intact.
+  const legacy=structured(raw,bands,null);
+  if(legacy.code!=='ask' && legacy.code!=='hold')return legacy;
+  if(/^\s*S\d+\s*在\s*[AB]\s*通道/.test(raw) && !/路|参考件\s*[A-Za-z]+\d|换线|校验|原位/.test(raw))return legacy;
+  return scan(raw).some(f=>f.kind==='测量' && f.actor==='样件'&&f.id&&f.channel)?review(raw,bands):legacy;
+}
+function structured(raw,bands,fields) {
   const lines=splitNote(raw);
   const observations=[];
   const reply=(code,action,target=null)=>({code,action,target,evidence:raw||'未提供交班记录',observations,fields});
@@ -123,6 +132,10 @@ function assess(raw,bands={},fields=null) {
     if(!record(i,key==='ref'?'已知正常参考件':id,channel,result,qualified))return mismatch();
     seen[key]={result,qualified};
   }
+  return decide({rows,observations,bands,seen,pending,id,origin,other,reply,hold});
+}
+function decide({rows,observations,bands,seen,pending,id,origin,other,reply,hold,reference='已知正常参考件'}){
+  const remind=c=>'只补测'+reference+' → '+c+' 通道。';
   if(rows.some(r=>r.unit && r.unit!=='Ω'))return hold('单位不一致或非 Ω。请核对仪表档位与原始读数。');
   if(pending.has('ref')&&!seen.cross)return hold('仅缺参考件的描述与同件换路记录不符。');
   const measured=observations.filter(o=>o.result!=='待测');
@@ -146,12 +159,184 @@ function assess(raw,bands={},fields=null) {
   }
   if(!seen.ref)return reply('ref',seen.cross.qualified?remind(origin):
     '先核实 '+other+' 通道资格。未见已知正常参考件 → '+origin+' 的记录，暂不分流。',
-    seen.cross.qualified?{channel:origin,item:'已知正常参考件'}:null);
+    seen.cross.qualified?{channel:origin,item:reference}:null);
   if(!seen.cross.qualified)return hold('换路通道资格未核实。');
   if(numeric.length && (numeric.length!==3||!bands.A||!bands.B))
     return hold('含数字的完整对照须有三笔 Ω 原数和两路已登记实测区间。');
   if(seen.cross.result===seen.ref.result)return reply('same','两项对照已齐，结果均为'+seen.ref.result+'。仍未隔离，停止复测，保留两笔记录，不判单一原因。');
   return seen.cross.result==='正常'?reply('path','优先核查原通道 '+origin+' 的测量路径。'):reply('sample','优先核查待测件 '+id+'。');
+}
+// One note. Preserve exact UTF-16 offsets, including punctuation inside each event.
+const compact=s=>s.replace(/\s/g,'');
+const unique=a=>[...new Set(a)];
+const idsOf=s=>unique([...s.matchAll(/(?<![a-zA-Z0-9_-])[A-Za-z]+[-_]?\d+(?:[-_]\d+)*(?![a-zA-Z0-9_-])/g)].map(m=>m[0]));
+const channelsOf=s=>unique([...compact(s).matchAll(/(?<![a-zA-Z])([AB])(?!(?:[a-zA-Z0-9_-]))/g)].map(m=>m[1]));
+const refWord=/参考件|标准件|对照件|基准件|正常件/;
+const refGrade=/(?:已知|确认|标记|核过|验证|核实|核准|检验|校验|认定|已验)(?:为|过)?(?:正常|合格)|(?:合格|已知好)的?(?:参考|标准|对照|基准)件|已核正常的?(?:参考|标准|对照|基准)件/;
+const pendingWord=/还?没(?:有)?(?:拿|去|测|换|转|移|送|用|把|上|接|放|做|来得及|到|在)|尚?未(?:拿|去|测|换|转|移|送|用|把|上|接|放|做|到|在)|待测$|待补测|还差|只差|只缺|仅缺|没量|未量|未复测|没复测/;
+const uncertain=/不确定|没法确定|无法确定|分不清|不清楚|不知道|不详|不记得|不明确|哪一?个|哪一?件|还是[ A-Za-z]+\d|末位|尾号|说不准|有可能|可能是|没记|有没有|是否|[?？]/;
+const changed=/(?:换|更换|重接|换过|改)(?:了|过)?(?:表笔|线|夹具|接线|探头|测试线)/;
+const channelOK=/(?:已核|确认|核对|验过|验证|查过|校验|核验|校准|检查|复核|验明|检验|核实)(?:过|为|是|了|结果|均|都|已)*(?:正常|合格|无误|没问题)|已知正常的?[AB](?:路|通道)/;
+const negOK=/未(?:经|再|重新)?(?:核|校|验|检|确认)|没(?:有)?(?:再|重新)?(?:核|校|验|检|确认)|未经|不能确认|无法确认|还没确认|资格不明|未能确认/;
+const high=/偏高|超标|高于(?:标称|基准|基线|正常|上限)|比(?:标称值?|正常值?|基准值?|基线|上限)(?:还|要)?高|(?:阻值|读数|仍然?|还是|依然|测得|测出|结果)高/;
+const trouble=/不稳|开路|波动|跳动|忽高忽低|不正常|不合格|未偏高|没偏高|不是偏高|并非|不再偏高|可能偏高|好像|如果|假如|预计|应该|据说|似乎|大概|不是正常|未必/;
+const actual=/首测|初测|原测|读数|阻值|量得|测得|测出|测量|测了|复测|重测|实测/;
+const sameItem=/同(?:一)?(?:个|件|只|块)|该件|原件|这件|同样件|^换到/;
+function spans(raw){
+  const out=[];
+  for(const sentence of raw.matchAll(/[^。；;\n！？!?]+[！？!?]?/gu)){
+    let part=null;
+    for(const m of sentence[0].matchAll(/[^，,、]+/g)){
+      if(!m[0].trim())continue;
+      const start=sentence.index+m.index;
+      const end=start+m[0].length;
+      const s=compact(m[0]);
+      const before=compact(part?.quote||'');
+      // A comma may introduce a new actor/channel, or just finish the preceding event.
+      const newActor=idsOf(m[0]).length||refWord.test(s)||sameItem.test(s);
+      const newRoute=channelsOf(s).length && channelsOf(before).length;
+      const boundary=part && (newActor||newRoute||
+        (pendingWord.test(s) && (high.test(before)||actual.test(before)))||
+        (/(?:首测|复测|重测)/.test(s)&&high.test(before)));
+      if(!part||boundary){
+        part={start,end,quote:m[0]};
+        out.push(part);
+      }else{
+        part.end=end;
+        part.quote=raw.slice(part.start,end);
+      }
+    }
+  }
+  return out;
+}
+function scan(raw){
+  const facts=[];
+  for(const span of spans(raw)){
+    const s=compact(span.quote),ids=idsOf(span.quote),routes=channelsOf(s);
+    const channel=routes.length===1?routes[0]:null;
+    const id=ids.length===1?ids[0]:null;
+    const ref=refWord.test(s)||(/(?:正常|合格)的?[A-Za-z]+[-_]?\d/.test(s)&&refGrade.test(s));
+    const actor=ref?'参考件':id||sameItem.test(s)?'样件':null;
+    const put=(kind,extra={})=>facts.push({...span,kind,actor,id,channel,...extra});
+    const questionable=uncertain.test(s)||negOK.test(s);
+    // A specimen's result on B is not evidence that B itself was qualified.
+    const describesRoute=!actor||/(?:已核|核验|校验|确认|已知|验证|核对)(?:过)?正常的?[AB](?:路|通道)/.test(s);
+    const q=channel && !ref && describesRoute && channelOK.test(s) && !questionable && !trouble.test(s);
+    const validRef=ref && !questionable && !trouble.test(s) && refGrade.test(s);
+    const pending=pendingWord.test(s);
+    const valueHits=[...s.matchAll(/\d+(?:\.\d+)?(?:[a-zA-ZμΩΩ]+)(?![a-zA-ZμΩΩ])/g)]
+      .filter(m=>!/[a-zA-Z_-]/.test(s[m.index-1]||''));
+    const value=valueHits[0]?.[0]||null;
+    // Remove descriptions of the reference and route before looking for an outcome.
+    const tested=s.replace(/(?:已知|确认|标记|核实|验证|校验|核对|已核|检验|核验|已验)(?:过|为|是|了)?(?:正常|合格)/g,'')
+      .replace(/(?:正常|合格)(?:的)?(?:参考件|标准件|对照件|基准件|件)/g,'');
+    const hi=high.test(tested),ok=/正常/.test(tested);
+    const result=hi?'偏高':ok?'正常':null;
+    if(ids.length>1||routes.length>1||(/末位|尾号|哪一?件|哪一个|没法确定|无法确定|记不清/.test(s)&&!negOK.test(s))){
+      put('歧义',{ids,routes});continue;
+    }
+    const untyped=/[（(]\d+(?:\.\d+)?[）)]|(?:读数|阻值|测得|量得|偏高|正常)(?:是|为|约)?\d+(?:\.\d+)?(?![\d.a-zA-ZμΩΩ])|[-−+]\d+(?:\.\d+)?(?:Ω|mV|V)/.test(s);
+    if(untyped||trouble.test(s)||hi&&ok||valueHits.length>1||/(?:偏高|正常).*(?:未测|没测)/.test(tested)){
+      put('冲突');continue;
+    }
+    if(channel && (changed.test(s)||questionable)&&!ref && !id){
+      put('资格待核',{actor:'通道'});continue;
+    }
+    if(questionable){put('存疑');continue}
+    if(q)put('资格',{actor:'通道',id:null});
+    if(validRef)put('资格',{actor:'参考件',channel:null});
+    if(pending){
+      if(result||value){put('冲突');continue}
+      put('未测');continue;
+    }
+    if(result && (actor||channel||actual.test(s))){
+      put('测量',{result,value,unit:value?.replace(/^[\d.]+/,'')});
+    }else if(((actual.test(s)&&(actor||channel||/测了|重测|复测/.test(s)))||value||/偏低|超限|异常/.test(s))&&!q){
+      put('待核结果');
+    }else if(!q&&!validRef){
+      put('无关',{actor:null,id:null,channel:null});
+    }
+  }
+  return facts;
+}
+function targetsOf(facts){
+  return facts.filter(f=>f.kind==='测量').map(({start,end,quote})=>({start,end,quote}));
+}
+
+function review(raw,bands,fields=null){
+  const facts=scan(raw),observations=[];
+  const reply=(code,action,target=null)=>({code,action,target,evidence:raw,observations,fields,facts});
+  const ask=why=>reply('ask','未隔离。'+why);
+  const hold=why=>reply('hold','未隔离。'+why);
+  const measured=facts.filter(f=>f.kind==='测量');
+  if(fields!==null){
+    if(!Array.isArray(fields)||fields.length!==measured.length||
+       measured.some((f,i)=>!fields[i]||['start','end','quote'].some(k=>fields[i][k]!==f[k])))
+      return hold('模型返回的原文位置不一致，先核对记录。');
+  }
+  const samples=measured.filter(f=>f.actor==='样件'&&f.id&&f.channel);
+  const initial=samples.find(f=>/首测|初测|原测/.test(f.quote))||samples[0];
+  const uncertainId=facts.find(f=>f.kind==='歧义');
+  if(uncertainId){
+    const ids=unique(facts.filter(f=>f.actor!=='参考件').flatMap(f=>f.ids||[f.id]).filter(Boolean));
+    const c=uncertainId.channel||measured.find(f=>f.actor!=='参考件'&&f.channel!==initial?.channel)?.channel;
+    if(ids.length>1)return ask('请确认'+(c?'在 '+c+' 路':'换路后')+'测的是 '+ids.join(' 还是 ')+'？');
+    return ask('请确认换路记录的完整件号、通道和对应读数。');
+  }
+  const issue=facts.find(f=>['冲突','存疑','待核结果'].includes(f.kind));
+  if(issue)return hold('请核实「'+issue.quote+'」的测量状态与稳定结果。');
+  if(!initial||initial.result!=='偏高'){
+    if(!measured.length)return ask('请提供首测的样件编号、通道和异常结果。');
+    return ask('请核实原测件号、原通道及偏高记录。');
+  }
+  const {id,channel:origin}=initial,other=origin==='A'?'B':'A';
+  const qualification=facts.find(f=>f.kind==='资格待核');
+  if(qualification){
+    return ask('请确认 '+qualification.channel+' 路'+(changed.test(qualification.quote)?'换线或调整后是否重新':'是否已')+'核验正常？');
+  }
+  if(fields){
+    const mismatch=measured.find((f,i)=>f.result!==fields[i].field);
+    if(mismatch)return hold('请确认「'+mismatch.quote+'」的实测结果，模型字段与原文不符。');
+  }
+  const okRoute=facts.some(f=>f.kind==='资格'&&f.actor==='通道'&&f.channel===other);
+  const rows=facts.filter(f=>['测量','未测'].includes(f.kind));
+  const seen={},pending=new Set();
+  let reference=null;
+  for(const f of rows){
+    const ref=f.actor==='参考件', c=f.channel;
+    if(!c)return ask('请确认「'+f.quote+'」在哪条通道测量。');
+    if(!f.actor)return ask('请确认 '+c+' 路测的是哪一件，完整件号是什么？');
+    if(!ref && f.id && f.id!==id)return ask('请确认 '+c+' 路测的是 '+id+' 还是 '+f.id+'？');
+    if(!ref && !f.id && (!sameItem.test(compact(f.quote))||f.start<initial.start))
+      return ask('请确认换路件号是否为 '+id+'。');
+    if(ref){
+      if(f.id===id)return ask('待测件与参考件同号 '+id+'，请确认两个完整件号。');
+      if(c!==origin)return ask('请核对参考件测量通道，原通道为 '+origin+'。');
+      const qualified=facts.some(x=>x.kind==='资格'&&x.actor==='参考件'&&
+        (x.start===f.start||(f.id&&x.id===f.id)));
+      if(!qualified){
+        if(f.kind==='未测'&&seen.cross&&!okRoute)
+          return reply('ref','请确认 '+other+' 路是否已核验正常？参考件 → '+origin+' 未测，先核对参考件资格。');
+        return ask('请确认参考件 '+(f.id||'')+' 是否已核正常？');
+      }
+      reference='已知正常参考件'+(f.id?' '+f.id:'');
+    }
+    const key=ref?'ref':f===initial?'original':'cross';
+    if(key==='cross'&&c!==other)return hold('原路重复记录不能代替换路结果，请核对 '+other+' 路记录。');
+    if(seen[key]||pending.has(key))return hold('同一对照有重复或矛盾记录，请核对时间及结果。');
+    if(f.kind==='未测')pending.add(key);
+    else seen[key]={result:f.result,qualified:key!=='cross'||okRoute};
+    observations.push({id:ref?reference:id,channel:c,result:f.result||'待测',value:f.value||null,
+      qualified:key!=='cross'||okRoute,quote:f.quote,start:f.start,end:f.end});
+  }
+  if(!okRoute && (seen.cross||pending.has('cross'))){
+    const why='请确认 '+other+' 路是否已核验正常？';
+    if(seen.cross&&pending.has('ref'))return reply('ref',why+'记录提示缺参考件 → '+origin+'，暂不分流。');
+    return seen.cross&&seen.ref?hold(why):ask(why);
+  }
+  if(!seen.cross&&!pending.has('cross'))return ask('请确认 '+id+' 是否已在 '+other+' 路测过，'+(okRoute?'结果如何？':'通道是否已核正常？'));
+  if(!seen.ref&&!pending.has('ref'))return ask('已知正常参考件是否已在 '+origin+' 路测过，结果如何？');
+  return decide({rows,observations,bands,seen,pending,id,origin,other,reply,hold,reference});
 }
 </script>
 <script>
@@ -205,26 +390,36 @@ async function show(r){
   el('result').hidden=false;
   el('result').dataset.hold=['ask','hold','same'].includes(r.code);
   el('answer').textContent=r.action;
-  el('basis').textContent=[r.evidence,...r.observations.map(o=>
+  el('basis').textContent=[r.evidence,...(r.facts?[]:r.observations).map(o=>
     '「'+o.quote+'」 → '+[o.id,o.channel,o.result,o.value,o.qualified?'':o.result==='待测'?'':'资格待核'].filter(Boolean).join(' · ')),
+    ...(r.facts||[]).map(f=>'['+f.kind+'] 「'+f.quote+'」'+[f.actor,f.id,f.channel,f.result,f.value].filter(Boolean).join(' · ')),
     ...(r.fields||[]).map(f=>'模型「'+f.quote+'」 → '+f.field)].join('\n');
 }
-function check(){invalidate();show(assess(note.value,bands()))}
+function check(){
+  invalidate();
+  show(assess(note.value,bands()));
+}
 if(location.origin==='http://127.0.0.1:8765'){
   el('model').hidden=false;
-  el('mode').textContent='模型按钮调用本机 Qwen，仅提取对象、通道和结果。请核对原句与字段。';
+  el('mode').textContent='模型按钮调用本机 Qwen，保留全文，核对测量结果。资格、未测和歧义依据原文单独检查。';
   el('model').onclick=async()=>{
     invalidate();
     const stamp=version,raw=note.value;
     el('model').disabled=true;
-    el('model').textContent='正在逐句抽取…';
+    el('model').textContent='正在核对全文…';
     try{
+      const targets=targetsOf(scan(raw));
+      if(!targets.length){
+        const r=review(raw,bands());
+        r.action+=' 未识别可核对的测量，未调用模型。';
+        return show(r);
+      }
       const res=await fetch('/extract',{method:'POST',headers:{'Content-Type':'application/json'},
-        body:JSON.stringify(splitNote(raw)),signal:AbortSignal.timeout(90000)});
+        body:JSON.stringify({raw,targets}),signal:AbortSignal.timeout(90000)});
       if(!res.ok)throw Error();
       const fields=await res.json();
       if(!Array.isArray(fields)||fields.some(f=>!f||typeof f.quote!=='string'||typeof f.field!=='string'))throw Error();
-      if(stamp===version)show(assess(raw,bands(),fields));
+      if(stamp===version)await show(review(raw,bands(),fields));
     }catch{
       if(stamp===version)show({code:'hold',action:'抽取失败，暂不分流。请人工核对。',evidence:raw,observations:[]});
     }finally{

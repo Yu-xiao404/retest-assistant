@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>异常复测漏项助手</title>
+<style>
+*{box-sizing:border-box}body{background:#f0f4f4;color:#142e37;margin:0;font:16px/1.65 system-ui,sans-serif}
+main{max-width:860px;margin:auto;padding:5vh 18px}header,nav{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+header{justify-content:space-between;color:#156760;font-weight:bold;font-size:14px;border-bottom:1px solid #bbccca;padding-bottom:14px}
+h1{font-size:clamp(26px,5vw,38px);margin:24px 0 4px}p{margin:0 0 18px;color:#496069}
+section{background:white;padding:clamp(16px,4vw,28px);border:1px solid #d6e0df;border-radius:16px;margin:20px 0}
+textarea,button{font:inherit;border:1px solid #a7beba;border-radius:8px;padding:8px 14px;background:white;color:#145953}
+textarea{width:100%;min-height:132px;resize:vertical;margin:10px 0;color:#122e37;padding:14px}button{cursor:pointer;font-size:14px}
+button:hover{background:#ecf8f5}button.primary{background:#00685f;color:white;font-weight:bold;padding:10px 24px}
+label,b{font-weight:650}small,summary,footer{font-size:14px;color:#45636b}summary{cursor:pointer}
+details{margin-top:16px}#answer{font-size:21px;display:block;margin:4px 0 18px}#result{border-top:5px solid #00746b}
+#result[data-hold=true]{border-top-color:#bc7319}#basis{white-space:pre-wrap;overflow-wrap:anywhere;margin:6px 0}
+</style>
+<main>
+<header><span>双通道对照板　/　交班复核</span><span>离线规则版 · 01</span></header>
+<h1>异常复测漏项助手</h1>
+<p>核对同件换通道、参考件走原通道两项记录。仅用于模拟件练习。</p>
+<nav id="examples"><small>虚构示例</small></nav>
+<section>
+<label for="note">交班原文</label>
+<textarea id="note" maxlength="2000" placeholder="粘贴一条交班记录，或选择上方示例。"></textarea>
+<nav><button class="primary" id="check">核对下一步</button><button id="clear">清空</button></nav>
+<details><summary>可识别的写法与限制</summary>
+先写「S01 在 A 通道偏高」。再分别写「S01 在已核正常的 B 通道正常」「已知正常参考件在 A 通道偏高」。可交换 A/B。结果后可加括号读数，如（123 Ω）。只抄录数值，正常或偏高须由测量者按基线确认。保留原文，不为匹配格式补写未知条件。其他措辞可能需要人工核对。</details>
+</section>
+<section id="result" hidden aria-live="polite"><small>下一步</small><b id="answer"></b><small>依据 · 交班原句</small><p id="basis"></p></section>
+<footer>本页不联网，不保存输入。请勿输入公司资料。结果仅提示复测或排查顺序，不判根因或放行。</footer>
+</main>
+<script id="rules">
+const examples = [
+  "S01 在 A 通道偏高。已知正常参考件在 A 通道也偏高。S01 还没拿去已核正常的 B 通道测。",
+  "S01 在 A 通道偏高，换到已核正常的 B 通道仍偏高。已知正常参考件在 A 通道测量也偏高。",
+  "换件重测了，还是偏高。",
+  "S02 在 B 通道偏高。S02 在已核正常的 A 通道正常。已知正常参考件在 B 通道偏高。",
+  "S03 在 A 通道偏高。S03 在已核正常的 B 通道偏高。已知正常参考件在 A 通道正常。"
+];
+
+function assess(raw) {
+  const lines = raw.split(/[。；;，,\n]/).map(s=>s.trim()).filter(Boolean);
+  const evidence = lines.map(s=>'「'+s+'」').join('\n') || '未提供交班记录';
+  const observations = [];
+  const reply = (code,action)=>({code,action,evidence,observations});
+  const ask = ()=>reply('ask','未隔离。先问换的是哪件、在哪条通道测的？请核对原件编号、原通道及结果。');
+  const hold = ()=>reply('hold','未隔离。请核对样件、通道、对照资格和读数，确认记录一致后再继续。');
+  const clean = s=>s.replace(/\s/g,'').replace(/（/g,'(').replace(/）/g,')');
+  // A result label is mandatory. Never infer it from a numeric reading.
+  const reading = /\((\d+(?:\.\d+)?(?:[kM]?Ω|m?V))\)$/;
+  function parse(s) {
+    const line = clean(s);
+    return {text:line.replace(reading,''),value:line.match(reading)?.[1] ?? null};
+  }
+  if (!lines.length) return ask();
+  const first = parse(lines[0]);
+  const start = first.text.match(/^(S\d+)在([AB])通道(?:测量)?偏高$/);
+  if (!start) return ask();
+  const [,id,origin] = start, other = origin==='A'?'B':'A';
+  observations.push({id,channel:origin,result:'偏高',value:first.value});
+  const seen = {};
+  let pending = false;
+  for (let i=1;i<lines.length;i++) {
+    const {text,value} = parse(lines[i]);
+    if (!value && text===id+'还没拿去已核正常的'+other+'通道测') {
+      if (seen.cross || pending) return hold();
+      pending = true;
+      continue;
+    }
+    const ref = text.match(/^已知正常参考件在([AB])通道(?:测量)?(?:也)?(偏高|正常)$/);
+    const cross = text.match(/^(S\d+在|换到)已核正常的?([AB])通道(?:测量)?(?:仍|也)?(偏高|正常)$/);
+    let key,channel,result;
+    if (ref && ref[1]===origin) {
+      key='ref'; channel=origin; result=ref[2];
+    } else if (cross && cross[2]===other && !pending &&
+               (cross[1]===id+'在' || (cross[1]==='换到' && i===1))) {
+      key='cross'; channel=other; result=cross[3];
+    } else return hold();
+    if (seen[key]) return hold();
+    seen[key]=result;
+    observations.push({id:key==='cross'?id:'已知正常参考件',channel,result,value});
+  }
+  if (!seen.cross) return reply('cross','只补测 '+id+' → 已核正常的 '+other+' 通道。'+
+    (seen.ref?'':'参考件对照也未见记录，完成后再核对。'));
+  if (!seen.ref) return reply('ref','只补测已知正常参考件 → '+origin+' 通道。');
+  if (seen.cross===seen.ref) return reply('same','两项对照已齐，结果均为'+seen.ref+'。仍未隔离，保留两笔记录，不判单一原因。');
+  return seen.cross==='正常' ? reply('path','优先核查原通道 '+origin+' 的测量路径。')
+    : reply('sample','优先核查待测件 '+id+'。');
+}
+</script>
+<script>
+const el = id=>document.getElementById(id);
+const note=el('note');
+function check(){
+  const r=assess(note.value);
+  el('result').hidden=false;
+  el('result').dataset.hold=['ask','hold','same'].includes(r.code);
+  el('answer').textContent=r.action;
+  el('basis').textContent=r.evidence;
+}
+examples.forEach((s,i)=>{
+  const b=document.createElement('button');
+  b.textContent='案例 0'+(i+1);
+  b.onclick=()=>{note.value=s;check()};
+  el('examples').append(b);
+});
+note.oninput=()=>el('result').hidden=true;
+el('clear').onclick=()=>{note.value='';note.oninput();note.focus()};
+el('check').onclick=check;
+</script>
+</html>

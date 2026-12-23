@@ -32,6 +32,7 @@ function inspect(payload){
 }
 function evaluate(payload,manualRun){
  let draft=inspect(payload.import);
+ if(payload.disputed===true)return {scope:'synthetic AI review; no release',generatedAt:new Date().toISOString(),audit:{model:draft.metadata,source:draft.source,initial:draft.initial,operatorDisputed:true,signature:null},draft:{decision:'ask',actions:[],questions:['Operator reports suggestion conflicts with source. Clarify and recheck; do not dispatch.']},board:{reference:null,release:false,reason:'operator-disputed'},release:false,reviewRequired:true,signature:null};
  const review=payload.reviews||{};
  const final={},diff=[],issues=[];
  for(const k of fields){

@@ -1,6 +1,6 @@
 
 const http=require('node:http'),fs=require('node:fs'),p=require('node:path'),crypto=require('node:crypto'),cp=require('node:child_process');
-const {fromForm}=require('../comparison/tool.cjs'); const AI=require('./ai-review.cjs');
+const {fromForm}=require('../comparison/tool.cjs'); const AI=require('./ai-review.cjs'); const MODEL=require('./model-adapter.cjs');
 const root=__dirname,port=18743;
 function run(x){
  const h=x.header||{}, f=x.form||{}, fixture=x.fixture, revision=x.board_revision;
@@ -25,10 +25,13 @@ const server=http.createServer(async(req,res)=>{
   if(req.method==='GET'&&req.url==='/'){res.writeHead(200,{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-store'});return res.end(fs.readFileSync(p.join(root,'index.html')));}
   if(req.method==='GET'&&req.url==='/ai'){res.writeHead(200,{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-store'});return res.end(fs.readFileSync(p.join(root,'ai.html')));}
   if(req.method==='GET'&&(req.url==='/api/ai/demo'||req.url==='/api/ai/demo-matrix')){const data=AI.demo(req.url.endsWith('-matrix')?'matrix':undefined);return json(res,200,{import:data,inspection:AI.inspect(data)});}
+  if(req.method==='GET'&&req.url==='/api/ai/model-health')return json(res,200,MODEL.health());
+  if(req.method==='POST'&&req.url==='/api/ai/extract'){const result=await MODEL.extract(await body(req));return json(res,result.ok?200:result.httpStatus,result);}
   if(req.method==='POST'&&req.url==='/api/ai/import'){return json(res,200,AI.inspect(await body(req)));}
   if(req.method==='GET'&&req.url==='/health')return json(res,200,{ok:true,release:false});
   if(req.method==='POST'&&(req.url==='/api/card'||req.url==='/api/export'||req.url==='/api/ai/card'||req.url==='/api/ai/export')){
    const data=await body(req); const result=req.url.startsWith('/api/ai/')?AI.evaluate(data,run):run(data);
+   if(result.audit?.model)result.audit.model.serverAttestation=MODEL.attestImport(data.import);
    if(req.url==='/api/export'||req.url==='/api/ai/export'){
     const dir=p.join(root,'receipts');fs.mkdirSync(dir,{recursive:true});
     const name='synthetic-receipt-'+Date.now()+'-'+crypto.randomBytes(4).toString('hex')+'.json';

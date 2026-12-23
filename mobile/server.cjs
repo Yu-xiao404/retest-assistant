@@ -1,6 +1,7 @@
 const fs=require('node:fs'),http=require('node:http'),path=require('node:path')
 const cases=require('./cases.cjs')
-const {run}=require('../candidate/jarvis_first/workbench/server.cjs')
+const {run}=require('../jarvis_first/workbench/server.cjs')
+const MODEL=require('../jarvis_first/workbench/model-adapter.cjs'),AI=require('../jarvis_first/workbench/ai-review.cjs')
 const keys=['origin','backup','reference','cross','back']
 function evaluate(c,a){
  const labels=[c.s+' 初测原路',c.alt+' 路资格',c.r+' 的正常依据',c.s+' 在 '+c.alt+' 路的复测',c.r+' 在 '+c.o+' 路的复测']
@@ -36,10 +37,27 @@ const server=http.createServer(async(req,res)=>{
  try{
   if(req.method==='GET'){
    if(url==='/report'&&fs.existsSync(path.join(__dirname,'../report.html')))return send(200,fs.readFileSync(path.join(__dirname,'../report.html')),'text/html')
+   if(url==='/live')return send(200,fs.readFileSync(path.join(__dirname,'live.html')),'text/html')
+   if(url==='/live.js')return send(200,fs.readFileSync(path.join(__dirname,'live.js')),'text/javascript')
+   if(url==='/live/health')return send(200,MODEL.health())
    if(url==='/health')return send(200,{version:'R1.1',release:false})
    if(url==='/cases')return send(200,cases)
    if(url==='/'||/^\/study\/(?:[1-9]|10)$/.test(url))return send(200,fs.readFileSync(path.join(__dirname,'index.html')),'text/html')
    if(url==='/app.js')return send(200,fs.readFileSync(path.join(__dirname,'app.js')),'text/javascript')
+  }
+  if(req.method==='POST'&&['/live/extract','/live/review','/live/ticket'].includes(url)){
+   if(!(req.headers['content-type']||'').toLowerCase().startsWith('application/json'))throw Error()
+   let raw='';req.setEncoding('utf8')
+   for await(const part of req){raw+=part;if(raw.length>32768)throw Error()}
+   const obj=JSON.parse(raw)
+   if(url==='/live/extract'){const d=await MODEL.extract(obj);return send(d.ok?200:d.httpStatus,d)}
+   const attested=MODEL.attestImport(obj.import)
+   if(attested.mode!=='live')return send(422,{error:'本次模型草稿来源未验证或服务已重启，请重新抽取。',decision:'ask',release:false,signature:null,actions:[],points:null})
+   const result=AI.evaluate({...obj,fixture:'healthy',board_revision:'R1'},run)
+   if(result.audit?.model)result.audit.model.serverAttestation=attested
+   if(url==='/live/review')return send(200,result)
+   if(obj.disputed===true||result.audit?.reviewedFields?.length!==5||result.board?.reason==='review-incomplete-or-inconsistent')return send(409,{error:'核对未完成或建议已撤销。',decision:'ask',release:false,signature:null,actions:[],points:null})
+   return send(200,{version:'R1.1-live',receiptState:'generated',...result})
   }
   if(req.method!=='POST'||!['/review','/ticket'].includes(url))return send(404,{release:false})
   if(req.headers['content-type']!=='application/json')throw Error()
@@ -55,4 +73,4 @@ const server=http.createServer(async(req,res)=>{
  }catch{return send(400,{decision:'ask',release:false,signature:null,actions:[],points:null})}
 })
 if(require.main===module)server.listen(Number(process.argv[2]||3000),process.argv[3]||'127.0.0.1')
-module.exports={evaluate}
+module.exports={evaluate,server}

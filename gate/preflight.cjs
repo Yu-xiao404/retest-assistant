@@ -6,7 +6,7 @@ const ok=(x,m)=>{if(!x)throw Error(m);};
 const read=p=>JSON.parse(fs.readFileSync(p,'utf8'));
 const project='retest-ab-r1',goal='find-missing-cross-retest',main='openai-native-host';
 const lanes=new Set([main,'development-tool','external-api','local-qwen','protocol-mock','manual-simulated','ui-automation','human-study','physical-measurement']);
-const critical=['gate/target.json','gate/preflight.cjs','.agents/skills/retest-review/SKILL.md','jarvis_first/workbench/host.cjs','jarvis_first/workbench/ai-review.cjs','jarvis_first/workbench/server.cjs','jarvis_first/workbench/lookup.py','jarvis_first/workbench/matrix-bridge.cjs','jarvis_first/comparison/tool.cjs','candidate1/board-reference/board_reference.py','candidate1/board-reference/PROVENANCE.json','candidate1/board-reference/retest-v0.6.zip'];
+const critical=['gate/target.json','gate/preflight.cjs','.agents/skills/retest-review/SKILL.md','jarvis_first/workbench/host.cjs','jarvis_first/workbench/ai-review.cjs','jarvis_first/workbench/server.cjs','jarvis_first/workbench/lookup.py','jarvis_first/workbench/matrix-bridge.cjs','jarvis_first/workbench/matrix-development.json','jarvis_first/workbench/model-adapter.cjs','jarvis_first/comparison/tool.cjs','candidate1/receipt-audit/receipt-fork.cjs','candidate1/board-reference/board_reference.py','candidate1/board-reference/PROVENANCE.json','candidate1/board-reference/retest-v0.6.zip'];
 function loadRoot(root){
  const t=read(path.join(root,'gate/target.json'));
  ok(t.project===project&&t.goal===goal&&t.mainLane===main,'wrong project or goal: this gate is only for R1 missing-cross-retest');

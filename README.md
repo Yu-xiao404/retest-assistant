@@ -29,3 +29,6 @@
 - [新人/新 Agent 的 6 条启动规则](AGENTS.md) · [阶段门禁与显式负例](gate/README.md)
 - [宿主 Skill](.agents/skills/retest-review/SKILL.md) · 历史 Qwen 首答 [原样封存](judge/evidence/qwen-archived/原始首答与对照.md)
 - [官方赛事主页](https://oshwhub.com/activities/ai-hardware-tool-ecosystem) · [官方 FAQ](https://oshwhub.com/article/article_lmhssouw)：Agent 赛道须接入模型，不限模型厂商；能跨厂商保持效果是另一个待验证项。此处不声称主办方已认可本作。
+
+### 打开宿主结果（待核与拒绝共用）
+从仓库根目录运行 `node mobile/open-result.cjs <pending.json> [同目录的operator-note.txt] [端口]`，默认打开本机服务 3013。待核件仍需逐项人工确认；编号不明等拒绝件只显示交班原文、已留存的具体问句和逐字匹配的候选引句，不能签认、取点、出小票。若没有保留追问，不会编造；宿主原问不是独立核验结论。命令行是本地工具，不是手机公网网址。

@@ -1,0 +1,38 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>复测核对 · R1.1</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#162f3b;background:#f2f5f6;font:16px/1.55 system-ui,"Noto Sans CJK SC",sans-serif}
+main{max-width:600px;margin:auto;padding:0 15px 36px}
+header,.line,.row,.actions,footer{display:flex;align-items:center;justify-content:space-between;gap:8px}
+header{padding:15px 0}header b{display:flex;align-items:center;gap:8px;font-size:18px}svg{width:30px;height:30px}
+button,select,a{font:inherit;cursor:pointer;min-height:44px;border-radius:10px;padding:9px 12px;background:white;color:#154554;border:1px solid #becfd4;max-width:100%;text-align:center;text-decoration:none}
+select{font-size:16px;max-width:56%;padding:7px}
+small,footer{font-size:13px;color:#506673}h1,h2,p{margin:0}h1{font-size:22px;line-height:1.4;margin:5px 0}h2{font-size:18px;margin:6px 0}
+section,details{padding:15px;border:1px solid #d7e2e5;border-radius:16px;background:white;margin-bottom:12px}
+#overview{background:#103744;color:white;border:0}#overview small{color:#b9d8dd}#overview p{font-size:14px;color:#e0f1f2}
+#meter{display:flex;gap:5px;margin:11px 0}#meter i{height:5px;flex:1;border-radius:4px;background:#476570}#meter .ok{background:#65e0bd}
+#overview.warn{background:#683d12}#overview.warn small{color:#ffebca}#overview.warn p{color:white}
+#overview.done{background:#075d53}#overview strong{font-size:14px}
+.tag{font-size:13px;color:#00675f;font-weight:650;letter-spacing:.04em}
+.quote{margin:10px 0 13px;background:#eff6f6;border-left:3px solid #508e92;padding:10px 12px;border-radius:0 8px 8px 0}
+.actions>*{flex:1}button.main,a.main{background:#006e62;color:white;font-weight:650;border-color:#006e62}
+button:active,a:active{filter:brightness(.9)}button:disabled{opacity:.65;cursor:default}
+#list{padding:4px 14px}.row{border:0;border-radius:0;border-bottom:1px solid #e8eef0;width:100%;padding:11px 0;text-align:left;font-size:15px;min-height:48px}
+.row:last-child{border:none}.row span:first-child{min-width:21px;text-align:center;color:#677f87}.row span:nth-child(2){flex:1}.row small{color:#426372;text-align:right}.checked span:first-child,.checked small{color:#006c60;font-weight:600}
+.row.active{font-weight:650;color:#00675f}
+summary{cursor:pointer;min-height:44px;line-height:44px;font-weight:600}details{padding:3px 14px}details p{padding-bottom:14px}
+footer{margin:14px 0}#receipt p,#receipt small{display:block;margin:8px 0}#receipt button,#receipt a{display:block;width:100%;margin-top:10px}
+#issue{color:#a13224}#issue:empty{display:none}#issue button{margin:6px}
+[hidden]{display:none!important}
+@media(max-width:370px){main{padding:0 10px 20px}header b{font-size:16px}header{gap:4px}section{padding:12px}h1{font-size:20px}.row{font-size:14px}button,select{padding:8px}header select{max-width:54%}}
+</style></head><body>
+<main>
+<header><b><svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#006e62"/><path d="M7 10h10l3 3M7 21h6l4-4 3 3 6-7" stroke="white" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="7" cy="10" r="2" fill="white"/><circle cx="7" cy="21" r="2" fill="white"/></svg>复测核对</b><select id="choose" aria-label="切换虚构交班"></select></header>
+<section id="overview" aria-live="polite">读取交班中…</section>
+<p role="alert" id="issue"></p>
+<section id="current" hidden></section>
+<section id="receipt" hidden></section>
+<section id="list" aria-label="核对清单"></section>
+<details id="source"><summary>交班全文</summary><p></p></details>
+<footer><span>R1.1　虚构练习 · 待签认 · 不放行</span><a id="next">下一条 →</a></footer>
+</main><script src="/app.js"></script></body></html>

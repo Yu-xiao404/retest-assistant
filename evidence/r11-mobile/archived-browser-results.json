@@ -1,0 +1,139 @@
+{
+  "browser": "156.0.8078.79",
+  "checks": [
+    {
+      "test": "case-01",
+      "title": "P52 本轮已在 A 路复测吗？",
+      "decision": "ask",
+      "wrongOriginBlocked": true,
+      "disputeBlocked": true,
+      "download": false
+    },
+    {
+      "test": "case-02",
+      "title": "两项已测，停止追加",
+      "decision": "stop",
+      "wrongOriginBlocked": true,
+      "disputeBlocked": true,
+      "download": true
+    },
+    {
+      "test": "case-03",
+      "title": "只补 V62 → A 路",
+      "decision": "suggest",
+      "wrongOriginBlocked": true,
+      "disputeBlocked": true,
+      "download": true
+    },
+    {
+      "test": "case-04",
+      "title": "W17 本轮已在 B 路复测吗？",
+      "decision": "ask",
+      "wrongOriginBlocked": true,
+      "disputeBlocked": true,
+      "download": false
+    },
+    {
+      "test": "case-05",
+      "title": "两项已测，停止追加",
+      "decision": "stop",
+      "wrongOriginBlocked": true,
+      "disputeBlocked": true,
+      "download": true
+    },
+    {
+      "test": "case-06",
+      "title": "只补 U57 → B 路",
+      "decision": "suggest",
+      "wrongOriginBlocked": true,
+      "disputeBlocked": true,
+      "download": true
+    },
+    {
+      "test": "case-07",
+      "title": "Y14 本轮已在 B 路复测吗？",
+      "decision": "ask",
+      "wrongOriginBlocked": true,
+      "disputeBlocked": true,
+      "download": false
+    },
+    {
+      "test": "case-08",
+      "title": "请核实 A 路在测量时和当前工况下的资格。",
+      "decision": "ask",
+      "wrongOriginBlocked": true,
+      "disputeBlocked": true,
+      "download": false
+    },
+    {
+      "test": "case-09",
+      "title": "只补 Q89 → A 路",
+      "decision": "suggest",
+      "wrongOriginBlocked": true,
+      "disputeBlocked": true,
+      "download": true
+    },
+    {
+      "test": "case-10",
+      "title": "请核实参考件 J31 本轮是否独立实测正常。",
+      "decision": "ask",
+      "wrongOriginBlocked": true,
+      "disputeBlocked": true,
+      "download": false
+    },
+    {
+      "test": "layout-320",
+      "viewport": [
+        320,
+        568
+      ],
+      "cases": 6
+    },
+    {
+      "test": "layout-360",
+      "viewport": [
+        360,
+        740
+      ],
+      "cases": 6
+    },
+    {
+      "test": "layout-390",
+      "viewport": [
+        390,
+        844
+      ],
+      "cases": 6
+    },
+    {
+      "test": "layout-430",
+      "viewport": [
+        430,
+        932
+      ],
+      "cases": 6
+    },
+    {
+      "test": "layout-768",
+      "viewport": [
+        768,
+        1024
+      ],
+      "cases": 6
+    },
+    {
+      "test": "switch-reset"
+    },
+    {
+      "test": "server-negative",
+      "requests": 150
+    },
+    {
+      "test": "ticket-interruption"
+    },
+    {
+      "test": "invalidate-during-review"
+    }
+  ],
+  "errors": []
+}

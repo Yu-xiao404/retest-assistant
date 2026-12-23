@@ -1,0 +1,244 @@
+{
+  "scope": "new synthetic local import (not model output or blind test)",
+  "results": [
+    {
+      "id": "generic-import-unchecked",
+      "pass": true
+    },
+    {
+      "id": "generic-new-case-reviewed",
+      "pass": true,
+      "output": {
+        "scope": "synthetic demonstration only; non-blind, non-physical, no instrument control",
+        "generatedAt": "2026-12-22T14:35:16.380Z",
+        "source": "synthetic://LOCAL-C-DEMO-37",
+        "sourceStatus": "operator supplied, not independently authenticated",
+        "input": {
+          "header": {
+            "sample": "Z71",
+            "ref": "T82",
+            "origin": "A",
+            "referenceNormal": true
+          },
+          "identityConfirmed": true,
+          "form": {
+            "qualification": "valid",
+            "sample": "pending",
+            "reference": "done",
+            "source": "synthetic://LOCAL-C-DEMO-37"
+          },
+          "fixture": "healthy",
+          "board_revision": "R1"
+        },
+        "draft": {
+          "scope": "draft only; supplied fields not independently authenticated",
+          "source": "synthetic://LOCAL-C-DEMO-37",
+          "release": false,
+          "reviewRequired": true,
+          "signature": null,
+          "actions": [
+            {
+              "role": "abnormal",
+              "id": "Z71",
+              "channel": "B",
+              "reason": "Explicitly pending cross-test; alternate currently qualified.",
+              "signature": null,
+              "release": false
+            }
+          ],
+          "questions": [],
+          "reason": [
+            "Only explicitly missing retests shown, each needs separate signoff."
+          ],
+          "decision": "suggest"
+        },
+        "board": {
+          "release": false,
+          "reference": {
+            "label": "若人工最终确认，供查图的静态参考",
+            "board_revision": "R1",
+            "channel": "B",
+            "sample_connector_pins": [
+              "J2.1",
+              "J2.2"
+            ],
+            "probe_names": [
+              "B1",
+              "B2"
+            ],
+            "sources": [
+              {
+                "file": "retest/hardware/r1/checks/files.json",
+                "sha256": "35d4c8d04d95bb12477a5e5d087562b1a096fbddb67995986495ea8d9d05bd37"
+              },
+              {
+                "file": "retest/hardware/r1/checks/pcb-net.json",
+                "sha256": "2df97c883adeb047c2175fd29b5abc0a3dc66743759ee29397c62df0f2e6a3d2"
+              },
+              {
+                "file": "retest/hardware/r1/checks/sch-net.json",
+                "sha256": "0144bc49eb3dc29c3aa5d7bf38d7b30f7186310cd9a1c83f92052f86c3f1237a"
+              },
+              {
+                "file": "retest/hardware/r1/checks/placement.json",
+                "sha256": "c6c840aa5183689a0d230414d568c67bb8b8c77b55189c317e7263da6cd5bc61"
+              },
+              {
+                "file": "retest/hardware/r1/Retest-AB-R1/Retest-AB-R1.eprj3",
+                "sha256": "aca0e11875ecb5cd91968c2f4dfeeae7cd688d2248ac716cabd2ee7e59e9a406"
+              }
+            ],
+            "archive_sha256": "ae1e1e8151f36c18c7466026355e04789de29101e2443eb7fbf00d43020332d0"
+          }
+        },
+        "reviewRequired": true,
+        "signature": null,
+        "release": false,
+        "audit": {
+          "model": {
+            "recordId": "LOCAL-C-DEMO-37",
+            "providerReportedModels": [
+              "fabricated-unverified-label"
+            ],
+            "actualRequestModel": null,
+            "requestEcho": null,
+            "inputSha": null,
+            "businessSha256": "0deb4390040f266e3a0d2cca4e565ae24ceef723297ae1f8905afe037f045610",
+            "sourceSha256": "7673ccc971a5f4107604ac5cbc5b7c9de85d220c0c3e540d2230827a1199ae0d",
+            "providerIdentityVerified": false,
+            "provenance": "importer-supplied draft; not proven to come from model"
+          },
+          "source": {
+            "id": "LOCAL-C-DEMO-37",
+            "text": "虚构训练台：Z71在A通道初测偏高。B通道本轮已实测确认正常。参考件T82已独立实测正常。Z71尚未在B通道复测。T82已在A通道复测。"
+          },
+          "initial": {
+            "anomaly": {
+              "id": "Z71",
+              "channel": "A",
+              "quote": "Z71在A通道初测偏高"
+            },
+            "backup": {
+              "channel": "B",
+              "eligible": "yes",
+              "quote": "B通道本轮已实测确认正常"
+            },
+            "reference": {
+              "id": "T82",
+              "normal": "yes",
+              "quote": "参考件T82已独立实测正常"
+            },
+            "sampleTest": {
+              "id": "Z71",
+              "channel": "B",
+              "state": "missing",
+              "quote": "Z71尚未在B通道复测"
+            },
+            "referenceTest": {
+              "id": "T82",
+              "channel": "A",
+              "state": "done",
+              "quote": "T82已在A通道复测"
+            }
+          },
+          "final": {
+            "anomaly": {
+              "id": "Z71",
+              "channel": "A",
+              "quote": "Z71在A通道初测偏高"
+            },
+            "backup": {
+              "channel": "B",
+              "eligible": "yes",
+              "quote": "B通道本轮已实测确认正常"
+            },
+            "reference": {
+              "id": "T82",
+              "normal": "yes",
+              "quote": "参考件T82已独立实测正常"
+            },
+            "sampleTest": {
+              "id": "Z71",
+              "channel": "B",
+              "state": "missing",
+              "quote": "Z71尚未在B通道复测"
+            },
+            "referenceTest": {
+              "id": "T82",
+              "channel": "A",
+              "state": "done",
+              "quote": "T82已在A通道复测"
+            }
+          },
+          "differences": [],
+          "reviewedFields": [
+            "anomaly",
+            "backup",
+            "reference",
+            "sampleTest",
+            "referenceTest"
+          ],
+          "matrix": {
+            "columns": [
+              "A",
+              "B"
+            ],
+            "rows": [
+              {
+                "id": "Z71",
+                "cells": {
+                  "A": {
+                    "status": "initial-abnormal",
+                    "quote": "Z71在A通道初测偏高"
+                  },
+                  "B": {
+                    "status": "missing",
+                    "quote": "Z71尚未在B通道复测"
+                  }
+                }
+              },
+              {
+                "id": "T82",
+                "cells": {
+                  "B": {
+                    "status": "not-recorded-not-required",
+                    "quote": null
+                  },
+                  "A": {
+                    "status": "done",
+                    "quote": "T82已在A通道复测"
+                  }
+                },
+                "independentNormalQuote": "参考件T82已独立实测正常"
+              }
+            ]
+          },
+          "replayReceipt": {
+            "replay": false,
+            "origin": "importer-supplied draft; not proven to come from model",
+            "providerReportedModel": [],
+            "wallSeconds": null,
+            "httpStatus": null,
+            "rawBusinessSha256": "0deb4390040f266e3a0d2cca4e565ae24ceef723297ae1f8905afe037f045610",
+            "reviewSha256": null
+          },
+          "operatorAttestationsOnly": true,
+          "signature": null
+        }
+      }
+    },
+    {
+      "id": "generic-forged-quote-rejected",
+      "pass": true
+    },
+    {
+      "id": "generic-wrong-identity-rejected",
+      "pass": true
+    },
+    {
+      "id": "generic-export",
+      "pass": true,
+      "receipt": "synthetic-receipt-1797950116559-012c2db8.json"
+    }
+  ]
+}

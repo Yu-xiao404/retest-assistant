@@ -1,0 +1,206 @@
+{
+  "EVIDENCE-SUMMARY.md": {
+    "sha256": "de9900b5d62d6150e7e5b9612009eeceeb698791627138187b0e886509fe18f9",
+    "size": 2429
+  },
+  "README.txt": {
+    "sha256": "11dd58700847b74abc48bc5241a69bc28d230897f12acf5d63661e3114043bac",
+    "size": 3907
+  },
+  "candidate1/board-reference/PROVENANCE.json": {
+    "sha256": "52e0ad937ae5c574b559a92b64b9232beaf7eee41c91a7c101fa2da670d08a08",
+    "size": 1446
+  },
+  "candidate1/board-reference/board_reference.py": {
+    "sha256": "c972c7cc79f2e02ac8d5bb52133c05c32c93cf0597470c0174d98869caef0f66",
+    "size": 4587
+  },
+  "candidate1/board-reference/retest-v0.6.zip": {
+    "sha256": "f9fe41020bd306d11ca0ab5ef0f27112483afc0262e4e8ae4bb4521cb7b84464",
+    "size": 53220
+  },
+  "candidate1/receipt-audit/receipt-fork.cjs": {
+    "sha256": "39fc8506dd291b3bc8f9200e4216deaeac168e857b7834673e7d22a200052850",
+    "size": 2220
+  },
+  "human-study-blank.csv": {
+    "sha256": "b821a9e78c9c5aa5004d524ac63c779b62c984bb5323663c1440fa7a37f19239",
+    "size": 206
+  },
+  "jarvis_first/comparison/tool.cjs": {
+    "sha256": "4eb5ed5139a23d526b019bd24c3dd9122b260c1cfbc3ed36fac04b76a0272d2f",
+    "size": 4570
+  },
+  "jarvis_first/decision-guard-v2/README.txt": {
+    "sha256": "6c1524d368a152728d6e4568c0202720e19e4a3d7c214a84a99be1476520c4e8",
+    "size": 2127
+  },
+  "jarvis_first/decision-guard-v2/crosscheck-prestates.json": {
+    "sha256": "86bd9b6a31423c0b8a0551c4b74452de36976373710cb7aaab0857ed18672691",
+    "size": 2621
+  },
+  "jarvis_first/decision-guard-v2/crosscheck-results.json": {
+    "sha256": "b0fce6f761a40f481d7d4328380b8662f8180bf8c22ba89eb0ba82999dc3cbf4",
+    "size": 11989
+  },
+  "jarvis_first/decision-guard-v2/crosscheck.py": {
+    "sha256": "1873bd13d3deab56bb7c1f6c5d79fb3d3ccf63e2cc402e725e5f601b363d2b14",
+    "size": 4095
+  },
+  "jarvis_first/decision-guard-v2/guard.py": {
+    "sha256": "b55db9d47f1aed4c27870d8148d1c2718dbacc32b18e5060348acc26fa92c5ff",
+    "size": 7374
+  },
+  "jarvis_first/decision-guard-v2/temporal-regression-results.json": {
+    "sha256": "36336b104c8b5e65099389e77bf376c752f000fb034bb55051e7b6b2c863ddb8",
+    "size": 2587
+  },
+  "jarvis_first/decision-guard-v2/test_temporal.py": {
+    "sha256": "b1cf2cc8824de2a36fb772c21a8900aa8a2ced1cc6b9dc0894832c78508462d1",
+    "size": 2741
+  },
+  "jarvis_first/decision-guard-v2/verify-crosscheck.py": {
+    "sha256": "07e7de1858b104c9e9bc2bb698970d91abc237eee72a4c1d240f35463a919369",
+    "size": 560
+  },
+  "jarvis_first/live-kit/README.txt": {
+    "sha256": "8bd16da5c1e8a35b1594b832d357d6cb3025ca0e49c9a2cb62a006ade027019b",
+    "size": 3215
+  },
+  "jarvis_first/live-kit/live.py": {
+    "sha256": "685fd480f107c5dd0218c871c2b852ac69b10ba20ec22698586b99f24e5e6cc5",
+    "size": 8659
+  },
+  "jarvis_first/live-kit/matrix_decision.py": {
+    "sha256": "72570cdfd020fd62516d310c7c6698197558ea72c71a6d54f8e69ac94aedb1d6",
+    "size": 3330
+  },
+  "jarvis_first/live-kit/public-item.json": {
+    "sha256": "6c211608f6d28320f083e57caa8c94ba7c1eefa5f07c8abb10ac41e5e03df3ae",
+    "size": 261
+  },
+  "jarvis_first/live-kit/public-prompt.txt": {
+    "sha256": "77013dbb3af67a7abfdf0694c356fb8f5a3ad686ea3578895c6bd17cd9816649",
+    "size": 2414
+  },
+  "jarvis_first/live-kit/public-receipt.json": {
+    "sha256": "6273a65bb718ba92f561421269f9316934807e14e2d74860f8fd96542a758c34",
+    "size": 1328
+  },
+  "jarvis_first/live-kit/public-review.json": {
+    "sha256": "818756f6bd333accd3e9bbb751cb78b4932283e49c7f779653cda3ceb45596bf",
+    "size": 962
+  },
+  "jarvis_first/matrix-public-demo/item.json": {
+    "sha256": "6c211608f6d28320f083e57caa8c94ba7c1eefa5f07c8abb10ac41e5e03df3ae",
+    "size": 261
+  },
+  "jarvis_first/matrix-public-demo/prompt.txt": {
+    "sha256": "77013dbb3af67a7abfdf0694c356fb8f5a3ad686ea3578895c6bd17cd9816649",
+    "size": 2414
+  },
+  "jarvis_first/matrix-public-demo/raw/001-77013dbb3af6.json": {
+    "sha256": "6273a65bb718ba92f561421269f9316934807e14e2d74860f8fd96542a758c34",
+    "size": 1328
+  },
+  "jarvis_first/matrix-public-demo/review.json": {
+    "sha256": "818756f6bd333accd3e9bbb751cb78b4932283e49c7f779653cda3ceb45596bf",
+    "size": 962
+  },
+  "jarvis_first/shift-replay/README.md": {
+    "sha256": "5e4b6211c3e31d64a1fd8a190f73574ff82607228288e162071332c52d8daea4",
+    "size": 2143
+  },
+  "jarvis_first/shift-replay/development.test.cjs": {
+    "sha256": "5054942464c1b16261aca7030afd71dd9a43f63756aa6a71936079426a2a2032",
+    "size": 4272
+  },
+  "jarvis_first/shift-replay/receipt-fork.cjs": {
+    "sha256": "39fc8506dd291b3bc8f9200e4216deaeac168e857b7834673e7d22a200052850",
+    "size": 2220
+  },
+  "jarvis_first/shift-replay/replay.cjs": {
+    "sha256": "af4e2a4b658811d772d71070faf432541f906096929f3ffde8910c1ec524c30b",
+    "size": 6355
+  },
+  "jarvis_first/workbench-audit/CX-regression-summary.json": {
+    "sha256": "654f719a155514b993a886e7a29ec51268aa7e1c2386986c547eac7fc41e915b",
+    "size": 2837
+  },
+  "jarvis_first/workbench-audit/e2e-provenance.cjs": {
+    "sha256": "bdbc172d87a669ec074c47768650b434428682d43facfc4f590b76e276efa422",
+    "size": 4698
+  },
+  "jarvis_first/workbench-audit/e2e-provenance.json": {
+    "sha256": "c0e558d5a79c1c06b72d84ecfc58d375daf515a6cee6f7c0cce34dfef0dd8227",
+    "size": 35551
+  },
+  "jarvis_first/workbench-audit/presentation-independent.json": {
+    "sha256": "6f243e6740ef70ee95ae50f70522e194b5877603a84572687fd54f2a9126e3c9",
+    "size": 2688
+  },
+  "jarvis_first/workbench/ai-http-test-results.json": {
+    "sha256": "a028bf8c6184e487cc4c669b44e530f81cfd5b18e2d625a338e59c429cdee08d",
+    "size": 22849
+  },
+  "jarvis_first/workbench/ai-review.cjs": {
+    "sha256": "6c37e2c797669d9aec8a21f91a3424d8bc724cd16352d5962faee405ee2b6022",
+    "size": 8254
+  },
+  "jarvis_first/workbench/ai.html": {
+    "sha256": "120fd9d35bd12ab69421993541ad576e7e6ccd6c212117e1a48edafcd75b5066",
+    "size": 14886
+  },
+  "jarvis_first/workbench/d-guard-http-test.cjs": {
+    "sha256": "e014b5a2d209cc5814dd93d456861746c3f2e47b41a10c9d306b322861f15d35",
+    "size": 4056
+  },
+  "jarvis_first/workbench/generic-example.json": {
+    "sha256": "5ee7c9d8755f5b518af493e8074a092af9a8c2dedafaea0314dcc48abd194a5d",
+    "size": 1199
+  },
+  "jarvis_first/workbench/generic-http-results.json": {
+    "sha256": "097453af24b4864554e4ea6d07a932434737b40f98514b4e3f3b304bb6446267",
+    "size": 7953
+  },
+  "jarvis_first/workbench/http-test.cjs": {
+    "sha256": "c5e29896a7cf1717711a2369ea57a56259b81d2d05175e19b1a027abbe5f2c3d",
+    "size": 3091
+  },
+  "jarvis_first/workbench/index.html": {
+    "sha256": "6b76165892848565cd1f5c137c02324e939caedcf6b7ed0ee5a1f453b30a6e2d",
+    "size": 4536
+  },
+  "jarvis_first/workbench/lookup.py": {
+    "sha256": "32b7ae4b92f76239583eedd1b52f72398bdd3f5697ccdd7ba73d645d6093b179",
+    "size": 1017
+  },
+  "jarvis_first/workbench/matrix-bridge.cjs": {
+    "sha256": "08d80b7e0940a6d1787642231836078be0293c952b624c5891adb19fac4cc90e",
+    "size": 2624
+  },
+  "jarvis_first/workbench/matrix-development.json": {
+    "sha256": "3a95d9cdadae78a8e02de510de8bda71fe6d0651c838e34b5195e28e7e4e2bcc",
+    "size": 2663
+  },
+  "jarvis_first/workbench/matrix-http-results.json": {
+    "sha256": "2632538e588b263a0df70ee6acad255169eb37cccbc96005a3a7864b19c6145f",
+    "size": 8853
+  },
+  "jarvis_first/workbench/public-development.json": {
+    "sha256": "4b3ec905a16d4fcb66b011106b7391413f82ee015875359cae7bd7bec70c1f9a",
+    "size": 1581
+  },
+  "jarvis_first/workbench/server.cjs": {
+    "sha256": "7c029771dcd0840e2c8fd54488a268f72a70efe46b5ffc4cf2a1ca4a7d7188e1",
+    "size": 4459
+  },
+  "jarvis_first/workbench/verify-live-import.cjs": {
+    "sha256": "2db6a094fed028345b766142ae16b31d35b0dc4ae4a8b465fcb33a58dacf67be",
+    "size": 654
+  },
+  "\u7ed3\u679c\u548c\u8fb9\u754c_\u7ed9\u7b2c\u4e00\u6b21\u770b\u7684\u4eba.md": {
+    "sha256": "388b2c8e64eb293392cf7f5e845eda375b29de85bbe51276440fab8dd303d9a9",
+    "size": 3332
+  }
+}

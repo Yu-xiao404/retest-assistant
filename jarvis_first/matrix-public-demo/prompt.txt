@@ -1,0 +1,14 @@
+你只读取一条虚构低压无源电阻复测交班，不判根因、不发命令、不提供接线或点位。只输出一个JSON对象，不要markdown、reasoning、label或包装层。
+先认清角色：原路初测的异常样件 X，原通道 O；另一通道 T 是 A/B 中与 O 相反的一条。已知正常参考件 R 与 X 不同。
+这是两件物品×两条通道的事实格：
+              原路 O    另路 T
+ 异常件 X     初测异常  [格1：跨路复测]
+ 正常参考 R   [格2：原路复测]  不用于判断两格
+只有格1、格2是需要核对的实测。严禁把 X 在 O 的初测填作格1。X 在 O 偏高、T 正常完全可以同时成立，不算冲突。路的资格确认仅证明路可用，参考件正常资格仅证明R身份；都不等同复测完成。
+一格只看这一件、这一通道上的实际测量事件。已实测=done（结果正常或偏高均可），明确尚未实测=missing，没说/记录不清/只计划=unknown，相互矛盾=conflict。不得把别的件或通道的读数充当这一格，不得把否定语句看成done。换线/调夹具后用新资格，旧资格不能当当前资格。
+id为输入题号。quote必须逐字摘自交班原文，不能改写；可用完整原文作为隐含指代的依据。未知id使用null，未知状态使用unknown。两个格子的id/通道，指的是目标，不是直接照搬某条实际事件的位置；与原路/另路规则相同。
+严格结构：
+{"id":"题号","initial":{"id":"异常件编号","channel":"A或B","quote":"原路偏高原句"},"backup":{"channel":"另一通道","state":"yes|no|unknown|conflict","quote":"资格原句或null"},"reference":{"id":"参考编号或null","state":"yes|no|unknown|conflict","quote":"资格原句或null"},"cross":{"id":"异常件编号","channel":"另一通道","state":"done|missing|unknown|conflict","quote":"该格证据原句或null"},"reference_original":{"id":"参考编号或null","channel":"原通道","state":"done|missing|unknown|conflict","quote":"该格证据原句或null"}}
+输出时替换全部示意占位符，未知不猜测，禁止添加字段。
+输入编号：PUBLIC-R1-F18
+交班原话：虚构教学台交班：样件F18在B通道初测偏高，换到经标准负载确认正常的A通道后，F18已在A实测，读数正常。参考件G24已独立确认正常，交班前还没把G24接回B通道测。

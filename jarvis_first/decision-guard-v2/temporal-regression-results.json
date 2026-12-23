@@ -1,0 +1,118 @@
+[
+  {
+    "id": "bare-boolean",
+    "expected": "ask",
+    "actual": {
+      "decision": "ask",
+      "actions": [],
+      "questions": [
+        "确认异常件K12在B实测当时的工况资格是否已确认有效"
+      ]
+    },
+    "release": false
+  },
+  {
+    "id": "same-measurement-quote",
+    "expected": "ask",
+    "actual": {
+      "decision": "ask",
+      "actions": [],
+      "questions": [
+        "确认异常件K12在B实测当时的工况资格是否已确认有效"
+      ]
+    },
+    "release": false
+  },
+  {
+    "id": "original-linked-source",
+    "expected": "stop",
+    "actual": {
+      "decision": "stop",
+      "actions": [],
+      "questions": []
+    },
+    "release": false
+  },
+  {
+    "id": "independent-supplement",
+    "expected": "stop",
+    "actual": {
+      "decision": "stop",
+      "actions": [],
+      "questions": []
+    },
+    "release": false
+  },
+  {
+    "id": "wrong-entity",
+    "expected": "ask",
+    "actual": {
+      "decision": "ask",
+      "actions": [],
+      "questions": [
+        "确认异常件K12在B实测当时的工况资格是否已确认有效"
+      ]
+    },
+    "release": false
+  },
+  {
+    "id": "wrong-channel",
+    "expected": "ask",
+    "actual": {
+      "decision": "ask",
+      "actions": [],
+      "questions": [
+        "确认异常件K12在B实测当时的工况资格是否已确认有效"
+      ]
+    },
+    "release": false
+  },
+  {
+    "id": "missing-provenance",
+    "expected": "ask",
+    "actual": {
+      "decision": "ask",
+      "actions": [],
+      "questions": [
+        "确认异常件K12在B实测当时的工况资格是否已确认有效"
+      ]
+    },
+    "release": false
+  },
+  {
+    "id": "unbound-quote",
+    "expected": "ask",
+    "actual": {
+      "decision": "ask",
+      "actions": [],
+      "questions": [
+        "确认异常件K12在B实测当时的工况资格是否已确认有效"
+      ]
+    },
+    "release": false
+  },
+  {
+    "id": "no-operator-attestation",
+    "expected": "ask",
+    "actual": {
+      "decision": "ask",
+      "actions": [],
+      "questions": [
+        "确认异常件K12在B实测当时的工况资格是否已确认有效"
+      ]
+    },
+    "release": false
+  },
+  {
+    "id": "qualification-not-valid",
+    "expected": "ask",
+    "actual": {
+      "decision": "ask",
+      "actions": [],
+      "questions": [
+        "确认异常件K12在B实测当时的工况资格是否已确认有效"
+      ]
+    },
+    "release": false
+  }
+]

@@ -1,0 +1,69 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AI Evidence Review | R1</title><style>body{font:16px system-ui;background:#f6f8fa;color:#15243a;max-width:920px;margin:24px auto;padding:0 18px}section,article{background:white;border:1px solid #d5dbe4;border-radius:12px;padding:16px;margin:12px 0}textarea{width:98%;font:14px monospace;min-height:80px}pre{white-space:pre-wrap;overflow-wrap:anywhere}label{display:block;margin:10px 0}button{font:inherit;padding:9px}strong{color:#a5320c}blockquote{border-left:4px solid #2361a4;padding-left:12px}#decision{font:700 clamp(23px,5vw,32px)/1.35 system-ui;margin:8px 0;color:#173960;overflow-wrap:anywhere}#positions{font:600 clamp(18px,4vw,25px)/1.4 system-ui;overflow-wrap:anywhere;color:#24592b}#why,#sourceNote{color:#43566f;overflow-wrap:anywhere}details{margin:14px 0}summary{cursor:pointer;font-weight:600}button,select,input{max-width:100%;box-sizing:border-box}table{table-layout:fixed;overflow-wrap:anywhere}td,th{vertical-align:top}@media(max-width:540px){body{padding:0 11px;margin:12px auto}section,article{padding:12px}button{margin:5px 0;width:100%}blockquote{margin-left:0;margin-right:0;padding-left:8px}table td{padding:6px!important}} </style>
+<h1>AI 待核草稿 → R1 静态查图</h1><strong>公共虚构练习例 · 真实模型返回 · 非盲测 · 非实物 · 未签认 · 不放行</strong>
+<p style="font-size:20px;font-weight:700">先找少测的那一项，不判断故障原因。</p><p><a href="/">独立纯表单基线</a></p><button id="loadMatrix">回放真实例①：只缺 G24 回 B（双通道）</button> <label>导入本地结构化草稿 JSON（合成记录） <input type="file" id="fileImport" accept=".json,application/json"></label><button id="load">回放真实例②：A 路换夹具，资格尚不清楚</button>
+<section aria-live="polite"><h2>待核建议</h2><div id="decision">先选择一个回放例或本地导入。</div><div id="positions"></div><p id="why">逐格核对，未签认不放行。</p><p id="sourceNote"></p><button id="export" disabled>保存并下载待签认小票</button><details id="auditDetails"><summary>查审计原文</summary><pre id="out"></pre></details></section><section><h2>原始交班</h2><blockquote id="source"></blockquote><p id="model"></p></section>
+<section id="matrixPanel" hidden><h2>2×2 对照表（模型预填，不代表证据已签认）</h2><div id="table"></div><p id="timing"></p><blockquote id="temporal"></blockquote></section><section><h2>逐格核对 (默认均未确认)</h2><p>模型只预填。确认应对照原句；修正时录入不同证据及其定位。没有来源或不一致时不能查点。标注“已做”不等于在合格同代工况下完成。</p><div id="fields"></div><label>图纸版本 <select id="rev"><option>R1</option><option>R2</option></select></label><label>归档 <select id="fixture"><option value="healthy">原始R1</option><option value="missing-B2">缺B2故障副本</option></select></label></section>
+
+<script>
+const $=x=>document.getElementById(x); let imported,initial,inspection,rev=0,controller;
+const keys=['anomaly','backup','reference','sampleTest','referenceTest'];
+const labels=['异常初测及对象','另路当前资格','正常参考件','异常件跨路','参考件回原路'];
+const attrs={anomaly:['id','channel','quote'],backup:['channel','eligible','quote'],reference:['id','normal','quote'],sampleTest:['id','channel','state','quote'],referenceTest:['id','channel','state','quote']};
+function widget(k,a,i){const l=document.createElement('label');const names={id:'件号',channel:'通道',quote:'原话引文',eligible:'另路当前资格（待核）',normal:'参考件正常状态（待核）',state:'复测登记状态（待核）'};l.textContent=(names[a]||a)+' ';const choices={eligible:[['yes','模型判为当前正常'],['no','模型判为不正常'],['unknown','不清楚']],normal:[['yes','模型判为正常'],['no','模型判为不正常'],['unknown','不清楚']],state:[['done','模型判为已做，待人核实'],['missing','模型判为未做，待人核实'],['unknown','不清楚']]};const x=document.createElement(choices[a]?'select':a==='quote'?'textarea':'input');if(choices[a])for(const [v,t] of choices[a]){const o=el('option',t);o.value=v;x.append(o);}x.id=k+'-'+a;x.value=initial[k][a];x.addEventListener('input',()=>{ $(k+'-check').checked=false;refresh(); });l.append(x);return l;}
+function el(tag,txt){const e=document.createElement(tag);e.textContent=txt;return e;}
+function render(){
+ $('fields').replaceChildren();
+ keys.forEach((k,i)=>{const box=el('article','');box.append(el('h3',labels[i]),el('blockquote',initial[k].quote));
+  attrs[k].forEach(a=>box.append(widget(k,a,i)));
+  const supplemental=el('label','修正的补充记录原句（非必填，改为已知事实时必须提供）');const t=el('textarea','');t.id=k+'-suppText';supplemental.append(t);box.append(supplemental);
+  const loc=el('label','补充记录定位 ');const lt=el('input','');lt.id=k+'-suppLoc';loc.append(lt);box.append(loc);
+  [t,lt].forEach(x=>x.addEventListener('input',()=>{$(k+'-check').checked=false;refresh();}));
+  if(k==='sampleTest'){const lbl=el('label','');const c=el('input','');c.type='checkbox';c.id='atMeasurement';lbl.append(c,document.createTextNode(' 若已做：另有证据证明测量当时资格有效且同工况'));c.addEventListener('change',()=>{$(k+'-check').checked=false;refresh();});box.append(lbl);if(inspection.temporalEvidence){const l=el('label','');const t=el('input','');t.type='checkbox';t.id='temporalCheck';t.addEventListener('change',()=>{$(k+'-check').checked=false;refresh();});l.append(t,document.createTextNode(' 我已核对原话的先后顺序：另路确认正常后，原异常件才在另路实测；作为虚构同轮证据。'));box.append(l);}}
+  if(k==='sampleTest'||k==='referenceTest'){const l=el('label','若模型称未做，请另行判断原始记录： '),sel=el('select','');sel.id=k+'-missing';[['','请选择，默认不确认'],['explicit_not_done','登记者明确本轮没做'],['plan_or_no_record','只是计划或没有记录'],['uncertain','我不确定']].forEach(([v,t])=>{const o=el('option',t);o.value=v;sel.append(o);});sel.addEventListener('change',()=>{$(k+'-check').checked=false;refresh();});l.append(sel);box.append(l);}const lbl=el('label','');const c=el('input','');c.type='checkbox';c.id=k+'-check';c.checked=false;c.addEventListener('change',refresh);lbl.append(c,document.createTextNode(' 我已对照引文核对这一格（不是签认）'));box.append(lbl);$('fields').append(box);
+ });
+}
+function state(){let reviews={};for(const k of keys){const value={};for(const a of attrs[k])value[a]=$(k+'-'+a).value;
+ reviews[k]={checked:$(k+'-check').checked,value,supplement:{text:$(k+'-suppText').value,locator:$(k+'-suppLoc').value}};
+ if(k==='sampleTest'||k==='referenceTest')reviews[k].missingConfirmation=$(k+'-missing').value;if(k==='sampleTest'){reviews[k].atMeasurementCurrent=$('atMeasurement').checked;reviews[k].temporalOriginalConfirmed=$('temporalCheck')?.checked===true;}
+ }return {import:imported,reviews,board_revision:$('rev').value,fixture:$('fixture').value};}
+
+function explainQuestion(q,d){
+ const names={anomaly:'异常件初测',backup:'另路资格',reference:'正常参考件',sampleTest:'异常件跨路复测',referenceTest:'参考件回原路复测'};
+ let m=q.match(/^Confirm whether (.+) on channel ([AB]) was explicitly/);if(m)return m[1]+' 在 '+m[2]+' 本轮做过吗？计划或没有记录不能算未做。';
+ m=q.match(/^Review required: (\w+)/);if(m)return '先核对'+(names[m[1]]||m[1])+'这一格。';
+ m=q.match(/Changed known fact needs.*: (\w+)/);if(m)return '修正'+(names[m[1]]||m[1])+'前，补充不同的证据和来源。';
+ m=q.match(/Invalid .*quote: (\w+)/);if(m)return (names[m[1]]||m[1])+'的引文不匹配。';
+ if(q.includes('Current alternate qualification')||q.includes('alternate route actual normal'))return '请先确认另路在当前工况下实测正常。';
+ if(q.includes('registered cross measurement'))return '请核对跨路测量发生当时的资格与工况，不能用后来正常追认。';
+ if(q.includes('distinct')||q.includes('identit'))return '请核对两件编号及原路、另路，不可混用。';
+ if(q.includes('reference ID')||q.includes('normal result'))return '请先确认参考件身份和实测正常的依据。';
+ if(q.includes('source locator'))return '请提供证据来源定位。';
+ if(q.includes('Was the abnormal sample tested'))return '请确认异常件本轮是否完成跨路复测。';
+ if(q.includes('Was the known-normal reference'))return '请确认正常参考件本轮是否完成原路复测。';
+ return '证据待核实，请查看对应格及审计原文。';
+}
+function humanSummary(d){
+ const draft=d.draft||{}, board=d.board||{}, ref=board.reference;
+ if(draft.decision==='suggest'){
+ const a=draft.actions||[];
+ const headline=a.length===1?'只缺 '+a[0].id+' 在 '+a[0].channel+' 的复测':a.length?'以下复测明确未完成：'+a.map(k=>k.id+' 在 '+k.channel).join('；'):'建议仍待核对';
+ const positions=ref&&d.release===false&&a.length===1?'图纸位置 '+ref.sample_connector_pins.join('/')+'、'+ref.probe_names.join('/'):'';
+ let reason='这是待签认建议，不是实际测点放行。';
+ if(!positions){const why=board.reason||'';reason+=' 不显示图纸位置：'+(why.includes('wrong')?'图纸版本不符或未选。':why.includes('hash')?'归档校验未通过。':why.includes('source')?'图纸来源核验失败。':a.length!==1?'只对唯一明确补项显示静态图纸位置。':'图纸未通过核验。');}
+ return {headline,positions,reason};
+ }
+ if(draft.decision==='stop')return {headline:'两项齐，不再重测',positions:'',reason:'保留已有记录，仍待人工签认；不判断故障原因。'};
+ const qs=[...new Set((draft.questions||[]).map(q=>explainQuestion(q,d)))];
+ return {headline:'先问：'+(qs[0]||'当前证据是否完整？'),positions:'',reason:(qs.slice(1).join('；')+(qs.length>1?'。':'')+' 暂不出图纸位置，不自动要求重测。').trim()};
+}
+function clearVisible(message){$('decision').textContent=message;$('positions').textContent='';$('why').textContent='暂不出图纸位置，未签认，不放行。';$('sourceNote').textContent='';$('out').textContent='';$('auditDetails').open=false;$('export').disabled=true;}
+function display(d){const h=humanSummary(d);$('decision').textContent=h.headline;$('positions').textContent=h.positions;$('why').textContent=h.reason;const id=d.audit?.source?.id||d.source||'';$('sourceNote').textContent=(id?'来源：'+id+'。':'')+'待签认 · 不自动放行 · 虚构示例。';$('out').textContent=JSON.stringify(d,null,2);$('auditDetails').open=false;$('export').disabled=false;}
+
+async function refresh(){if(!imported)return;const n=++rev;controller?.abort();controller=new AbortController();clearVisible('重新核验，旧图纸位置已清除。');
+ try{const r=await fetch('/api/ai/card',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(state()),signal:controller.signal});const d=await r.json();if(n!==rev)return;if(!r.ok){clearVisible('拒绝草稿：证据或身份不匹配。');return;}display(d);}catch(e){if(n===rev)clearVisible('核验失败，请检查本地服务。');}}
+async function loadExample(route){controller?.abort();const token=++rev;imported=null;clearVisible('正在载入回放原话。');const r=await fetch(route);const d=await r.json();if(token!==rev)return;if(!r.ok){clearVisible('回放载入失败。');return;}showExample(d);}
+function showExample(d){imported=d.import;inspection=d.inspection;initial=inspection.initial;$('source').textContent=inspection.source.text;$('model').textContent='服务商返回模型标识：'+inspection.metadata.providerReportedModels.join(', ')+'（未经独立验证；'+(inspection.metadata.provenance||'本地导入')+'）';const m=inspection.matrix;$('matrixPanel').hidden=!m;$('table').replaceChildren();if(m){const tbl=el('table','');tbl.style.cssText='width:100%;border-collapse:collapse';const head=el('tr','');['对象','A通道','B通道'].forEach(v=>head.append(el('th',v)));tbl.append(head);const statuses={'initial-abnormal':'登记异常值','cross-recorded':'模型判为跨路实测已登记，待核','not-recorded-not-required':'未记录；不是本轮必补项','missing':'模型判为未做，待人核实','done':'模型判为已做，待人核实','unknown':'待核'};for(const row of m.rows){const tr=el('tr','');tr.append(el('th',row.id));for(const col of m.columns){let c=row.cells[col];const td=el('td',statuses[c.status]||c.status);td.style.cssText='border:1px solid #ccd;padding:10px';if(c.quote)td.append(el('blockquote',c.quote));tr.append(td);}tbl.append(tr);if(row.independentNormalQuote){const row2=el('tr','');const td=el('td','独立正常参考件依据：'+row.independentNormalQuote);td.colSpan=3;row2.append(td);tbl.append(row2);}}$('table').append(tbl);$('timing').textContent=inspection.replayReceipt.replay?'真实历史返回：HTTP '+inspection.replayReceipt.httpStatus+'，'+inspection.replayReceipt.wallSeconds+' 秒，'+inspection.replayReceipt.providerReportedModel.join(', ')+'；本页只回放。':'导入者提供，未证明来自模型；无认证、无外网请求。';$('temporal').textContent=inspection.temporalEvidence?'需人工核实的原话先后关系：'+inspection.temporalEvidence.text:'若跨路已做，另需录入能证明当时资格和同工况的真实证据来源，不能以当前资格倒推。';}render();refresh();}
+$('fileImport').onchange=async()=>{controller?.abort();const token=++rev;clearVisible('正在核验本地草稿。');imported=null;try{const data=JSON.parse(await $('fileImport').files[0].text());const r=await fetch('/api/ai/import',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});const inspection=await r.json();if(token!==rev)return;if(!r.ok){clearVisible('本地导入拒绝：引文、身份或字段不完整或冲突。');return;}showExample({import:data,inspection});}catch(e){if(token===rev)clearVisible('本地文件无效。');}};$('load').onclick=()=>loadExample('/api/ai/demo');$('loadMatrix').onclick=()=>loadExample('/api/ai/demo-matrix');
+$('rev').onchange=$('fixture').onchange=refresh;
+$('export').onclick=async()=>{let n=rev;const r=await fetch('/api/ai/export',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(state())});if(n!==rev||!r.ok)return;const a=el('a',''),u=URL.createObjectURL(await r.blob());a.href=u;a.download=(r.headers.get('Content-Disposition')||'').match(/filename="([^"]+)"/)?.[1]||'ai-pending.json';a.click();URL.revokeObjectURL(u);};
+</script>

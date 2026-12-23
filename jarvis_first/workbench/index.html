@@ -1,0 +1,22 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>R1 Retest Draft Workbench</title><style>body{font:16px system-ui;background:#f3f6fa;color:#15243a;max-width:900px;margin:30px auto;padding:0 20px}section{background:white;padding:18px;border-radius:12px;margin:16px 0;border:1px solid #d5dbe4}label{display:block;margin:12px 0}select,input{font:inherit;padding:5px}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#edf2f8;padding:12px;border-radius:8px}button{font:inherit;padding:12px;background:#1553a1;color:white;border:0;border-radius:6px}strong{color:#a5320c}</style>
+<h1>R1 | 复测证据卡</h1><strong>虚构样例 · 非盲测 · 非实物 · 待签认 · 永不自动放行</strong>
+<p><a href="/ai">AI review workbench</a> | Independent manual baseline below</p><section><h2>1. 核对班次起点</h2><label>异常件 <input id="sample" value="SIM-X71"></label><label>参考件 <input id="ref" value="SIM-R81"></label><label>原路 <select id="origin"><option>A</option><option>B</option></select></label><label><input type="checkbox" id="normal"> 对照来源，参考件本轮实际正常</label><label><input type="checkbox" id="identity"> 我已对号核对两件身份（仅模拟输入，不是签认）</label></section>
+<section><h2>2. 证据卡：3个状态 + 1个定位</h2><label>另路当前实际资格 <select id="qualification"><option value="unknown">未知 / 工况改变</option><option value="valid">实际确认正常</option></select></label><label>异常件跨路 <select id="sampleState"><option value="unknown">不清楚</option><option value="pending">明确未做</option><option value="done_valid_current">已做，测量当时有效同代工况</option><option value="done_unverified">已做，当时资格未确认</option><option value="done_previous">已做，旧工况</option></select></label><label>参考件原路 <select id="refState"><option value="unknown">不清楚</option><option value="pending">明确未做</option><option value="done">已做</option></select></label><label>来源定位 <input id="source" value="synthetic://workbench-demo"></label><label>图纸版本 <select id="revision"><option>R1</option><option>R2</option></select></label><label>冻结档案核验 <select id="fixture"><option value="healthy">原始R1归档</option><option value="missing-B2">独立故障副本：缺 B2</option></select></label></section>
+<section><h2>3. 当前待签认建议卡</h2><p id="decision">正在核验…</p><pre id="result"></pre><button id="export" disabled>导出当前未签认小票</button></section>
+<script>
+const $=id=>document.getElementById(id);
+const state=()=>({header:{sample:$('sample').value,ref:$('ref').value,origin:$('origin').value,referenceNormal:$('normal').checked,identityConfirmed:$('identity').checked},form:{qualification:$('qualification').value,sample:$('sampleState').value,reference:$('refState').value,source:$('source').value},fixture:$('fixture').value,board_revision:$('revision').value});
+let epoch=0,controller;
+async function refresh(){
+ const token=++epoch;controller?.abort();controller=new AbortController();
+ $('decision').textContent='正在核验…旧测点已清除';$('result').textContent='';$('export').disabled=true;
+ try{const r=await fetch('/api/card',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(state()),signal:controller.signal});const d=await r.json();if(token!==epoch)return;
+ if(!r.ok){$('decision').textContent='输入无效 / 未放行';return;}
+ $('decision').textContent=({suggest:'补：候选复测建议',stop:'停：记录齐',ask:'问：证据不足'})[d.draft.decision]+' | 待签认；未放行';
+ $('result').textContent=JSON.stringify(d,null,2);$('export').disabled=false;
+ }catch(e){if(token===epoch)$('decision').textContent='核验失败，测点不可用';}
+}
+document.querySelectorAll('input,select').forEach(x=>{x.addEventListener('input',refresh);x.addEventListener('change',refresh);});
+$('export').onclick=async()=>{const token=epoch;$('export').disabled=true;try{const r=await fetch('/api/export',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(state())});if(token!==epoch||!r.ok)return;const blob=await r.blob(),u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=(r.headers.get('Content-Disposition')||'').match(/filename="([^"]+)"/)?.[1]||'pending-receipt.json';a.click();URL.revokeObjectURL(u);}finally{if(token===epoch)$('export').disabled=false;}};
+refresh();
+</script></html>

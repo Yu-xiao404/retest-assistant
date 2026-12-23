@@ -1,0 +1,30 @@
+{
+  "item": {
+    "id": "API-LAB-2",
+    "text": "公共练习台：K313在B实测偏高，已知正常的参考件M390在B正常。A刚换过治具，复核是否合格没有记录。K313暂未上A。"
+  },
+  "receipt": {
+    "index": 1,
+    "input_sha256": "1e9ff349ca53aea1f919bdcce68ad73366f51a89f6e56494b2d6b7409e98674b",
+    "input_bytes": 1401,
+    "cli_input_limit_bytes": 16384,
+    "business_output": "{\"id\":\"API-LAB-2\",\"anomaly\":{\"id\":\"K313\",\"channel\":\"B\",\"quote\":\"K313在B实测偏高\"},\"backup\":{\"channel\":\"A\",\"eligible\":\"unknown\",\"quote\":\"A刚换过治具，复核是否合格没有记录。\"},\"reference\":{\"id\":\"M390\",\"normal\":\"yes\",\"quote\":\"已知正常的参考件M390在B正常\"},\"sampleTest\":{\"id\":\"K313\",\"channel\":\"A\",\"state\":\"missing\",\"quote\":\"K313暂未上A。\"},\"referenceTest\":{\"id\":\"M390\",\"channel\":\"B\",\"state\":\"done\",\"quote\":\"已知正常的参考件M390在B正常\"},\"ambiguity\":[]}",
+    "status": "completed",
+    "requested_model_echo": "gpt-6.1-sol",
+    "elapsed_s": 9.3,
+    "input_tokens": 9745,
+    "output_tokens": 417,
+    "exit_code": 0,
+    "elapsed_wall_s": 9.344,
+    "network": {
+      "actual_request_model": "gpt-6-astra",
+      "http_status": 200
+    },
+    "returned_model_identifiers": [
+      "gpt-6-astra"
+    ],
+    "model_identity_note": "response model identifier, if present, is a provider report, not independently authenticated; requested_model_echo is not actual backend identity",
+    "cli_stdout_chars": 615,
+    "cli_stderr_chars": 0
+  }
+}

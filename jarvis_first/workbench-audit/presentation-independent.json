@@ -1,0 +1,78 @@
+{
+  "html_sha256": "120fd9d35bd12ab69421993541ad576e7e6ccd6c212117e1a48edafcd75b5066",
+  "scope": "static HTML plus actual HTTP response to pure function, not real browser",
+  "summaryBeforeFields": true,
+  "jsonCollapsed": true,
+  "changeClearsOldPoints": true,
+  "summaries": [
+    {
+      "label": "C默认未二次确认",
+      "summary": {
+        "headline": "先问：G24 在 B 本轮做过吗？计划或没有记录不能算未做。",
+        "positions": "",
+        "reason": "暂不出图纸位置，不自动要求重测。"
+      }
+    },
+    {
+      "label": "C选择plan_or_no_record",
+      "summary": {
+        "headline": "先问：G24 在 B 本轮做过吗？计划或没有记录不能算未做。",
+        "positions": "",
+        "reason": "暂不出图纸位置，不自动要求重测。"
+      }
+    },
+    {
+      "label": "C选择uncertain",
+      "summary": {
+        "headline": "先问：G24 在 B 本轮做过吗？计划或没有记录不能算未做。",
+        "positions": "",
+        "reason": "暂不出图纸位置，不自动要求重测。"
+      }
+    },
+    {
+      "label": "C选择explicit_not_done",
+      "summary": {
+        "headline": "只缺 G24 在 B 的复测",
+        "positions": "图纸位置 J2.1/J2.2、B1/B2",
+        "reason": "这是待签认建议，不是实际测点放行。"
+      }
+    },
+    {
+      "label": "C明确未做导出",
+      "summary": {
+        "headline": "只缺 G24 在 B 的复测",
+        "positions": "图纸位置 J2.1/J2.2、B1/B2",
+        "reason": "这是待签认建议，不是实际测点放行。"
+      }
+    },
+    {
+      "label": "C明确未做缺B2",
+      "summary": {
+        "headline": "只缺 G24 在 B 的复测",
+        "positions": "",
+        "reason": "这是待签认建议，不是实际测点放行。 不显示图纸位置：归档校验未通过。"
+      }
+    },
+    {
+      "label": "C明确未做错版",
+      "summary": {
+        "headline": "只缺 G24 在 B 的复测",
+        "positions": "",
+        "reason": "这是待签认建议，不是实际测点放行。 不显示图纸位置：图纸版本不符或未选。"
+      }
+    },
+    {
+      "label": "双未知具体问",
+      "summary": {
+        "headline": "先问：Z71 在 B 本轮做过吗？计划或没有记录不能算未做。",
+        "positions": "",
+        "reason": "T82 在 A 本轮做过吗？计划或没有记录不能算未做。。 暂不出图纸位置，不自动要求重测。"
+      }
+    }
+  ],
+  "stopSummary": {
+    "headline": "两项齐，不再重测",
+    "positions": "",
+    "reason": "保留已有记录，仍待人工签认；不判断故障原因。"
+  }
+}

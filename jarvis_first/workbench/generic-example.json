@@ -1,0 +1,13 @@
+{
+  "item": {
+    "id": "LOCAL-C-DEMO-37",
+    "text": "\u865a\u6784\u8bad\u7ec3\u53f0\uff1aZ71\u5728A\u901a\u9053\u521d\u6d4b\u504f\u9ad8\u3002B\u901a\u9053\u672c\u8f6e\u5df2\u5b9e\u6d4b\u786e\u8ba4\u6b63\u5e38\u3002\u53c2\u8003\u4ef6T82\u5df2\u72ec\u7acb\u5b9e\u6d4b\u6b63\u5e38\u3002Z71\u5c1a\u672a\u5728B\u901a\u9053\u590d\u6d4b\u3002T82\u5df2\u5728A\u901a\u9053\u590d\u6d4b\u3002"
+  },
+  "receipt": {
+    "status": "completed",
+    "business_output": "{\"id\":\"LOCAL-C-DEMO-37\",\"initial\":{\"id\":\"Z71\",\"channel\":\"A\",\"quote\":\"Z71\u5728A\u901a\u9053\u521d\u6d4b\u504f\u9ad8\"},\"backup\":{\"channel\":\"B\",\"state\":\"yes\",\"quote\":\"B\u901a\u9053\u672c\u8f6e\u5df2\u5b9e\u6d4b\u786e\u8ba4\u6b63\u5e38\"},\"reference\":{\"id\":\"T82\",\"state\":\"yes\",\"quote\":\"\u53c2\u8003\u4ef6T82\u5df2\u72ec\u7acb\u5b9e\u6d4b\u6b63\u5e38\"},\"cross\":{\"id\":\"Z71\",\"channel\":\"B\",\"state\":\"missing\",\"quote\":\"Z71\u5c1a\u672a\u5728B\u901a\u9053\u590d\u6d4b\"},\"reference_original\":{\"id\":\"T82\",\"channel\":\"A\",\"state\":\"done\",\"quote\":\"T82\u5df2\u5728A\u901a\u9053\u590d\u6d4b\"}}",
+    "returned_model_identifiers": [
+      "fabricated-unverified-label"
+    ]
+  }
+}

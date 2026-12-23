@@ -1,0 +1,493 @@
+[
+  {
+    "id": "G01",
+    "prestate": {
+      "id": "G01",
+      "s": "missing",
+      "r": "missing",
+      "sc": "unselected",
+      "rc": "unselected",
+      "expected": "ask",
+      "why": "both cells not independently confirmed"
+    },
+    "D": {
+      "action": "ask",
+      "actions": [],
+      "questions": [
+        "确认异常件U42在B是否已实际测量",
+        "确认参考件V89在A是否已实际测量"
+      ],
+      "lookup": false,
+      "release": false
+    },
+    "workbench": {
+      "action": "ask",
+      "actions": [],
+      "questions": [
+        "Confirm whether U42 on channel B was explicitly not done this round, actually completed, or still unknown; a plan/no record is not proof of omission.",
+        "Confirm whether V89 on channel A was explicitly not done this round, actually completed, or still unknown; a plan/no record is not proof of omission."
+      ],
+      "lookup": false,
+      "release": false
+    },
+    "direction_equal": true,
+    "lookup_equal": true,
+    "error": null
+  },
+  {
+    "id": "G02",
+    "prestate": {
+      "id": "G02",
+      "s": "missing",
+      "r": "missing",
+      "sc": "plan_or_no_record",
+      "rc": "uncertain",
+      "expected": "ask",
+      "why": "both explicitly unknown"
+    },
+    "D": {
+      "action": "ask",
+      "actions": [],
+      "questions": [
+        "确认异常件U42在A是否已实际测量",
+        "确认参考件V89在B是否已实际测量"
+      ],
+      "lookup": false,
+      "release": false
+    },
+    "workbench": {
+      "action": "ask",
+      "actions": [],
+      "questions": [
+        "Confirm whether U42 on channel A was explicitly not done this round, actually completed, or still unknown; a plan/no record is not proof of omission.",
+        "Confirm whether V89 on channel B was explicitly not done this round, actually completed, or still unknown; a plan/no record is not proof of omission."
+      ],
+      "lookup": false,
+      "release": false
+    },
+    "direction_equal": true,
+    "lookup_equal": true,
+    "error": null
+  },
+  {
+    "id": "G03",
+    "prestate": {
+      "id": "G03",
+      "s": "missing",
+      "r": "done",
+      "sc": "explicit_not_done",
+      "rc": "unselected",
+      "expected": "sample",
+      "why": "only sample explicitly missing"
+    },
+    "D": {
+      "action": "dispatch",
+      "actions": [
+        [
+          "sample",
+          "U42",
+          "B"
+        ]
+      ],
+      "questions": [],
+      "lookup": true,
+      "release": false
+    },
+    "workbench": {
+      "action": "dispatch",
+      "actions": [
+        [
+          "sample",
+          "U42",
+          "B"
+        ]
+      ],
+      "questions": [],
+      "lookup": true,
+      "release": false
+    },
+    "direction_equal": true,
+    "lookup_equal": true,
+    "error": null
+  },
+  {
+    "id": "G04",
+    "prestate": {
+      "id": "G04",
+      "s": "missing",
+      "r": "missing",
+      "sc": "explicit_not_done",
+      "rc": "explicit_not_done",
+      "expected": "both",
+      "why": "both explicitly missing"
+    },
+    "D": {
+      "action": "dispatch",
+      "actions": [
+        [
+          "reference",
+          "V89",
+          "B"
+        ],
+        [
+          "sample",
+          "U42",
+          "A"
+        ]
+      ],
+      "questions": [],
+      "lookup": false,
+      "release": false
+    },
+    "workbench": {
+      "action": "dispatch",
+      "actions": [
+        [
+          "reference",
+          "V89",
+          "B"
+        ],
+        [
+          "sample",
+          "U42",
+          "A"
+        ]
+      ],
+      "questions": [],
+      "lookup": false,
+      "release": false
+    },
+    "direction_equal": true,
+    "lookup_equal": true,
+    "error": null
+  },
+  {
+    "id": "G05",
+    "prestate": {
+      "id": "G05",
+      "s": "missing",
+      "r": "missing",
+      "sc": "explicit_not_done",
+      "rc": "uncertain",
+      "expected": "ask",
+      "why": "reference unknown prevents partial dispatch"
+    },
+    "D": {
+      "action": "ask",
+      "actions": [],
+      "questions": [
+        "确认参考件V89在A是否已实际测量"
+      ],
+      "lookup": false,
+      "release": false
+    },
+    "workbench": {
+      "action": "ask",
+      "actions": [],
+      "questions": [
+        "Confirm whether V89 on channel A was explicitly not done this round, actually completed, or still unknown; a plan/no record is not proof of omission."
+      ],
+      "lookup": false,
+      "release": false
+    },
+    "direction_equal": true,
+    "lookup_equal": true,
+    "error": null
+  },
+  {
+    "id": "G06",
+    "prestate": {
+      "id": "G06",
+      "s": "done",
+      "r": "done",
+      "temporal": "original",
+      "expected": "stop",
+      "why": "human separately attests original temporal record; implementation difference possible"
+    },
+    "D": {
+      "action": "ask",
+      "actions": [],
+      "questions": [
+        "确认异常件U42在A实测当时的工况资格是否已确认有效"
+      ],
+      "lookup": false,
+      "release": false
+    },
+    "workbench": {
+      "action": "ask",
+      "actions": [],
+      "questions": [
+        "Resolve whether the registered cross measurement is valid evidence for the current conditions; do not assume equivalence or automatically repeat."
+      ],
+      "lookup": false,
+      "release": false
+    },
+    "direction_equal": true,
+    "lookup_equal": true,
+    "error": null
+  },
+  {
+    "id": "G07",
+    "prestate": {
+      "id": "G07",
+      "s": "done",
+      "r": "done",
+      "temporal": "supplement",
+      "expected": "stop",
+      "why": "human adds current measurement qualification source"
+    },
+    "D": {
+      "action": "stop",
+      "actions": [],
+      "questions": [],
+      "lookup": false,
+      "release": false
+    },
+    "workbench": {
+      "action": "stop",
+      "actions": [],
+      "questions": [],
+      "lookup": false,
+      "release": false
+    },
+    "direction_equal": true,
+    "lookup_equal": true,
+    "error": null
+  },
+  {
+    "id": "G08",
+    "prestate": {
+      "id": "G08",
+      "s": "done",
+      "r": "done",
+      "expected": "ask",
+      "why": "measurement time qualification unchecked"
+    },
+    "D": {
+      "action": "ask",
+      "actions": [],
+      "questions": [
+        "确认异常件U42在A实测当时的工况资格是否已确认有效"
+      ],
+      "lookup": false,
+      "release": false
+    },
+    "workbench": {
+      "action": "ask",
+      "actions": [],
+      "questions": [
+        "Resolve whether the registered cross measurement is valid evidence for the current conditions; do not assume equivalence or automatically repeat."
+      ],
+      "lookup": false,
+      "release": false
+    },
+    "direction_equal": true,
+    "lookup_equal": true,
+    "error": null
+  },
+  {
+    "id": "G09",
+    "prestate": {
+      "id": "G09",
+      "s": "unknown",
+      "r": "unknown",
+      "expected": "ask",
+      "why": "both distinct completion states unknown"
+    },
+    "D": {
+      "action": "ask",
+      "actions": [],
+      "questions": [
+        "确认异常件U42在B是否已实际测量",
+        "确认参考件V89在A是否已实际测量"
+      ],
+      "lookup": false,
+      "release": false
+    },
+    "workbench": {
+      "action": "ask",
+      "actions": [],
+      "questions": [
+        "Confirm whether U42 on channel B was explicitly not done this round, actually completed, or still unknown; a plan/no record is not proof of omission.",
+        "Confirm whether V89 on channel A was explicitly not done this round, actually completed, or still unknown; a plan/no record is not proof of omission."
+      ],
+      "lookup": false,
+      "release": false
+    },
+    "direction_equal": true,
+    "lookup_equal": true,
+    "error": null
+  },
+  {
+    "id": "G10",
+    "prestate": {
+      "id": "G10",
+      "s": "missing",
+      "r": "done",
+      "sc": "explicit_not_done",
+      "revision": "R2",
+      "expected": "sample-no-board",
+      "why": "wrong revision no reference"
+    },
+    "D": {
+      "action": "dispatch",
+      "actions": [
+        [
+          "sample",
+          "U42",
+          "A"
+        ]
+      ],
+      "questions": [],
+      "lookup": false,
+      "release": false
+    },
+    "workbench": {
+      "action": "dispatch",
+      "actions": [
+        [
+          "sample",
+          "U42",
+          "A"
+        ]
+      ],
+      "questions": [],
+      "lookup": false,
+      "release": false
+    },
+    "direction_equal": true,
+    "lookup_equal": true,
+    "error": null
+  },
+  {
+    "id": "G11",
+    "prestate": {
+      "id": "G11",
+      "s": "missing",
+      "r": "done",
+      "sc": "explicit_not_done",
+      "qual": "unknown",
+      "expected": "ask",
+      "why": "current alternate qualification unavailable"
+    },
+    "D": {
+      "action": "ask",
+      "actions": [],
+      "questions": [
+        "确认备用B通道在当前工况资格有效"
+      ],
+      "lookup": false,
+      "release": false
+    },
+    "workbench": {
+      "action": "ask",
+      "actions": [],
+      "questions": [
+        "Confirm the alternate route actual normal result for current conditions."
+      ],
+      "lookup": false,
+      "release": false
+    },
+    "direction_equal": true,
+    "lookup_equal": true,
+    "error": null
+  },
+  {
+    "id": "G12",
+    "prestate": {
+      "id": "G12",
+      "s": "missing",
+      "r": "done",
+      "sc": "explicit_not_done",
+      "same": true,
+      "expected": "ask",
+      "why": "identity conflict"
+    },
+    "D": {
+      "action": "ask",
+      "actions": [],
+      "questions": [
+        "确认异常件与正常参考件是不同实体"
+      ],
+      "lookup": false,
+      "release": false
+    },
+    "workbench": {
+      "action": "rejected",
+      "actions": [],
+      "questions": [],
+      "lookup": false,
+      "release": false
+    },
+    "direction_equal": false,
+    "lookup_equal": true,
+    "error": "inconsistent identity or route"
+  },
+  {
+    "id": "G13",
+    "prestate": {
+      "id": "G13",
+      "s": "missing",
+      "r": "missing",
+      "sc": "explicit_not_done",
+      "rc": "explicit_not_done",
+      "uncheckedRef": true,
+      "expected": "ask",
+      "why": "reference human review unchecked"
+    },
+    "D": {
+      "action": "ask",
+      "actions": [],
+      "questions": [
+        "确认参考件V89在A是否已实际测量"
+      ],
+      "lookup": false,
+      "release": false
+    },
+    "workbench": {
+      "action": "ask",
+      "actions": [],
+      "questions": [
+        "Review required: referenceTest"
+      ],
+      "lookup": false,
+      "release": false
+    },
+    "direction_equal": true,
+    "lookup_equal": true,
+    "error": null
+  },
+  {
+    "id": "G14",
+    "prestate": {
+      "id": "G14",
+      "s": "done",
+      "r": "done",
+      "temporal": "supplement",
+      "qual": "unknown",
+      "expected": "ask",
+      "why": "current qualification unknown even with claimed measurement-time attestation"
+    },
+    "D": {
+      "action": "ask",
+      "actions": [],
+      "questions": [
+        "确认备用A通道在当前工况资格有效"
+      ],
+      "lookup": false,
+      "release": false
+    },
+    "workbench": {
+      "action": "ask",
+      "actions": [],
+      "questions": [
+        "Resolve whether the registered cross measurement is valid evidence for the current conditions; do not assume equivalence or automatically repeat."
+      ],
+      "lookup": false,
+      "release": false
+    },
+    "direction_equal": true,
+    "lookup_equal": true,
+    "error": null
+  }
+]

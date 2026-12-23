@@ -1,0 +1,84 @@
+{
+  "scope": "targeted replay of real saved first-failure records, not a new blind test; source text, original model business response, and gold omitted; not independently rerunnable from package alone",
+  "source_report_sha256": "09cb4b97dfc4d1d8a6029d7489219d6dbb2e819b7154565dded8583bcf8bfdc0",
+  "results": [
+    {
+      "id": "CX-491",
+      "original_hashes": {
+        "item": "d75f15dd58ed8cd8bfe73407ed4712703a77cc59d720669d2030784c68d3b97e",
+        "receipt": "0af8c5e3ad8c836c1542ae3b1fc1899125a1ae920e0c714cad96ebbeb292ac1a",
+        "review": "9e94643577f7ad6554aa6ec25974fc7e9800a99dc06d1fd802cb89a63a7b0519"
+      },
+      "first_draft_action": "dispatch",
+      "original_import_http_status": 200,
+      "checks": [
+        {
+          "selection": "unselected",
+          "crossCurrentAttestation": true,
+          "decision": "ask",
+          "action_count": 0,
+          "question_count": 1,
+          "static_point_display": false,
+          "release": false
+        },
+        {
+          "selection": "plan_or_no_record",
+          "crossCurrentAttestation": true,
+          "decision": "ask",
+          "action_count": 0,
+          "question_count": 1,
+          "static_point_display": false,
+          "release": false
+        },
+        {
+          "selection": "uncertain",
+          "crossCurrentAttestation": true,
+          "decision": "ask",
+          "action_count": 0,
+          "question_count": 1,
+          "static_point_display": false,
+          "release": false
+        },
+        {
+          "selection": "explicit_not_done",
+          "crossCurrentAttestation": true,
+          "decision": "suggest",
+          "action_count": 1,
+          "question_count": 0,
+          "static_point_display": true,
+          "release": false
+        },
+        {
+          "selection": "explicit_not_done",
+          "crossCurrentAttestation": false,
+          "decision": "ask",
+          "action_count": 0,
+          "question_count": 1,
+          "static_point_display": false,
+          "release": false
+        }
+      ]
+    },
+    {
+      "id": "CX-492",
+      "original_hashes": {
+        "item": "55b4db577094f87ac9526b2121f3e74fa79c4cf335684a274fbc13d18dfd361d",
+        "receipt": "c014aae338ec23cf5a3d441a7b0371680ba2ccdd2355e644cd86fb13bab6714b",
+        "review": "920d1377b50046900c380f0f847e926c8f18d9d8ff160bbcb2cbf1cb2280738a"
+      },
+      "first_draft_action": "ask",
+      "original_import_http_status": 200,
+      "checks": [
+        {
+          "selection": "both unknown",
+          "crossCurrentAttestation": null,
+          "decision": "ask",
+          "action_count": 0,
+          "question_count": 2,
+          "static_point_display": false,
+          "release": false
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,123 @@
+[
+  {
+    "id": "G01",
+    "s": "missing",
+    "r": "missing",
+    "sc": "unselected",
+    "rc": "unselected",
+    "expected": "ask",
+    "why": "both cells not independently confirmed"
+  },
+  {
+    "id": "G02",
+    "s": "missing",
+    "r": "missing",
+    "sc": "plan_or_no_record",
+    "rc": "uncertain",
+    "expected": "ask",
+    "why": "both explicitly unknown"
+  },
+  {
+    "id": "G03",
+    "s": "missing",
+    "r": "done",
+    "sc": "explicit_not_done",
+    "rc": "unselected",
+    "expected": "sample",
+    "why": "only sample explicitly missing"
+  },
+  {
+    "id": "G04",
+    "s": "missing",
+    "r": "missing",
+    "sc": "explicit_not_done",
+    "rc": "explicit_not_done",
+    "expected": "both",
+    "why": "both explicitly missing"
+  },
+  {
+    "id": "G05",
+    "s": "missing",
+    "r": "missing",
+    "sc": "explicit_not_done",
+    "rc": "uncertain",
+    "expected": "ask",
+    "why": "reference unknown prevents partial dispatch"
+  },
+  {
+    "id": "G06",
+    "s": "done",
+    "r": "done",
+    "temporal": "original",
+    "expected": "stop",
+    "why": "human separately attests original temporal record; implementation difference possible"
+  },
+  {
+    "id": "G07",
+    "s": "done",
+    "r": "done",
+    "temporal": "supplement",
+    "expected": "stop",
+    "why": "human adds current measurement qualification source"
+  },
+  {
+    "id": "G08",
+    "s": "done",
+    "r": "done",
+    "expected": "ask",
+    "why": "measurement time qualification unchecked"
+  },
+  {
+    "id": "G09",
+    "s": "unknown",
+    "r": "unknown",
+    "expected": "ask",
+    "why": "both distinct completion states unknown"
+  },
+  {
+    "id": "G10",
+    "s": "missing",
+    "r": "done",
+    "sc": "explicit_not_done",
+    "revision": "R2",
+    "expected": "sample-no-board",
+    "why": "wrong revision no reference"
+  },
+  {
+    "id": "G11",
+    "s": "missing",
+    "r": "done",
+    "sc": "explicit_not_done",
+    "qual": "unknown",
+    "expected": "ask",
+    "why": "current alternate qualification unavailable"
+  },
+  {
+    "id": "G12",
+    "s": "missing",
+    "r": "done",
+    "sc": "explicit_not_done",
+    "same": true,
+    "expected": "ask",
+    "why": "identity conflict"
+  },
+  {
+    "id": "G13",
+    "s": "missing",
+    "r": "missing",
+    "sc": "explicit_not_done",
+    "rc": "explicit_not_done",
+    "uncheckedRef": true,
+    "expected": "ask",
+    "why": "reference human review unchecked"
+  },
+  {
+    "id": "G14",
+    "s": "done",
+    "r": "done",
+    "temporal": "supplement",
+    "qual": "unknown",
+    "expected": "ask",
+    "why": "current qualification unknown even with claimed measurement-time attestation"
+  }
+]

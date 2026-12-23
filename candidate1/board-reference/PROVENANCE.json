@@ -1,0 +1,18 @@
+{
+  "scope": "whitelisted R1 subset, not original v0.6 archive; original retained separately",
+  "original_archive_sha256": "ae1e1e8151f36c18c7466026355e04789de29101e2443eb7fbf00d43020332d0",
+  "portable_archive_sha256": "f9fe41020bd306d11ca0ab5ef0f27112483afc0262e4e8ae4bb4521cb7b84464",
+  "original_r1_member_sha256": {
+    "Retest-AB-R1/eprj3-intro.md": "562c143f175d6d8f86f9566f28444a5154caa9d4c01ee4d57eea092910486c5f",
+    "Retest-AB-R1/Retest-AB-R1.eprj3": "aca0e11875ecb5cd91968c2f4dfeeae7cd688d2248ac716cabd2ee7e59e9a406",
+    "Retest-AB-R1/pcb/PCB1.epcb2": "c7c47a629c70bb0e5af31d3a648f0641f129bf71a6302d421f2962ff3f9cef5c",
+    "Retest-AB-R1/panel/Panel1.epan2": "cdb66d20c2b610bfc75dd876785ba9d9d8451b4a4fb5c04ab9974c2febc71c13",
+    "Retest-AB-R1/sch/Schematic1/P1.esch2": "23fe79f9f97578d425b7349742dcfd0d6ac7907dcb15c02d2b73669ae14e3047",
+    "Retest-AB-R1/sch/Schematic1/Schematic1.ecfg": "b34403e794c5b8ff09ae3ce0413982e8e6a86cabec12fea261cfe58f0f89911a",
+    "Gerber-R1.zip": "583b9715a2f4bf08ecb89226f9938785a536bff2d3b5bcbc044b3a09706babd8",
+    "checks/files.json": "35d4c8d04d95bb12477a5e5d087562b1a096fbddb67995986495ea8d9d05bd37",
+    "checks/pcb-net.json": "2df97c883adeb047c2175fd29b5abc0a3dc66743759ee29397c62df0f2e6a3d2",
+    "checks/sch-net.json": "0144bc49eb3dc29c3aa5d7bf38d7b30f7186310cd9a1c83f92052f86c3f1237a",
+    "checks/placement.json": "c6c840aa5183689a0d230414d568c67bb8b8c77b55189c317e7263da6cd5bc61"
+  }
+}

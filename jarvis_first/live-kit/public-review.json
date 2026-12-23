@@ -1,0 +1,44 @@
+{
+  "id": "PUBLIC-R1-F18",
+  "release": false,
+  "reviewRequired": true,
+  "action": "dispatch",
+  "actions": [
+    {
+      "role": "reference",
+      "id": "G24",
+      "channel": "B"
+    }
+  ],
+  "issues": [],
+  "prediction": {
+    "id": "PUBLIC-R1-F18",
+    "initial": {
+      "id": "F18",
+      "channel": "B",
+      "quote": "样件F18在B通道初测偏高"
+    },
+    "backup": {
+      "channel": "A",
+      "state": "yes",
+      "quote": "换到经标准负载确认正常的A通道后"
+    },
+    "reference": {
+      "id": "G24",
+      "state": "yes",
+      "quote": "参考件G24已独立确认正常"
+    },
+    "cross": {
+      "id": "F18",
+      "channel": "A",
+      "state": "done",
+      "quote": "F18已在A实测，读数正常"
+    },
+    "reference_original": {
+      "id": "G24",
+      "channel": "B",
+      "state": "missing",
+      "quote": "交班前还没把G24接回B通道测。"
+    }
+  }
+}

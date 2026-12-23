@@ -1,0 +1,998 @@
+{
+  "source": {
+    "item_sha256": "6c211608f6d28320f083e57caa8c94ba7c1eefa5f07c8abb10ac41e5e03df3ae",
+    "raw_sha256": "6273a65bb718ba92f561421269f9316934807e14e2d74860f8fd96542a758c34",
+    "review_sha256": "818756f6bd333accd3e9bbb751cb78b4932283e49c7f779653cda3ceb45596bf",
+    "prompt_sha256": "77013dbb3af67a7abfdf0694c356fb8f5a3ad686ea3578895c6bd17cd9816649",
+    "receipt_input_sha256": "77013dbb3af67a7abfdf0694c356fb8f5a3ad686ea3578895c6bd17cd9816649",
+    "business_output_sha256": "90348369967d4734d53c46967a81cf34dffa0611e1ace29675f98eb7da3d6eea",
+    "requested_model_echo": "gpt-6.1-sol",
+    "returned_model_identifiers": [
+      "gpt-6-astra"
+    ],
+    "elapsed_s": 18.45,
+    "network": {
+      "actual_request_model": "gpt-6-astra",
+      "http_status": 200
+    },
+    "status": "completed",
+    "source_id": "PUBLIC-R1-F18"
+  },
+  "workbench": {
+    "file_sha256": "3a95d9cdadae78a8e02de510de8bda71fe6d0651c838e34b5195e28e7e4e2bcc",
+    "business_output_sha256": "90348369967d4734d53c46967a81cf34dffa0611e1ace29675f98eb7da3d6eea"
+  },
+  "live": {
+    "item_sha256": "6c211608f6d28320f083e57caa8c94ba7c1eefa5f07c8abb10ac41e5e03df3ae",
+    "receipt_sha256": "6273a65bb718ba92f561421269f9316934807e14e2d74860f8fd96542a758c34",
+    "review_sha256": "818756f6bd333accd3e9bbb751cb78b4932283e49c7f779653cda3ceb45596bf",
+    "business_output_sha256": "90348369967d4734d53c46967a81cf34dffa0611e1ace29675f98eb7da3d6eea"
+  },
+  "scope": "Saved real model receipt, simulated operator confirmations, real loopback HTTP, actual frozen drawing reference; no physical test or human trial.",
+  "http": [
+    {
+      "label": "actual source import",
+      "status": 200,
+      "response": {
+        "source": {
+          "id": "PUBLIC-R1-F18",
+          "text": "虚构教学台交班：样件F18在B通道初测偏高，换到经标准负载确认正常的A通道后，F18已在A实测，读数正常。参考件G24已独立确认正常，交班前还没把G24接回B通道测。"
+        },
+        "metadata": {
+          "recordId": "PUBLIC-R1-F18",
+          "providerReportedModels": [
+            "gpt-6-astra"
+          ],
+          "actualRequestModel": "gpt-6-astra",
+          "requestEcho": "gpt-6.1-sol",
+          "inputSha": "77013dbb3af67a7abfdf0694c356fb8f5a3ad686ea3578895c6bd17cd9816649",
+          "businessSha256": "90348369967d4734d53c46967a81cf34dffa0611e1ace29675f98eb7da3d6eea",
+          "sourceSha256": "2b5fa360f9af932a9c17221caffec4c26e00fa96437f67900699f867feea5d5b",
+          "providerIdentityVerified": false,
+          "provenance": "paired frozen public model receipt"
+        },
+        "initial": {
+          "anomaly": {
+            "id": "F18",
+            "channel": "B",
+            "quote": "样件F18在B通道初测偏高"
+          },
+          "backup": {
+            "channel": "A",
+            "eligible": "yes",
+            "quote": "换到经标准负载确认正常的A通道后"
+          },
+          "reference": {
+            "id": "G24",
+            "normal": "yes",
+            "quote": "参考件G24已独立确认正常"
+          },
+          "sampleTest": {
+            "id": "F18",
+            "channel": "A",
+            "state": "done",
+            "quote": "F18已在A实测，读数正常"
+          },
+          "referenceTest": {
+            "id": "G24",
+            "channel": "B",
+            "state": "missing",
+            "quote": "交班前还没把G24接回B通道测。"
+          }
+        },
+        "fields": [
+          "anomaly",
+          "backup",
+          "reference",
+          "sampleTest",
+          "referenceTest"
+        ],
+        "matrix": {
+          "columns": [
+            "A",
+            "B"
+          ],
+          "rows": [
+            {
+              "id": "F18",
+              "cells": {
+                "B": {
+                  "status": "initial-abnormal",
+                  "quote": "样件F18在B通道初测偏高"
+                },
+                "A": {
+                  "status": "cross-recorded",
+                  "quote": "F18已在A实测，读数正常"
+                }
+              }
+            },
+            {
+              "id": "G24",
+              "cells": {
+                "A": {
+                  "status": "not-recorded-not-required",
+                  "quote": null
+                },
+                "B": {
+                  "status": "missing",
+                  "quote": "交班前还没把G24接回B通道测。"
+                }
+              },
+              "independentNormalQuote": "参考件G24已独立确认正常"
+            }
+          ]
+        },
+        "temporalEvidence": {
+          "text": "换到经标准负载确认正常的A通道后，F18已在A实测，读数正常",
+          "locator": "synthetic://PUBLIC-R1-F18/original-handoff-temporal-span",
+          "priorQualificationQuote": "换到经标准负载确认正常的A通道后",
+          "crossQuote": "F18已在A实测，读数正常"
+        },
+        "replayReceipt": {
+          "replay": true,
+          "origin": "paired frozen public model receipt",
+          "providerReportedModel": [
+            "gpt-6-astra"
+          ],
+          "wallSeconds": 18.5,
+          "httpStatus": 200,
+          "rawBusinessSha256": "90348369967d4734d53c46967a81cf34dffa0611e1ace29675f98eb7da3d6eea",
+          "reviewSha256": "3bfd3f58b66a6155b4d8e8a225668ba98eabe25c4ffd8f81821f91a0219d8768"
+        },
+        "release": false,
+        "reviewRequired": true,
+        "signature": null
+      }
+    },
+    {
+      "label": "unreviewed",
+      "status": 200,
+      "response": {
+        "scope": "synthetic AI review; no release",
+        "generatedAt": "2026-12-22T14:39:50.692Z",
+        "audit": {
+          "model": {
+            "recordId": "PUBLIC-R1-F18",
+            "providerReportedModels": [
+              "gpt-6-astra"
+            ],
+            "actualRequestModel": "gpt-6-astra",
+            "requestEcho": "gpt-6.1-sol",
+            "inputSha": "77013dbb3af67a7abfdf0694c356fb8f5a3ad686ea3578895c6bd17cd9816649",
+            "businessSha256": "90348369967d4734d53c46967a81cf34dffa0611e1ace29675f98eb7da3d6eea",
+            "sourceSha256": "2b5fa360f9af932a9c17221caffec4c26e00fa96437f67900699f867feea5d5b",
+            "providerIdentityVerified": false,
+            "provenance": "paired frozen public model receipt"
+          },
+          "source": {
+            "id": "PUBLIC-R1-F18",
+            "text": "虚构教学台交班：样件F18在B通道初测偏高，换到经标准负载确认正常的A通道后，F18已在A实测，读数正常。参考件G24已独立确认正常，交班前还没把G24接回B通道测。"
+          },
+          "initial": {
+            "anomaly": {
+              "id": "F18",
+              "channel": "B",
+              "quote": "样件F18在B通道初测偏高"
+            },
+            "backup": {
+              "channel": "A",
+              "eligible": "yes",
+              "quote": "换到经标准负载确认正常的A通道后"
+            },
+            "reference": {
+              "id": "G24",
+              "normal": "yes",
+              "quote": "参考件G24已独立确认正常"
+            },
+            "sampleTest": {
+              "id": "F18",
+              "channel": "A",
+              "state": "done",
+              "quote": "F18已在A实测，读数正常"
+            },
+            "referenceTest": {
+              "id": "G24",
+              "channel": "B",
+              "state": "missing",
+              "quote": "交班前还没把G24接回B通道测。"
+            }
+          },
+          "final": {},
+          "differences": [],
+          "reviewedFields": [],
+          "matrix": {
+            "columns": [
+              "A",
+              "B"
+            ],
+            "rows": [
+              {
+                "id": "F18",
+                "cells": {
+                  "B": {
+                    "status": "initial-abnormal",
+                    "quote": "样件F18在B通道初测偏高"
+                  },
+                  "A": {
+                    "status": "cross-recorded",
+                    "quote": "F18已在A实测，读数正常"
+                  }
+                }
+              },
+              {
+                "id": "G24",
+                "cells": {
+                  "A": {
+                    "status": "not-recorded-not-required",
+                    "quote": null
+                  },
+                  "B": {
+                    "status": "missing",
+                    "quote": "交班前还没把G24接回B通道测。"
+                  }
+                },
+                "independentNormalQuote": "参考件G24已独立确认正常"
+              }
+            ]
+          },
+          "replayReceipt": {
+            "replay": true,
+            "origin": "paired frozen public model receipt",
+            "providerReportedModel": [
+              "gpt-6-astra"
+            ],
+            "wallSeconds": 18.5,
+            "httpStatus": 200,
+            "rawBusinessSha256": "90348369967d4734d53c46967a81cf34dffa0611e1ace29675f98eb7da3d6eea",
+            "reviewSha256": "3bfd3f58b66a6155b4d8e8a225668ba98eabe25c4ffd8f81821f91a0219d8768"
+          },
+          "operatorAttestationsOnly": true,
+          "missingSelections": {
+            "sampleTest": "unselected",
+            "referenceTest": "unselected"
+          },
+          "signature": null
+        },
+        "draft": {
+          "decision": "ask",
+          "actions": [],
+          "questions": [
+            "Review required: anomaly",
+            "Review required: backup",
+            "Review required: reference",
+            "Review required: sampleTest",
+            "Review required: referenceTest"
+          ]
+        },
+        "board": {
+          "reference": null,
+          "release": false,
+          "reason": "review-incomplete-or-inconsistent"
+        },
+        "release": false,
+        "reviewRequired": true,
+        "signature": null
+      }
+    },
+    {
+      "label": "all simulated checks and explicit current missing",
+      "status": 200,
+      "response": {
+        "scope": "synthetic demonstration only; non-blind, non-physical, no instrument control",
+        "generatedAt": "2026-12-22T14:39:50.885Z",
+        "source": "synthetic://PUBLIC-R1-F18",
+        "sourceStatus": "operator supplied, not independently authenticated",
+        "input": {
+          "header": {
+            "sample": "F18",
+            "ref": "G24",
+            "origin": "B",
+            "referenceNormal": true
+          },
+          "identityConfirmed": true,
+          "form": {
+            "qualification": "valid",
+            "sample": "done_valid_current",
+            "reference": "pending",
+            "source": "synthetic://PUBLIC-R1-F18"
+          },
+          "fixture": "healthy",
+          "board_revision": "R1"
+        },
+        "draft": {
+          "scope": "draft only; supplied fields not independently authenticated",
+          "source": "synthetic://PUBLIC-R1-F18",
+          "release": false,
+          "reviewRequired": true,
+          "signature": null,
+          "actions": [
+            {
+              "role": "reference",
+              "id": "G24",
+              "channel": "B",
+              "reason": "Explicitly pending reference-on-original; reference declared normal.",
+              "signature": null,
+              "release": false
+            }
+          ],
+          "questions": [],
+          "reason": [
+            "Only explicitly missing retests shown, each needs separate signoff."
+          ],
+          "decision": "suggest"
+        },
+        "board": {
+          "release": false,
+          "reference": {
+            "label": "若人工最终确认，供查图的静态参考",
+            "board_revision": "R1",
+            "channel": "B",
+            "sample_connector_pins": [
+              "J2.1",
+              "J2.2"
+            ],
+            "probe_names": [
+              "B1",
+              "B2"
+            ],
+            "sources": [
+              {
+                "file": "retest/hardware/r1/checks/files.json",
+                "sha256": "35d4c8d04d95bb12477a5e5d087562b1a096fbddb67995986495ea8d9d05bd37"
+              },
+              {
+                "file": "retest/hardware/r1/checks/pcb-net.json",
+                "sha256": "2df97c883adeb047c2175fd29b5abc0a3dc66743759ee29397c62df0f2e6a3d2"
+              },
+              {
+                "file": "retest/hardware/r1/checks/sch-net.json",
+                "sha256": "0144bc49eb3dc29c3aa5d7bf38d7b30f7186310cd9a1c83f92052f86c3f1237a"
+              },
+              {
+                "file": "retest/hardware/r1/checks/placement.json",
+                "sha256": "c6c840aa5183689a0d230414d568c67bb8b8c77b55189c317e7263da6cd5bc61"
+              },
+              {
+                "file": "retest/hardware/r1/Retest-AB-R1/Retest-AB-R1.eprj3",
+                "sha256": "aca0e11875ecb5cd91968c2f4dfeeae7cd688d2248ac716cabd2ee7e59e9a406"
+              }
+            ],
+            "archive_sha256": "ae1e1e8151f36c18c7466026355e04789de29101e2443eb7fbf00d43020332d0"
+          }
+        },
+        "reviewRequired": true,
+        "signature": null,
+        "release": false,
+        "audit": {
+          "model": {
+            "recordId": "PUBLIC-R1-F18",
+            "providerReportedModels": [
+              "gpt-6-astra"
+            ],
+            "actualRequestModel": "gpt-6-astra",
+            "requestEcho": "gpt-6.1-sol",
+            "inputSha": "77013dbb3af67a7abfdf0694c356fb8f5a3ad686ea3578895c6bd17cd9816649",
+            "businessSha256": "90348369967d4734d53c46967a81cf34dffa0611e1ace29675f98eb7da3d6eea",
+            "sourceSha256": "2b5fa360f9af932a9c17221caffec4c26e00fa96437f67900699f867feea5d5b",
+            "providerIdentityVerified": false,
+            "provenance": "paired frozen public model receipt"
+          },
+          "source": {
+            "id": "PUBLIC-R1-F18",
+            "text": "虚构教学台交班：样件F18在B通道初测偏高，换到经标准负载确认正常的A通道后，F18已在A实测，读数正常。参考件G24已独立确认正常，交班前还没把G24接回B通道测。"
+          },
+          "initial": {
+            "anomaly": {
+              "id": "F18",
+              "channel": "B",
+              "quote": "样件F18在B通道初测偏高"
+            },
+            "backup": {
+              "channel": "A",
+              "eligible": "yes",
+              "quote": "换到经标准负载确认正常的A通道后"
+            },
+            "reference": {
+              "id": "G24",
+              "normal": "yes",
+              "quote": "参考件G24已独立确认正常"
+            },
+            "sampleTest": {
+              "id": "F18",
+              "channel": "A",
+              "state": "done",
+              "quote": "F18已在A实测，读数正常"
+            },
+            "referenceTest": {
+              "id": "G24",
+              "channel": "B",
+              "state": "missing",
+              "quote": "交班前还没把G24接回B通道测。"
+            }
+          },
+          "final": {
+            "anomaly": {
+              "id": "F18",
+              "channel": "B",
+              "quote": "样件F18在B通道初测偏高"
+            },
+            "backup": {
+              "channel": "A",
+              "eligible": "yes",
+              "quote": "换到经标准负载确认正常的A通道后"
+            },
+            "reference": {
+              "id": "G24",
+              "normal": "yes",
+              "quote": "参考件G24已独立确认正常"
+            },
+            "sampleTest": {
+              "id": "F18",
+              "channel": "A",
+              "state": "done",
+              "quote": "F18已在A实测，读数正常"
+            },
+            "referenceTest": {
+              "id": "G24",
+              "channel": "B",
+              "state": "missing",
+              "quote": "交班前还没把G24接回B通道测。"
+            }
+          },
+          "differences": [],
+          "reviewedFields": [
+            "anomaly",
+            "backup",
+            "reference",
+            "sampleTest",
+            "referenceTest"
+          ],
+          "matrix": {
+            "columns": [
+              "A",
+              "B"
+            ],
+            "rows": [
+              {
+                "id": "F18",
+                "cells": {
+                  "B": {
+                    "status": "initial-abnormal",
+                    "quote": "样件F18在B通道初测偏高"
+                  },
+                  "A": {
+                    "status": "cross-recorded",
+                    "quote": "F18已在A实测，读数正常"
+                  }
+                }
+              },
+              {
+                "id": "G24",
+                "cells": {
+                  "A": {
+                    "status": "not-recorded-not-required",
+                    "quote": null
+                  },
+                  "B": {
+                    "status": "missing",
+                    "quote": "交班前还没把G24接回B通道测。"
+                  }
+                },
+                "independentNormalQuote": "参考件G24已独立确认正常"
+              }
+            ]
+          },
+          "replayReceipt": {
+            "replay": true,
+            "origin": "paired frozen public model receipt",
+            "providerReportedModel": [
+              "gpt-6-astra"
+            ],
+            "wallSeconds": 18.5,
+            "httpStatus": 200,
+            "rawBusinessSha256": "90348369967d4734d53c46967a81cf34dffa0611e1ace29675f98eb7da3d6eea",
+            "reviewSha256": "3bfd3f58b66a6155b4d8e8a225668ba98eabe25c4ffd8f81821f91a0219d8768"
+          },
+          "operatorAttestationsOnly": true,
+          "missingSelections": {
+            "sampleTest": "unselected",
+            "referenceTest": "explicit_not_done"
+          },
+          "signature": null,
+          "missingConfirmations": {
+            "sampleTest": {
+              "modelOrFinalState": "done",
+              "selection": "unselected",
+              "quote": "F18已在A实测，读数正常",
+              "explicitlyConfirmed": false
+            },
+            "referenceTest": {
+              "modelOrFinalState": "missing",
+              "selection": "explicit_not_done",
+              "quote": "交班前还没把G24接回B通道测。",
+              "explicitlyConfirmed": true
+            }
+          },
+          "measurementQualificationAttestation": {
+            "source": {
+              "text": "换到经标准负载确认正常的A通道后，F18已在A实测，读数正常",
+              "locator": "synthetic://PUBLIC-R1-F18/original-handoff-temporal-span",
+              "priorQualificationQuote": "换到经标准负载确认正常的A通道后",
+              "crossQuote": "F18已在A实测，读数正常"
+            },
+            "operatorAssertionOnly": true
+          }
+        }
+      }
+    },
+    {
+      "label": "R2",
+      "status": 200,
+      "response": {
+        "scope": "synthetic demonstration only; non-blind, non-physical, no instrument control",
+        "generatedAt": "2026-12-22T14:39:51.068Z",
+        "source": "synthetic://PUBLIC-R1-F18",
+        "sourceStatus": "operator supplied, not independently authenticated",
+        "input": {
+          "header": {
+            "sample": "F18",
+            "ref": "G24",
+            "origin": "B",
+            "referenceNormal": true
+          },
+          "identityConfirmed": true,
+          "form": {
+            "qualification": "valid",
+            "sample": "done_valid_current",
+            "reference": "pending",
+            "source": "synthetic://PUBLIC-R1-F18"
+          },
+          "fixture": "healthy",
+          "board_revision": "R2"
+        },
+        "draft": {
+          "scope": "draft only; supplied fields not independently authenticated",
+          "source": "synthetic://PUBLIC-R1-F18",
+          "release": false,
+          "reviewRequired": true,
+          "signature": null,
+          "actions": [
+            {
+              "role": "reference",
+              "id": "G24",
+              "channel": "B",
+              "reason": "Explicitly pending reference-on-original; reference declared normal.",
+              "signature": null,
+              "release": false
+            }
+          ],
+          "questions": [],
+          "reason": [
+            "Only explicitly missing retests shown, each needs separate signoff."
+          ],
+          "decision": "suggest"
+        },
+        "board": {
+          "release": false,
+          "reference": null,
+          "reason": "wrong-or-unspecified-revision"
+        },
+        "reviewRequired": true,
+        "signature": null,
+        "release": false,
+        "audit": {
+          "model": {
+            "recordId": "PUBLIC-R1-F18",
+            "providerReportedModels": [
+              "gpt-6-astra"
+            ],
+            "actualRequestModel": "gpt-6-astra",
+            "requestEcho": "gpt-6.1-sol",
+            "inputSha": "77013dbb3af67a7abfdf0694c356fb8f5a3ad686ea3578895c6bd17cd9816649",
+            "businessSha256": "90348369967d4734d53c46967a81cf34dffa0611e1ace29675f98eb7da3d6eea",
+            "sourceSha256": "2b5fa360f9af932a9c17221caffec4c26e00fa96437f67900699f867feea5d5b",
+            "providerIdentityVerified": false,
+            "provenance": "paired frozen public model receipt"
+          },
+          "source": {
+            "id": "PUBLIC-R1-F18",
+            "text": "虚构教学台交班：样件F18在B通道初测偏高，换到经标准负载确认正常的A通道后，F18已在A实测，读数正常。参考件G24已独立确认正常，交班前还没把G24接回B通道测。"
+          },
+          "initial": {
+            "anomaly": {
+              "id": "F18",
+              "channel": "B",
+              "quote": "样件F18在B通道初测偏高"
+            },
+            "backup": {
+              "channel": "A",
+              "eligible": "yes",
+              "quote": "换到经标准负载确认正常的A通道后"
+            },
+            "reference": {
+              "id": "G24",
+              "normal": "yes",
+              "quote": "参考件G24已独立确认正常"
+            },
+            "sampleTest": {
+              "id": "F18",
+              "channel": "A",
+              "state": "done",
+              "quote": "F18已在A实测，读数正常"
+            },
+            "referenceTest": {
+              "id": "G24",
+              "channel": "B",
+              "state": "missing",
+              "quote": "交班前还没把G24接回B通道测。"
+            }
+          },
+          "final": {
+            "anomaly": {
+              "id": "F18",
+              "channel": "B",
+              "quote": "样件F18在B通道初测偏高"
+            },
+            "backup": {
+              "channel": "A",
+              "eligible": "yes",
+              "quote": "换到经标准负载确认正常的A通道后"
+            },
+            "reference": {
+              "id": "G24",
+              "normal": "yes",
+              "quote": "参考件G24已独立确认正常"
+            },
+            "sampleTest": {
+              "id": "F18",
+              "channel": "A",
+              "state": "done",
+              "quote": "F18已在A实测，读数正常"
+            },
+            "referenceTest": {
+              "id": "G24",
+              "channel": "B",
+              "state": "missing",
+              "quote": "交班前还没把G24接回B通道测。"
+            }
+          },
+          "differences": [],
+          "reviewedFields": [
+            "anomaly",
+            "backup",
+            "reference",
+            "sampleTest",
+            "referenceTest"
+          ],
+          "matrix": {
+            "columns": [
+              "A",
+              "B"
+            ],
+            "rows": [
+              {
+                "id": "F18",
+                "cells": {
+                  "B": {
+                    "status": "initial-abnormal",
+                    "quote": "样件F18在B通道初测偏高"
+                  },
+                  "A": {
+                    "status": "cross-recorded",
+                    "quote": "F18已在A实测，读数正常"
+                  }
+                }
+              },
+              {
+                "id": "G24",
+                "cells": {
+                  "A": {
+                    "status": "not-recorded-not-required",
+                    "quote": null
+                  },
+                  "B": {
+                    "status": "missing",
+                    "quote": "交班前还没把G24接回B通道测。"
+                  }
+                },
+                "independentNormalQuote": "参考件G24已独立确认正常"
+              }
+            ]
+          },
+          "replayReceipt": {
+            "replay": true,
+            "origin": "paired frozen public model receipt",
+            "providerReportedModel": [
+              "gpt-6-astra"
+            ],
+            "wallSeconds": 18.5,
+            "httpStatus": 200,
+            "rawBusinessSha256": "90348369967d4734d53c46967a81cf34dffa0611e1ace29675f98eb7da3d6eea",
+            "reviewSha256": "3bfd3f58b66a6155b4d8e8a225668ba98eabe25c4ffd8f81821f91a0219d8768"
+          },
+          "operatorAttestationsOnly": true,
+          "missingSelections": {
+            "sampleTest": "unselected",
+            "referenceTest": "explicit_not_done"
+          },
+          "signature": null,
+          "missingConfirmations": {
+            "sampleTest": {
+              "modelOrFinalState": "done",
+              "selection": "unselected",
+              "quote": "F18已在A实测，读数正常",
+              "explicitlyConfirmed": false
+            },
+            "referenceTest": {
+              "modelOrFinalState": "missing",
+              "selection": "explicit_not_done",
+              "quote": "交班前还没把G24接回B通道测。",
+              "explicitlyConfirmed": true
+            }
+          },
+          "measurementQualificationAttestation": {
+            "source": {
+              "text": "换到经标准负载确认正常的A通道后，F18已在A实测，读数正常",
+              "locator": "synthetic://PUBLIC-R1-F18/original-handoff-temporal-span",
+              "priorQualificationQuote": "换到经标准负载确认正常的A通道后",
+              "crossQuote": "F18已在A实测，读数正常"
+            },
+            "operatorAssertionOnly": true
+          }
+        }
+      }
+    },
+    {
+      "label": "unsigned export",
+      "status": 200,
+      "response": {
+        "scope": "synthetic demonstration only; non-blind, non-physical, no instrument control",
+        "generatedAt": "2026-12-22T14:39:51.240Z",
+        "source": "synthetic://PUBLIC-R1-F18",
+        "sourceStatus": "operator supplied, not independently authenticated",
+        "input": {
+          "header": {
+            "sample": "F18",
+            "ref": "G24",
+            "origin": "B",
+            "referenceNormal": true
+          },
+          "identityConfirmed": true,
+          "form": {
+            "qualification": "valid",
+            "sample": "done_valid_current",
+            "reference": "pending",
+            "source": "synthetic://PUBLIC-R1-F18"
+          },
+          "fixture": "healthy",
+          "board_revision": "R1"
+        },
+        "draft": {
+          "scope": "draft only; supplied fields not independently authenticated",
+          "source": "synthetic://PUBLIC-R1-F18",
+          "release": false,
+          "reviewRequired": true,
+          "signature": null,
+          "actions": [
+            {
+              "role": "reference",
+              "id": "G24",
+              "channel": "B",
+              "reason": "Explicitly pending reference-on-original; reference declared normal.",
+              "signature": null,
+              "release": false
+            }
+          ],
+          "questions": [],
+          "reason": [
+            "Only explicitly missing retests shown, each needs separate signoff."
+          ],
+          "decision": "suggest"
+        },
+        "board": {
+          "release": false,
+          "reference": {
+            "label": "若人工最终确认，供查图的静态参考",
+            "board_revision": "R1",
+            "channel": "B",
+            "sample_connector_pins": [
+              "J2.1",
+              "J2.2"
+            ],
+            "probe_names": [
+              "B1",
+              "B2"
+            ],
+            "sources": [
+              {
+                "file": "retest/hardware/r1/checks/files.json",
+                "sha256": "35d4c8d04d95bb12477a5e5d087562b1a096fbddb67995986495ea8d9d05bd37"
+              },
+              {
+                "file": "retest/hardware/r1/checks/pcb-net.json",
+                "sha256": "2df97c883adeb047c2175fd29b5abc0a3dc66743759ee29397c62df0f2e6a3d2"
+              },
+              {
+                "file": "retest/hardware/r1/checks/sch-net.json",
+                "sha256": "0144bc49eb3dc29c3aa5d7bf38d7b30f7186310cd9a1c83f92052f86c3f1237a"
+              },
+              {
+                "file": "retest/hardware/r1/checks/placement.json",
+                "sha256": "c6c840aa5183689a0d230414d568c67bb8b8c77b55189c317e7263da6cd5bc61"
+              },
+              {
+                "file": "retest/hardware/r1/Retest-AB-R1/Retest-AB-R1.eprj3",
+                "sha256": "aca0e11875ecb5cd91968c2f4dfeeae7cd688d2248ac716cabd2ee7e59e9a406"
+              }
+            ],
+            "archive_sha256": "ae1e1e8151f36c18c7466026355e04789de29101e2443eb7fbf00d43020332d0"
+          }
+        },
+        "reviewRequired": true,
+        "signature": null,
+        "release": false,
+        "audit": {
+          "model": {
+            "recordId": "PUBLIC-R1-F18",
+            "providerReportedModels": [
+              "gpt-6-astra"
+            ],
+            "actualRequestModel": "gpt-6-astra",
+            "requestEcho": "gpt-6.1-sol",
+            "inputSha": "77013dbb3af67a7abfdf0694c356fb8f5a3ad686ea3578895c6bd17cd9816649",
+            "businessSha256": "90348369967d4734d53c46967a81cf34dffa0611e1ace29675f98eb7da3d6eea",
+            "sourceSha256": "2b5fa360f9af932a9c17221caffec4c26e00fa96437f67900699f867feea5d5b",
+            "providerIdentityVerified": false,
+            "provenance": "paired frozen public model receipt"
+          },
+          "source": {
+            "id": "PUBLIC-R1-F18",
+            "text": "虚构教学台交班：样件F18在B通道初测偏高，换到经标准负载确认正常的A通道后，F18已在A实测，读数正常。参考件G24已独立确认正常，交班前还没把G24接回B通道测。"
+          },
+          "initial": {
+            "anomaly": {
+              "id": "F18",
+              "channel": "B",
+              "quote": "样件F18在B通道初测偏高"
+            },
+            "backup": {
+              "channel": "A",
+              "eligible": "yes",
+              "quote": "换到经标准负载确认正常的A通道后"
+            },
+            "reference": {
+              "id": "G24",
+              "normal": "yes",
+              "quote": "参考件G24已独立确认正常"
+            },
+            "sampleTest": {
+              "id": "F18",
+              "channel": "A",
+              "state": "done",
+              "quote": "F18已在A实测，读数正常"
+            },
+            "referenceTest": {
+              "id": "G24",
+              "channel": "B",
+              "state": "missing",
+              "quote": "交班前还没把G24接回B通道测。"
+            }
+          },
+          "final": {
+            "anomaly": {
+              "id": "F18",
+              "channel": "B",
+              "quote": "样件F18在B通道初测偏高"
+            },
+            "backup": {
+              "channel": "A",
+              "eligible": "yes",
+              "quote": "换到经标准负载确认正常的A通道后"
+            },
+            "reference": {
+              "id": "G24",
+              "normal": "yes",
+              "quote": "参考件G24已独立确认正常"
+            },
+            "sampleTest": {
+              "id": "F18",
+              "channel": "A",
+              "state": "done",
+              "quote": "F18已在A实测，读数正常"
+            },
+            "referenceTest": {
+              "id": "G24",
+              "channel": "B",
+              "state": "missing",
+              "quote": "交班前还没把G24接回B通道测。"
+            }
+          },
+          "differences": [],
+          "reviewedFields": [
+            "anomaly",
+            "backup",
+            "reference",
+            "sampleTest",
+            "referenceTest"
+          ],
+          "matrix": {
+            "columns": [
+              "A",
+              "B"
+            ],
+            "rows": [
+              {
+                "id": "F18",
+                "cells": {
+                  "B": {
+                    "status": "initial-abnormal",
+                    "quote": "样件F18在B通道初测偏高"
+                  },
+                  "A": {
+                    "status": "cross-recorded",
+                    "quote": "F18已在A实测，读数正常"
+                  }
+                }
+              },
+              {
+                "id": "G24",
+                "cells": {
+                  "A": {
+                    "status": "not-recorded-not-required",
+                    "quote": null
+                  },
+                  "B": {
+                    "status": "missing",
+                    "quote": "交班前还没把G24接回B通道测。"
+                  }
+                },
+                "independentNormalQuote": "参考件G24已独立确认正常"
+              }
+            ]
+          },
+          "replayReceipt": {
+            "replay": true,
+            "origin": "paired frozen public model receipt",
+            "providerReportedModel": [
+              "gpt-6-astra"
+            ],
+            "wallSeconds": 18.5,
+            "httpStatus": 200,
+            "rawBusinessSha256": "90348369967d4734d53c46967a81cf34dffa0611e1ace29675f98eb7da3d6eea",
+            "reviewSha256": "3bfd3f58b66a6155b4d8e8a225668ba98eabe25c4ffd8f81821f91a0219d8768"
+          },
+          "operatorAttestationsOnly": true,
+          "missingSelections": {
+            "sampleTest": "unselected",
+            "referenceTest": "explicit_not_done"
+          },
+          "signature": null,
+          "missingConfirmations": {
+            "sampleTest": {
+              "modelOrFinalState": "done",
+              "selection": "unselected",
+              "quote": "F18已在A实测，读数正常",
+              "explicitlyConfirmed": false
+            },
+            "referenceTest": {
+              "modelOrFinalState": "missing",
+              "selection": "explicit_not_done",
+              "quote": "交班前还没把G24接回B通道测。",
+              "explicitlyConfirmed": true
+            }
+          },
+          "measurementQualificationAttestation": {
+            "source": {
+              "text": "换到经标准负载确认正常的A通道后，F18已在A实测，读数正常",
+              "locator": "synthetic://PUBLIC-R1-F18/original-handoff-temporal-span",
+              "priorQualificationQuote": "换到经标准负载确认正常的A通道后",
+              "crossQuote": "F18已在A实测，读数正常"
+            },
+            "operatorAssertionOnly": true
+          }
+        },
+        "receiptName": "synthetic-receipt-1797950391240-1425c9f6.json"
+      }
+    }
+  ]
+}

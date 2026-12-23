@@ -1,0 +1,8 @@
+{
+  "id":"H-729",
+  "initial":{"id":"L58","channel":"A","quote":"器件L58在A路初测偏高。"},
+  "backup":{"channel":"B","state":"yes","quote":"B路在当前工况下用标准负载实测正常。"},
+  "reference":{"id":"P34","state":"yes","quote":"参考件P34独立验证正常。"},
+  "cross":{"id":"L58","channel":"B","state":"done","quote":"L58本班已经在B路复测，资格在复测时及当前均有效，结果未抄录。"},
+  "reference_original":{"id":"P34","channel":"A","state":"unknown","quote":"P34回A路只有明日复测计划，是否执行无法确认。"}
+}

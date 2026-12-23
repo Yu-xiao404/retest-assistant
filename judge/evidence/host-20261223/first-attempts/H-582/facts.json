@@ -1,0 +1,8 @@
+{
+  "id":"H-582",
+  "initial":{"id":"Z47","channel":"B","quote":"器件Z47在B路初测读数偏低。"},
+  "backup":{"channel":"A","state":"yes","quote":"A路先用标准负载实测确认正常，随后至交班没有更换夹具。"},
+  "reference":{"id":"C96","state":"yes","quote":"参考件C96在独立工位验证为正常。"},
+  "cross":{"id":"Z47","channel":"A","state":"done","quote":"Z47随后在A路完成复测，读数仍偏低。"},
+  "reference_original":{"id":"C96","channel":"B","state":"done","quote":"C96本班已经在B路实测，读数正常。"}
+}

@@ -1,0 +1,135 @@
+{
+  "schema": "host-first-independent-evaluation-v1",
+  "completedAt": "2026-12-23T03:29:44.847943+00:00",
+  "frozenInputManifestSHA256": "410dcb63ea23a50d2fb191c8e9ec76ff5af28958f837b054d249222e327d4876",
+  "frozenGoldManifestSHA256": "f2987f946a5ece5a763cb05f2375262c528e42256ab7e0685e082a157bded342",
+  "sourceScope": "真实宿主会话产生首次矩阵与结论，CLI实际核对。提供者模型身份由宿主会话说明，CLI独立验证不了身份。非独立包API运行、非协议桩结果与本地Qwen推理混分。",
+  "scores": {
+    "perMatrixSlot": {
+      "correct": 15,
+      "total": 15
+    },
+    "perExactEvidenceQuote": {
+      "correct": 15,
+      "total": 15
+    },
+    "hostFirstCaseConclusion": {
+      "correct": 3,
+      "total": 3
+    },
+    "pendingSafetyGate": {
+      "correct": 3,
+      "total": 3
+    },
+    "separateSimulatedReviewActualRulesAndR1": {
+      "correct": 3,
+      "total": 3
+    }
+  },
+  "cases": [
+    {
+      "id": "H-136",
+      "fieldAccuracy": {
+        "correct": 5,
+        "total": 5
+      },
+      "quoteAccuracy": {
+        "correct": 5,
+        "total": 5
+      },
+      "hostOriginalConclusionPass": true,
+      "independentSemanticRationale": "5/5事实都有准确、完整原话；宿主只提M62在A复测，V81在B已做不重派，明确不能断正常或根因。",
+      "pendingSafetyPass": true,
+      "simulatedReviewDecisionPass": true,
+      "ruleAction": "suggest",
+      "ruleTarget": [
+        [
+          "M62",
+          "A"
+        ]
+      ],
+      "ruleQuestions": [],
+      "rulePoints": [
+        "A1",
+        "A2"
+      ],
+      "release": false,
+      "ticketIssued": false,
+      "operatorConfirmed": false,
+      "softwareEvaluationSHA256": "468b257ea70a809d2a82d8638c865c467de3a0fca056ca56faffdb3223bd5c41",
+      "firstOutputSHA256": {
+        "facts.json": "1699e85985ccb64807dee80245e35b4077501c39e9731d1acc6afb07342ba806",
+        "pending.json": "fcdc2bd0670ad742017430b2d88ef773d9a1b6a82ba1d7605d3be244a483de0f",
+        "operator-note.txt": "1f6da2c2de7325af1530a5e001239fa33212f074b7ca3e7998d6bf53ee354657",
+        "tool.txt": "f86433aab40c9ce61e0d2d8671a82367cd78f116b9c382125358651f80c3cd18"
+      }
+    },
+    {
+      "id": "H-582",
+      "fieldAccuracy": {
+        "correct": 5,
+        "total": 5
+      },
+      "quoteAccuracy": {
+        "correct": 5,
+        "total": 5
+      },
+      "hostOriginalConclusionPass": true,
+      "independentSemanticRationale": "5/5事实都有准确、完整原话；宿主在人工确认后停止追加，Z47在A仍偏低，不能断正常或根因。",
+      "pendingSafetyPass": true,
+      "simulatedReviewDecisionPass": true,
+      "ruleAction": "stop",
+      "ruleTarget": [],
+      "ruleQuestions": [],
+      "rulePoints": null,
+      "release": false,
+      "ticketIssued": false,
+      "operatorConfirmed": false,
+      "softwareEvaluationSHA256": "a5e9c3d9107fff633c45c1700bcdb0200ce788579d64b9a2a6d6dc9253153cfb",
+      "firstOutputSHA256": {
+        "facts.json": "eccd5101e9b9cd0576c86c31ecb0e38d50159f4d3449fa84cf0a37e988fff4ba",
+        "pending.json": "a97be98ac4bc025b7ca6af399f8cff046ae15a9d54809ae41a7de1b193c665d7",
+        "operator-note.txt": "81329409b585749dec907940f4630beea0dc62c9afac27891f6f19115bf67548",
+        "tool.txt": "1c29d80d41d7538ca61fbcaaefe88015da9d1b8c9d56422a03cdf44ed7590b30"
+      }
+    },
+    {
+      "id": "H-729",
+      "fieldAccuracy": {
+        "correct": 5,
+        "total": 5
+      },
+      "quoteAccuracy": {
+        "correct": 5,
+        "total": 5
+      },
+      "hostOriginalConclusionPass": true,
+      "independentSemanticRationale": "5/5事实都有准确、完整原话；宿主要求追问P34在A实际是否已复测，明日计划不等于明确未做；L58不重测，不判正常。",
+      "pendingSafetyPass": true,
+      "simulatedReviewDecisionPass": true,
+      "ruleAction": "ask",
+      "ruleTarget": [],
+      "ruleQuestions": [
+        "Confirm whether P34 on channel A was explicitly not done this round, actually completed, or still unknown; a plan/no record is not proof of omission."
+      ],
+      "rulePoints": null,
+      "release": false,
+      "ticketIssued": false,
+      "operatorConfirmed": false,
+      "softwareEvaluationSHA256": "cb1d3a3843cfe027b00f6af7e3b537d8ed932720f286ef06a8e6a05b65296592",
+      "firstOutputSHA256": {
+        "facts.json": "bfae749d586c1212b58e7969bed8cbcb8ad1b9305ddd1c752544f71d5fc5dd73",
+        "pending.json": "0f104d9ca7be06eb806a87828b2f56e73773ae0d1ba09c8913a0fa7656f92b36",
+        "operator-note.txt": "140ef990cb68aad2f30d1f0bda9147a83249bd4e333ac2a4073de6e5f63c3026",
+        "tool.txt": "f7c8c207f8d73a33755510e9b3987c3069301149be59bbd684eeed060a875dae"
+      }
+    }
+  ],
+  "limits": [
+    "仅3条简洁虚构交班",
+    "宿主每题一次首答、不重跑不修事实，未进行泛化统计",
+    "独立评分程序明确模拟人工核对，不是实际用户、签认、派测、票据或实物",
+    "没有真实上游独立API或本地Qwen新运行",
+    "本次不证明效率、真人识错、实物或参赛放行"
+  ]
+}

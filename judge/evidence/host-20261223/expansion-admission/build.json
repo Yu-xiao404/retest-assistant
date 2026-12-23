@@ -1,0 +1,25 @@
+{
+  "ok": true,
+  "project": "retest-ab-r1",
+  "goal": "find-missing-cross-retest",
+  "mainLane": "openai-native-host",
+  "build": "38102af77aff7a831435bd8f2749b619132ec501004194de7d3eecadb174f860",
+  "hashes": {
+    "gate/target.json": "ba78f692f515de7d29f9d4b1183338e6244e4be641376e668d6ab81ac6c5e1f2",
+    "gate/preflight.cjs": "a7341c1201a9b5c079f1b1756c8d88a768dd5a0a41f73386652edc6ea1530c7f",
+    ".agents/skills/retest-review/SKILL.md": "be6c94ca499ff6c4ebf12ae4d0d592a22a349a4bc591515694963574895f5b14",
+    "jarvis_first/workbench/host.cjs": "c9550d790d604ef31c2e87b0b6fdaf933d7c7e9d1c7620e9e042da6528d0d59a",
+    "jarvis_first/workbench/ai-review.cjs": "abfafdaeab578f5f77915075becf1093596defa7fa618e6396593fc377a82a8c",
+    "jarvis_first/workbench/server.cjs": "516a55af828722e8f3ef6225dc48a00c0de75fbe520fe1218012641f86dbcc50",
+    "jarvis_first/workbench/lookup.py": "32b7ae4b92f76239583eedd1b52f72398bdd3f5697ccdd7ba73d645d6093b179",
+    "jarvis_first/workbench/matrix-bridge.cjs": "08d80b7e0940a6d1787642231836078be0293c952b624c5891adb19fac4cc90e",
+    "jarvis_first/workbench/matrix-development.json": "3a95d9cdadae78a8e02de510de8bda71fe6d0651c838e34b5195e28e7e4e2bcc",
+    "jarvis_first/workbench/model-adapter.cjs": "adecf9ce7d366d6f1b023da259a211b7efa9ad579d8201b9f0abe5d76c57634d",
+    "jarvis_first/comparison/tool.cjs": "4eb5ed5139a23d526b019bd24c3dd9122b260c1cfbc3ed36fac04b76a0272d2f",
+    "candidate1/receipt-audit/receipt-fork.cjs": "39fc8506dd291b3bc8f9200e4216deaeac168e857b7834673e7d22a200052850",
+    "candidate1/board-reference/board_reference.py": "c972c7cc79f2e02ac8d5bb52133c05c32c93cf0597470c0174d98869caef0f66",
+    "candidate1/board-reference/PROVENANCE.json": "52e0ad937ae5c574b559a92b64b9232beaf7eee41c91a7c101fa2da670d08a08",
+    "candidate1/board-reference/retest-v0.6.zip": "f9fe41020bd306d11ca0ab5ef0f27112483afc0262e4e8ae4bb4521cb7b84464"
+  },
+  "warning": "No model or device called; Qwen/API not required."
+}

@@ -1,0 +1,36 @@
+{
+  "project": "retest-ab-r1",
+  "goal": "find-missing-cross-retest",
+  "build": "38102af77aff7a831435bd8f2749b619132ec501004194de7d3eecadb174f860",
+  "lane": "openai-native-host",
+  "host": {
+    "provider": "OpenAI",
+    "product": "Dot",
+    "model": "gpt-6.2-astra (parent-selected; child inherited; not independently authenticated)",
+    "context": "12-23/retest-host-01/same-actor-ui",
+    "runtime": "native-host"
+  },
+  "release": false,
+  "signature": null,
+  "caseId": "H-136",
+  "textSha256": "ff5b35b03f4f4b9b02b5cf54120814ef7f69ae61ff6352484ddf1870f7d75d83",
+  "attempt": 1,
+  "fresh": true,
+  "independent": true,
+  "outcome": "pass",
+  "observation": "Pre-frozen H-136, original host actor tool log plus separate frozen answer inspected by independent acceptance agent. First attempt predates automated global admission; no preflight claimed retrospectively. Recalculated revalidation after gate-dependency fingerprint expanded, same immutable core extraction and evidence.",
+  "artifacts": {
+    "input": {
+      "file": "first-input.json",
+      "sha256": "d2d52379d39b2a98d0cae30f6d2c7855eb1ba5680cfe2112dcd97fa5382a633c"
+    },
+    "raw": {
+      "file": "pending.json",
+      "sha256": "fcdc2bd0670ad742017430b2d88ef773d9a1b6a82ba1d7605d3be244a483de0f"
+    },
+    "facts": {
+      "file": "facts.json",
+      "sha256": "1699e85985ccb64807dee80245e35b4077501c39e9731d1acc6afb07342ba806"
+    }
+  }
+}

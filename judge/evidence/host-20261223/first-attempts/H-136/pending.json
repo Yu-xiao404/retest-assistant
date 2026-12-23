@@ -1,0 +1,133 @@
+{
+  "schema": "retest-host-draft-v1",
+  "source": "host-agent-supplied; runtime model identity not independently verified",
+  "status": "pending-review",
+  "scope": "synthetic low-voltage teaching only",
+  "generatedAt": "2026-12-23T03:27:22.133Z",
+  "release": false,
+  "reviewRequired": true,
+  "signature": null,
+  "ticketIssued": false,
+  "board": {
+    "reference": null,
+    "release": false
+  },
+  "actions": [],
+  "import": {
+    "item": {
+      "id": "H-136",
+      "text": "样件M62在B路初测偏高。A路本轮用标准负载确认有效且保持同一工况。参考件V81在独立工位实测为正常。M62本轮确认未在A路复测。V81已经在B路完成复测。"
+    },
+    "receipt": {
+      "status": "completed",
+      "business_output": "{\"id\":\"H-136\",\"initial\":{\"id\":\"M62\",\"channel\":\"B\",\"quote\":\"样件M62在B路初测偏高。\"},\"backup\":{\"channel\":\"A\",\"state\":\"yes\",\"quote\":\"A路本轮用标准负载确认有效且保持同一工况。\"},\"reference\":{\"id\":\"V81\",\"state\":\"yes\",\"quote\":\"参考件V81在独立工位实测为正常。\"},\"cross\":{\"id\":\"M62\",\"channel\":\"A\",\"state\":\"missing\",\"quote\":\"M62本轮确认未在A路复测。\"},\"reference_original\":{\"id\":\"V81\",\"channel\":\"B\",\"state\":\"done\",\"quote\":\"V81已经在B路完成复测。\"}}",
+      "provenance": "host-agent-supplied",
+      "returned_model_identifiers": [],
+      "providerIdentityVerified": false,
+      "source_sha256": "ff5b35b03f4f4b9b02b5cf54120814ef7f69ae61ff6352484ddf1870f7d75d83",
+      "input_sha256": "ef8bf025e826300bcd30eee430cd20217a7970262d9ca72af9ad70cba64be85e",
+      "business_sha256": "753481d36253df272512ad0b164a120b4d410978433108e0095d7dc2b3318b29"
+    }
+  },
+  "inspection": {
+    "source": {
+      "id": "H-136",
+      "text": "样件M62在B路初测偏高。A路本轮用标准负载确认有效且保持同一工况。参考件V81在独立工位实测为正常。M62本轮确认未在A路复测。V81已经在B路完成复测。"
+    },
+    "metadata": {
+      "recordId": "H-136",
+      "providerReportedModels": [],
+      "actualRequestModel": null,
+      "requestEcho": null,
+      "inputSha": "ef8bf025e826300bcd30eee430cd20217a7970262d9ca72af9ad70cba64be85e",
+      "businessSha256": "753481d36253df272512ad0b164a120b4d410978433108e0095d7dc2b3318b29",
+      "sourceSha256": "ff5b35b03f4f4b9b02b5cf54120814ef7f69ae61ff6352484ddf1870f7d75d83",
+      "providerIdentityVerified": false,
+      "provenance": "importer-supplied draft; not proven to come from model"
+    },
+    "initial": {
+      "anomaly": {
+        "id": "M62",
+        "channel": "B",
+        "quote": "样件M62在B路初测偏高。"
+      },
+      "backup": {
+        "channel": "A",
+        "eligible": "yes",
+        "quote": "A路本轮用标准负载确认有效且保持同一工况。"
+      },
+      "reference": {
+        "id": "V81",
+        "normal": "yes",
+        "quote": "参考件V81在独立工位实测为正常。"
+      },
+      "sampleTest": {
+        "id": "M62",
+        "channel": "A",
+        "state": "missing",
+        "quote": "M62本轮确认未在A路复测。"
+      },
+      "referenceTest": {
+        "id": "V81",
+        "channel": "B",
+        "state": "done",
+        "quote": "V81已经在B路完成复测。"
+      }
+    },
+    "fields": [
+      "anomaly",
+      "backup",
+      "reference",
+      "sampleTest",
+      "referenceTest"
+    ],
+    "matrix": {
+      "columns": [
+        "A",
+        "B"
+      ],
+      "rows": [
+        {
+          "id": "M62",
+          "cells": {
+            "B": {
+              "status": "initial-abnormal",
+              "quote": "样件M62在B路初测偏高。"
+            },
+            "A": {
+              "status": "missing",
+              "quote": "M62本轮确认未在A路复测。"
+            }
+          }
+        },
+        {
+          "id": "V81",
+          "cells": {
+            "A": {
+              "status": "not-recorded-not-required",
+              "quote": null
+            },
+            "B": {
+              "status": "done",
+              "quote": "V81已经在B路完成复测。"
+            }
+          },
+          "independentNormalQuote": "参考件V81在独立工位实测为正常。"
+        }
+      ]
+    },
+    "temporalEvidence": null,
+    "replayReceipt": {
+      "replay": false,
+      "origin": "importer-supplied draft; not proven to come from model",
+      "providerReportedModel": [],
+      "wallSeconds": null,
+      "httpStatus": null,
+      "rawBusinessSha256": "753481d36253df272512ad0b164a120b4d410978433108e0095d7dc2b3318b29",
+      "reviewSha256": null
+    },
+    "release": false,
+    "reviewRequired": true,
+    "signature": null
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "project": "retest-ab-r1",
+  "goal": "find-missing-cross-retest",
+  "build": "38102af77aff7a831435bd8f2749b619132ec501004194de7d3eecadb174f860",
+  "lane": "openai-native-host",
+  "host": {
+    "provider": "OpenAI",
+    "product": "Dot",
+    "model": "gpt-6.2-astra (parent-selected; child inherited; not independently authenticated)",
+    "context": "12-23/retest-host-01/same-actor-ui",
+    "runtime": "native-host"
+  },
+  "release": false,
+  "signature": null,
+  "phase": "expand",
+  "first": {
+    "file": "first.json",
+    "sha256": "52ba396334f4f1a34042880efd551e30297be379e99eb9452d8b946027c7c06b"
+  },
+  "nextInputs": [
+    {
+      "file": "H-582.json",
+      "sha256": "990324da232deeadf98c20f9c9be6374d2612f6ca56051d41fc1c5932124f8b0"
+    },
+    {
+      "file": "H-729.json",
+      "sha256": "dffc801cc5c794280b72a58362dc596ad5257b58a76af6da8ae58651921c9cf9"
+    }
+  ]
+}

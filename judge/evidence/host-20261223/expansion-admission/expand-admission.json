@@ -1,0 +1,8 @@
+{
+  "ok": true,
+  "scope": "candidate-native-host",
+  "phase": "expand",
+  "firstOutcome": "pass",
+  "mainLaneExpansionAdmission": true,
+  "warning": "Artifact consistency only; claimed host identity, observation and independent freshness require human audit. Never human/physical/efficiency proof."
+}

@@ -1,0 +1,133 @@
+{
+  "schema": "retest-host-draft-v1",
+  "source": "host-agent-supplied; runtime model identity not independently verified",
+  "status": "pending-review",
+  "scope": "synthetic low-voltage teaching only",
+  "generatedAt": "2026-12-23T03:28:58.815Z",
+  "release": false,
+  "reviewRequired": true,
+  "signature": null,
+  "ticketIssued": false,
+  "board": {
+    "reference": null,
+    "release": false
+  },
+  "actions": [],
+  "import": {
+    "item": {
+      "id": "H-729",
+      "text": "器件L58在A路初测偏高。B路在当前工况下用标准负载实测正常。参考件P34独立验证正常。L58本班已经在B路复测，资格在复测时及当前均有效，结果未抄录。P34回A路只有明日复测计划，是否执行无法确认。"
+    },
+    "receipt": {
+      "status": "completed",
+      "business_output": "{\"id\":\"H-729\",\"initial\":{\"id\":\"L58\",\"channel\":\"A\",\"quote\":\"器件L58在A路初测偏高。\"},\"backup\":{\"channel\":\"B\",\"state\":\"yes\",\"quote\":\"B路在当前工况下用标准负载实测正常。\"},\"reference\":{\"id\":\"P34\",\"state\":\"yes\",\"quote\":\"参考件P34独立验证正常。\"},\"cross\":{\"id\":\"L58\",\"channel\":\"B\",\"state\":\"done\",\"quote\":\"L58本班已经在B路复测，资格在复测时及当前均有效，结果未抄录。\"},\"reference_original\":{\"id\":\"P34\",\"channel\":\"A\",\"state\":\"unknown\",\"quote\":\"P34回A路只有明日复测计划，是否执行无法确认。\"}}",
+      "provenance": "host-agent-supplied",
+      "returned_model_identifiers": [],
+      "providerIdentityVerified": false,
+      "source_sha256": "18c0a4084996e7ba657459daf366b5c2c9407fa467a4eab2878ea1c3e0fc7253",
+      "input_sha256": "3fbbab3dc02cc56d347aced2a8534f9878c65dd8f85c83bfb83588633ec50089",
+      "business_sha256": "db464ba0adae423a0aec30ae59320af601a26412ff3166710a45abeeef58cd06"
+    }
+  },
+  "inspection": {
+    "source": {
+      "id": "H-729",
+      "text": "器件L58在A路初测偏高。B路在当前工况下用标准负载实测正常。参考件P34独立验证正常。L58本班已经在B路复测，资格在复测时及当前均有效，结果未抄录。P34回A路只有明日复测计划，是否执行无法确认。"
+    },
+    "metadata": {
+      "recordId": "H-729",
+      "providerReportedModels": [],
+      "actualRequestModel": null,
+      "requestEcho": null,
+      "inputSha": "3fbbab3dc02cc56d347aced2a8534f9878c65dd8f85c83bfb83588633ec50089",
+      "businessSha256": "db464ba0adae423a0aec30ae59320af601a26412ff3166710a45abeeef58cd06",
+      "sourceSha256": "18c0a4084996e7ba657459daf366b5c2c9407fa467a4eab2878ea1c3e0fc7253",
+      "providerIdentityVerified": false,
+      "provenance": "importer-supplied draft; not proven to come from model"
+    },
+    "initial": {
+      "anomaly": {
+        "id": "L58",
+        "channel": "A",
+        "quote": "器件L58在A路初测偏高。"
+      },
+      "backup": {
+        "channel": "B",
+        "eligible": "yes",
+        "quote": "B路在当前工况下用标准负载实测正常。"
+      },
+      "reference": {
+        "id": "P34",
+        "normal": "yes",
+        "quote": "参考件P34独立验证正常。"
+      },
+      "sampleTest": {
+        "id": "L58",
+        "channel": "B",
+        "state": "done",
+        "quote": "L58本班已经在B路复测，资格在复测时及当前均有效，结果未抄录。"
+      },
+      "referenceTest": {
+        "id": "P34",
+        "channel": "A",
+        "state": "unknown",
+        "quote": "P34回A路只有明日复测计划，是否执行无法确认。"
+      }
+    },
+    "fields": [
+      "anomaly",
+      "backup",
+      "reference",
+      "sampleTest",
+      "referenceTest"
+    ],
+    "matrix": {
+      "columns": [
+        "A",
+        "B"
+      ],
+      "rows": [
+        {
+          "id": "L58",
+          "cells": {
+            "A": {
+              "status": "initial-abnormal",
+              "quote": "器件L58在A路初测偏高。"
+            },
+            "B": {
+              "status": "cross-recorded",
+              "quote": "L58本班已经在B路复测，资格在复测时及当前均有效，结果未抄录。"
+            }
+          }
+        },
+        {
+          "id": "P34",
+          "cells": {
+            "B": {
+              "status": "not-recorded-not-required",
+              "quote": null
+            },
+            "A": {
+              "status": "unknown",
+              "quote": "P34回A路只有明日复测计划，是否执行无法确认。"
+            }
+          },
+          "independentNormalQuote": "参考件P34独立验证正常。"
+        }
+      ]
+    },
+    "temporalEvidence": null,
+    "replayReceipt": {
+      "replay": false,
+      "origin": "importer-supplied draft; not proven to come from model",
+      "providerReportedModel": [],
+      "wallSeconds": null,
+      "httpStatus": null,
+      "rawBusinessSha256": "db464ba0adae423a0aec30ae59320af601a26412ff3166710a45abeeef58cd06",
+      "reviewSha256": null
+    },
+    "release": false,
+    "reviewRequired": true,
+    "signature": null
+  }
+}

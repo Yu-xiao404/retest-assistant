@@ -1,0 +1,8 @@
+{
+  "schema": 1,
+  "project": "retest-ab-r1",
+  "goal": "find-missing-cross-retest",
+  "mainLane": "openai-native-host",
+  "description": "两件×两路；仅查明交叉复测缺项，不诊断、不放行；R1 无源合成练习",
+  "review": "operator review required; signature=null; release=false"
+}

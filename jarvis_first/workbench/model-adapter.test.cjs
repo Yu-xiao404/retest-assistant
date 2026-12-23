@@ -108,3 +108,21 @@ test('protocol fixture -> actual original rule and R1 mapping, never release',as
  assert.ok(result.board.reference);assert.equal(result.release,false);assert.equal(result.signature,null);
  data.board_revision='R2';result=AI.evaluate(data,service.run);assert.equal(result.board.reference,null);
 });
+test('per-process one in-flight request and bounded attempted dispatches; prechecks never count',async()=>{
+ let resolveFirst; const first=new Promise(resolve=>{resolveFirst=resolve;});
+ const a=adapter({customEnv:{RETEST_MODEL_MAX_ATTEMPTS:'2'},fetchImpl:()=>a.calls()===1?first:new Response('provider failed',{status:503})});
+ assert.equal(a.health().attemptsRemaining,2);
+ assert.equal((await a.extract({text,syntheticConfirmed:false})).httpStatus,400);
+ assert.equal(a.health().attemptsUsed,0);
+ const pending=a.extract(input);
+ assert.equal(a.health().inFlight,true);assert.equal(a.health().attemptsUsed,1);
+ const busy=await a.extract(input);assert.equal(busy.errorCode,'MODEL_BUSY'); assert.equal(a.calls(),1);
+ resolveFirst(new Response('provider failed',{status:503}));
+ assert.equal((await pending).ok,false);assert.equal(a.health().inFlight,false);
+ assert.equal(a.health().attemptsRemaining,1);
+ assert.equal((await a.extract(input)).errorCode,'PROVIDER_HTTP_ERROR');
+ const exhausted=await a.extract(input);assert.equal(exhausted.errorCode,'ATTEMPT_BUDGET_EXHAUSTED');
+ assert.equal(a.calls(),2);assert.equal(a.health().attemptsRemaining,0); assert.equal(exhausted.board.reference,null);
+ assert.equal(adapter().health().maxAttempts,3);
+ for(const value of ['0','21','x','1.5','003'])assert.equal(adapter({customEnv:{RETEST_MODEL_MAX_ATTEMPTS:value}}).health().configured,false);
+});

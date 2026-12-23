@@ -26,7 +26,9 @@ function config(env){
     return {ready:false,reason:'INVALID_API_STYLE_OR_PATH'};
   const token=env.RETEST_MODEL_API_KEY||'';
   if((!loopback&&!token)||/[\r\n]/.test(token))return {ready:false,reason:'MISSING_OR_INVALID_KEY'};
-  return {ready:true,endpoint: endpoint.href, model:env.RETEST_MODEL_ID, style,token};
+  const budgetText=env.RETEST_MODEL_MAX_ATTEMPTS??'3';
+  if(!/^(?:[1-9]|1[0-9]|20)$/.test(budgetText))return {ready:false,reason:'INVALID_ATTEMPT_BUDGET'};
+  return {ready:true,endpoint: endpoint.href, model:env.RETEST_MODEL_ID, style,token,maxAttempts:Number(budgetText)};
 }
 function stable(v){
   if(v===null||typeof v!=='object')return JSON.stringify(v);
@@ -94,11 +96,12 @@ async function boundedText(resp,limit=131072){
 function createAdapter({env=process.env, fetchImpl=globalThis.fetch, inspect, promptLoader=basePrompt, timeoutMs=45000}={}){
   // Only used to label receipt provenance from this server session. Not a provider signature.
   const sessionKey=crypto.randomBytes(32);
+  let attemptsUsed=0,inFlight=false;
   const getInspect=()=>inspect||require('./ai-review.cjs').inspect;
   const sign=payload=>crypto.createHmac('sha256',sessionKey).update(stable(payload)).digest('hex');
   function health(){
     const c=config(env);
-    return c.ready?{configured:true,mode:'live-configured-not-yet-tested',model:c.model,apiStyle:c.style,providerIdentityVerified:false,release:false,reviewRequired:true}:
+    return c.ready?{configured:true,mode:'live-configured-not-yet-tested',model:c.model,apiStyle:c.style,providerIdentityVerified:false,maxAttempts:c.maxAttempts,attemptsUsed,attemptsRemaining:Math.max(0,c.maxAttempts-attemptsUsed),inFlight,release:false,reviewRequired:true}:
       {configured:false,mode:'offline',reason:c.reason,release:false,reviewRequired:true};
   }
   function attestImport(payload){
@@ -119,11 +122,16 @@ function createAdapter({env=process.env, fetchImpl=globalThis.fetch, inspect, pr
     const c=config(env);if(!c.ready)return FAILURE(503,c.reason,'模型实时连接未配置或未启用。可使用明确标记的手工核对或历史演示，不能称为实时模型。');
     const item={id:'LIVE-'+crypto.randomUUID(),text:input.text};
     let instructions;try{instructions=promptLoader();}catch{return FAILURE(500,'CONTRACT_UNAVAILABLE','矩阵规范未加载，未请求模型。');}
+    if(inFlight)return FAILURE(429,'MODEL_BUSY','已有一次模型请求正在进行，请等待；本次未发请求。');
+    if(attemptsUsed>=c.maxAttempts)return FAILURE(429,'ATTEMPT_BUDGET_EXHAUSTED','当前服务启动会话的模型请求次数已用尽，未发请求。');
     const userInput=JSON.stringify(item);
     const request=c.style==='responses'?{model:c.model,instructions,input:userInput,stream:false,max_output_tokens:1800}:
       {model:c.model,messages:[{role:'system',content:instructions},{role:'user',content:userInput}],stream:false,max_tokens:1800};
     const serialized=JSON.stringify(request);
     const model={mode:'live',requestModel:c.model,apiStyle:c.style,providerIdentityVerified:false,sourceSha256:sha(item.text),requestSha256:sha(serialized),promptSha256:sha(instructions),providerReportedModel:null,networkAttempts:1,wallSeconds:null,httpStatus:null,providerRequestId:null};
+    // Each attempted dispatch counts, including provider/network failure; prechecks never count.
+    attemptsUsed+=1;inFlight=true;
+    model.sessionAttempt=attemptsUsed;model.sessionMaxAttempts=c.maxAttempts;
     const timerStart=Date.now(),controller=new AbortController(),timer=setTimeout(()=>controller.abort(),timeoutMs);
     let response,rawBody,provider;
     try{
@@ -144,7 +152,7 @@ function createAdapter({env=process.env, fetchImpl=globalThis.fetch, inspect, pr
     }catch{
       model.wallSeconds=(Date.now()-timerStart)/1000;
       return FAILURE(502,controller.signal.aborted?'MODEL_TIMEOUT':'MODEL_RESPONSE_UNAVAILABLE','实时模型连接、响应解析或响应大小检查失败。未自动重试，也未兜底模拟答案。',model);
-    }finally{clearTimeout(timer);}
+    }finally{clearTimeout(timer);inFlight=false;}
     model.wallSeconds=(Date.now()-timerStart)/1000;
     model.providerReportedModel=safeIdentifier(provider?.model);
     model.providerResponseId=safeProviderRequestId(provider?.id);
@@ -154,7 +162,7 @@ function createAdapter({env=process.env, fetchImpl=globalThis.fetch, inspect, pr
       return FAILURE(422,'NO_COMPLETE_BUSINESS_OUTPUT','模型没有返回完整的结构化交班证据。请手工核对，不发出复测建议。',model);
     let raw;try{raw=JSON.parse(business);}catch{return FAILURE(422,'INVALID_MATRIX_JSON','模型没有返回指定 JSON。请手工核对。',model);}
     if(!validMatrix(raw,item))return FAILURE(422,'INVALID_SOURCE_OR_MATRIX','模型字段、件号或原文证据未通过检查。请手工核对，失败不等于漏测。',model);
-    const receipt={status:'completed',business_output:business,requested_model_echo:c.model,returned_model_identifiers:model.providerReportedModel?[model.providerReportedModel]:[],elapsed_wall_s:model.wallSeconds,network:{actual_request_model:c.model,http_status:model.httpStatus,request_id:model.providerRequestId},network_attempts_observed:1,input_sha256:model.requestSha256,prompt_sha256:model.promptSha256,source_sha256:model.sourceSha256,response_sha256:model.responseSha256,provenance:'fresh-live-response',providerResponseId:model.providerResponseId,providerIdentityVerified:false,syntheticInputOperatorAttestation:true};
+    const receipt={status:'completed',business_output:business,requested_model_echo:c.model,returned_model_identifiers:model.providerReportedModel?[model.providerReportedModel]:[],elapsed_wall_s:model.wallSeconds,network:{actual_request_model:c.model,http_status:model.httpStatus,request_id:model.providerRequestId},network_attempts_observed:1,session_attempt:model.sessionAttempt,session_max_attempts:model.sessionMaxAttempts,input_sha256:model.requestSha256,prompt_sha256:model.promptSha256,source_sha256:model.sourceSha256,response_sha256:model.responseSha256,provenance:'fresh-live-response',providerResponseId:model.providerResponseId,providerIdentityVerified:false,syntheticInputOperatorAttestation:true};
     const imported={item,receipt:{...receipt,serverProof:sign({item,receipt})}};
     let inspection;
     try{inspection=getInspect()(imported);}catch{

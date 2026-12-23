@@ -6,7 +6,7 @@
 
 ```sh
 python -m playwright install chromium
-python record_review.py /path/to/frozen-repository /path/to/new-output-directory
+python judge/media/record_review.py /path/to/frozen-repository /path/to/new-output-directory
 ```
 
 已经有本地 Chromium 时可加 `--chromium /path/to/chromium`，需 Playwright 的视频录制依赖正常。脚本不读密钥，移除 RETEST_MODEL_* 环境变量，只使用已记录的真实公共模型回执。在独立复制目录启动真实 HTTP 服务器、真浏览器，自动操作实际界面：历史模型回放 → 5项人工复核仿真 → R1唯一补项 → 小票真实下载校验 → 错版 → 建议与原话不符的拒绝。源文件及会话目录不被覆盖。

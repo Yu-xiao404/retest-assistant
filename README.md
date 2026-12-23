@@ -1,91 +1,109 @@
-# 异常复测漏项助手 · v0.6 / PCB R1
+# 异常复测漏项助手｜低压双通道对照板
 
-基于 v0.5 提交 bb907af，按 [Astra 整改卡](https://docs.google.com/document/d/17r0gzwELl75Gf5mN8zvFaoiDocZKIsNOOl4qunhpHrU/edit) 修订交班输入和证据提取。仅用于无源模拟件与虚构交班，禁止接入产线。硬件目录和 board.py 保持原样。
+#嘉立创EDA AI生态热身赛
 
-**先看 [真实模型启动和复现方法](MODEL.md)。** 端口 8765 的模型按钮会向本机 Qwen 发送完整交班。页面保留引文、模型原话和最终动作。验收记录见 [真实模型旧题回归](evidence/v06-model.jsonl)、[数字与冲突检查](evidence/v06-numeric.jsonl)、[规则检查](evidence/v06-checks.txt) 和 [R1 页面检查](evidence/v06-ui.txt)。
+> 参赛候选材料（尚未公开或提交）。只针对虚构交班和无源低压 R1 练习板；人工复核后的补测草案不是签字、放行指令或根因结论。禁止上传真实工厂数据。
 
-本轮旧六题已用于开发，判分标准已知。尚待 Dot 独立出题，未验证新题通过率、实物表现或 AI 增益。暂不放行。
+## 实际解决什么问题
 
-## 仅用规则验证 R1 接线
+上班交接时，初测异常并不表明产品坏了，也不表明通道坏了。本助手把必要的两项交叉验证分开：
 
-解压后进入 retest 目录，用 Python 3.10+ 运行 `python -B extract.py`。浏览器打开 <http://127.0.0.1:8764/>，确认练习板版 R1，点「案例 01」或输入下面原句并点「核对下一步」。Ctrl+C 停止服务。无需安装模型或联网。双击 HTML 可练习文字规则，读不到工程时不给点。
+- 同一异常件 → 另一条已经核对正常的通道。
+- 已知正常的参考件 → 原异常通道。
 
-> S01 在 A 通道偏高。已知正常参考件在 A 通道也偏高。S01 还没拿去已核正常的 B 通道测。
+用文字还原两件、两路及相关原句，操作人确认身份、实际测量与资格后，规则才决定“补哪一项 / 问什么 / 已齐停止复测”。准备测、没有找到记录、明确没测不是同一回事；测过不等于测得正常。AI 建议与原话矛盾时应拒绝，并重新确认。软件不控制仪表，不判断批次放行，也不建议真人带电操作。
 
-本轮 Chromium 页面实际输出节选
+## 三分钟离线体验
 
-    请补测 S01 → 已核正常的 B 通道。
-    S01 接 J2.1 / J2.2，电阻档测 B1–B2（无源练习板）。
-    工程依据 · Retest-AB-R1 · hardware/r1/checks/ · 离线导出
-    pcb-net.json #2df97c883ade · sch-net.json #0144bc49eb3d · placement.json #c6c840aa5183
-    B_IN  B1.1 · R2.1 · JP2.1
-    B_MID  R2.2 · JP2.2 · J2.1
-    B_OUT  J2.2 · B2.1
+环境：Node.js 20+、Python 3.10+、Git（查历史），本轮独立验证 Node 24.24.0/Python 3.12.16。无需另装应用库。克隆已授权的源码或在发布目录解压；请在独立工作目录运行。
 
-同一句，测试副本 PCB 网表删除 B2 后的实际输出
+```sh
+python -B jarvis_first/workbench/lookup.py prepare
+node mobile/server.cjs
+```
 
-    待核对照为 S01 → B 通道。
-    点位未知。原理图与 PCB 元件或引脚网络不一致。暂停接线，先核对工程。
+打开 http://127.0.0.1:3000/live （新记录与真实模型入口）；未配置提供方时清楚显示不可实时运行，保留原 R1.1 预设练习 http://127.0.0.1:3000/（独立模式、历史语义不混入实时三态）。工作台的历史回放可另开 `node jarvis_first/workbench/server.cjs`，访问 http://127.0.0.1:18743/ai；提供历史真实模型回放、手填、旧版完整核对。历史回放不是本次实时模型调用。另跑对应端口测试前 Ctrl+C 停止服务。服务只在本机启动，勿将含付费密钥的实例放到公网或未验证的共享预览。
 
-## R1 规则入口的验收记录
+## 实时模型模式
 
-| 检查 | 页面结果或计数 | 结论 |
+评委用自己的获授权模型服务配置，使用服务端环境变量，不上传公司/个人信息，不将密钥写进浏览器、源码、录像、shell 历史。以下仅为 Linux shell 示例，endpoint 和 model ID 换成你实际授权的值；本地回环服务可以不填密钥。默认最多 3 次上游尝试、仅一请求在途；失败的真实请求也计入次数，预检拒绝不计。推荐首测只允许 1 次：
+
+```sh
+export RETEST_MODEL_LIVE_ACK=synthetic-only
+export RETEST_MODEL_ENDPOINT='https://<your-provider>/v1/responses'
+export RETEST_MODEL_ID='<supported-model-id>'
+export RETEST_MODEL_API_STYLE=responses
+export RETEST_MODEL_MAX_ATTEMPTS=1
+read -rs RETEST_MODEL_API_KEY
+export RETEST_MODEL_API_KEY
+node mobile/server.cjs
+```
+
+使用 Chat Completions 提供方时，按其官方协议换成完整 `/v1/chat/completions` URL 及 `RETEST_MODEL_API_STYLE=chat`。本机 OpenAI-compatible 服务允许回环 http；外部必须遵守 adapter 的安全 URL 校验。不要将示例占位符直接发为网络请求。关闭服务后清空环境变量。健康接口 `GET /live/health` 只能证明配置状态、剩余次数，不能证明实际联网推理。
+
+打开 `/live` → 输入一条新编完全虚构的交班 → 手动同意为合成测试数据 → 点击模型提取 → 按五项证据核对。请选择 A/B，不默认选择；实际已做、明确未做、无法确认三态；计划是证据而不是未做，建议不符可直接撤销。只有唯一明确补项且资格/身份与图纸均通过才出点；未签认小票生成与发起下载分别显示。若请求失败，页面没有代替真实推理的假回执。保存本次原文/回执和模型服务自报 ID、耗时、摘要、实际人工核对及小票，不泄露密钥；模型标识非独立身份认证。
+
+**本次状态：** 已有真实可运行适配器和手机新入口。真实模型协议模拟/HTTP/规则/R1/小票链已复跑；当前云机没有该项目真实提供方配置，未发生新外部模型调用。历史真实模型记录可回放。本轮不能宣称陌生输入真实大模型推理已复现，也未获实际手机像素/真人验证。评委首次真实调用成功并留证仍是参赛闸门。
+
+## 练习板与 EDA 关系
+
+本次只支持冻结 Retest-AB-R1 工程和已导出校验材料。R1 是无源模拟件，理论四种状态 100/200/200/300 Ω；不冒充实测。规则需要单一明确补项、身份及复测时资格；从 R1 原理图与 PCB 的网络表、元件位置交叉核对后才显示工程参考：
+
+| 练习通道 | 样件连接端子 | 电阻档参考点位 |
 |---|---|---|
-| 接手卡 ① 参考件已回 A，S01 明说未换 B | 只补 S01 → B，见上 | 通过 |
-| ② 两项对照都偏高 | 两项对照已齐，结果均为偏高。仍未隔离，停止复测，保留两笔记录，不判单一原因。 | 通过 |
-| ③ 换件重测了，还是偏高。 | 未隔离。先问换的是哪件、在哪条通道测的？请核对原件编号、原通道及结果。 | 通过 |
-| S01 已换已核正常的 B，缺参考件回 A | 只提示已知正常参考件，J1.1 / J1.2，A1–A2 | 通过 |
-| 换路资格未知 | 先核对资格和是否已测，不给点 | 通过 |
-| 同句换板版输入、改工程名、删 B2、B1 错网、改导出格式、断开读取 | 均无点位或端子指令，恢复原文件后重新给点 | 通过 |
-| 原回归 | 104 项规则、200 个模拟编号 × 2 轮、12 张题卡、5 个示例与清空 | 通过 |
-| R1 复核 | 10 元件、16 引脚、6 网络、16 孔、14 段线，检查保存的 DRC 与制造文件 | 通过 |
-| 新题独立筛查、板测、纸卡对比 | 尚无记录 | 未验证 |
+| A | J1.1 / J1.2 | A1 / A2 |
+| B | J2.1 / J2.2 | B1 / B2 |
 
-[13 项页面原始记录](evidence/v06-ui.txt) · [原回归输出](evidence/v05-regression.txt) · [完整映射和 SHA-256](evidence/r1-map.json) · [接手卡](https://docs.google.com/document/d/1XvdOGF9JgYHySxKdkbF0nvo_jE5KTKSEFoprph6wckg/edit)
+错版、缺点或源文件校验失败不显示点位，也不放行。R1 连接器最差公差尚待来料检查。板的机械装配与仪表读数尚未真实验证。
 
-停止本机服务后执行下列命令。第二条需要 Python Playwright 和 /usr/bin/chromium。测试在 TEST-ONLY 临时目录复制原文件，对同一已打开页面逐次提交，改动只发生在副本中。日志含测试文件摘要。原回归命令见下节，其中会重建文件的命令请在副本运行。
+## 至少三个可运行案例
 
-    python -B board.py
-    python -B validation/test_board.py
+从仓库根目录在独立副本执行（停止原18743端口工作台）。全部为合成案例及无源 R1 静态参照；脚本不调用真实外部模型，不计为盲测的人/实物结果。
 
-## 点位从哪里来
+```sh
+python -B jarvis_first/workbench/lookup.py prepare
+node jarvis_first/workbench/http-test.cjs
+node --test jarvis_first/workbench/model-adapter.test.cjs
+node mobile/live-http-test.cjs
+```
 
-[原始工程和 CLI 步骤](hardware/r1/README.md)保留 sch.js 与 inspect.js。board.py 每次收到 /board.json 请求都从 hardware/r1 重新读取 Retest-AB-R1.eprj3、工程清单与源文件，按编号、位号、封装、引脚和网络交叉核对 checks/sch-net.json 与 pcb-net.json，再比对 placement.json。按 A/B 网络前缀归组，取 IN 和 OUT 上唯一的 PROBE，取 MID 和 OUT 上同一 SAMPLE 的两个引脚。下表来自导出，后缀 .1 表示引脚 1。
+| 用例 | 复现位置 | 预期 |
+|---|---|---|
+| 唯一补样件 B-cross | http-test.cjs | 只建议换 B，R1 J2.1/J2.2、B1/B2；release=false |
+| 两项对照齐 complete | http-test.cjs | stop，不再补测，不给点，不表示结果正常 |
+| 通道资格变更 qualification-changed | http-test.cjs | ask，明确核对资格，不给点 |
+| R1 错版或缺 B2 | http-test.cjs | 拒绝工程点位，release=false |
+| 无授权、超时、假引文、跨路字段冲突 | model-adapter.test.cjs | 不形成可派测候选，不自动重试/回填演示 |
+| 手机新输入至最终核对、小票 | mobile/live-http-test.cjs | 真实 localhost HTTP 与规则/R1；注入模拟模型回执；先复核才有唯一草案，不放行 |
+| 手机撤销/未核齐/原文篡改 | mobile/live-http-test.cjs | 拒绝或 ask，无点位，无错误放行 |
 
-| 通道 | 样件端子 | 电阻档两端 | 依据 |
-|---|---|---|---|
-| A | J1.1、J1.2 | A1、A2 | A_MID / A_OUT，A_IN / A_OUT |
-| B | J2.1、J2.2 | B1、B2 | B_MID / B_OUT，B_IN / B_OUT |
+本轮模型适配协议测试10/10；新手机端 HTTP 集成10/10（含模型模拟）。另由独立验收在冻结快照中跑手填10/10、人工构造证据矩阵10/10、3/3护栏，手机版端到端本机确定性协议桩8/8及4/4安全例。不要叠加为模型准确率。详细分类、已验/未验状态见 [验收表](目标验收表.md)。
+## 证据边界
 
-规则给出对象和通道，两种入口共用同一映射。页面只消费本次读取结果，不回退到留档 JSON。工程清单及导出摘要锁定至 62a3e33，任一关键文件缺失、矛盾或变化即整板拒绝给点，连纯格式变化也须重新复核。界面板版为练习输入，默认 R1，无法自动识别实物。仅支持此工程。模型只提取文字，规则逐句核对。网表无法证明 B 正常、谁做过测量或根因。第一题的 B 资格来自「已核正常的 B 通道」。未见记录时先核对，不能靠工程补写测量事实。
+- 历史 v0.5、v0.6 两轮独立首测分别 0/6、0/6，不与开发回归拼分。v0.6 已知回归 6/6。
+- 12 月 22 日后，改用“两件×两路”证据，较强模型早期新六题 6/6，另批难题首次 6/8；没记录/仅计划与明确未做曾错分。按原分保留，不以定向回归取代新题成绩。
+- 12 月 23 日第一轮由一位真人完成三种体验，原通道默认值与“提交”和“核对完成”的错位暴露。不同题、固定顺序、包含反馈时间，不能作为工具间比较或提效。
+- 本稿不宣称更快、更少漏测、准确率普适、实物已验，或工程件已打样。后续做同等难度的跨人测试以发现误判、漏项和重复安排；依现场规则处理真实异常。
 
-**原板状态（沿用 v0.4）**  [R1 工程与装配手册](hardware/r1/README.md)保留原电路和布线，仅 JP1、JP2 的四个孔改到 1.100 mm。原理图与 PCB 已在嘉立创专业版重查，制造文件已重导和回读。公针全公差不能保证装入，母座图纸未给焊尾厚度，详见[装配复核单](hardware/r1/FIT.md)。首次读到约 200 Ω 时，两种单偏差都可能成立，交叉复测提供区分证据。
+## 历史、许可、提交范围
 
-## 操作与复现
+本次开发延续原 v0.6 提交，不补造提交日期。本地私有审计保留真实历史及旧分。正式仓库公开前确认 LICENSE、第三方素材和所有历史对象的私有数据，不可把只清最新版文件当作历史净化。正式视频、README、目标表均以同一冻结版本为准。
 
-1. 通过上述本机服务打开页面，选择虚构案例或粘贴一条交班记录，点“核对下一步”使用固定规则。前三句来自接手卡。若用模型，按[本地抽取说明](MODEL.md)启动服务并点模型按钮。两种入口共用判断规则。
-2. 原件可用字母加数字的编号，通道为 A 或 B，标签明确写正常或偏高。实物记录按 validation/readings.csv 逐笔保存，在页面登记本次两路经核准的实测区间，并在每个已测结果后附括号 Ω 原数。不得把理论区间当实测值。页面无默认基线，不跨会话存储。纯文字排练按明确的定性标签核对，无法检验未提供的读数。
-3. 两项对照是同件换到已核正常的另一通道、已知正常参考件回原路。缺一项只提示补该项，均未记录时先核对换路情况和资格。已说同件换 B 正常而 B 的资格未明，只提示缺项和资格待核。两项同向、冲突、混单位、数字与分级矛盾、数字记录不全或资格不足均不分流。
-4. 执行以下检查。Node 24 和 Python 3.12 已验证，前四条只用标准库。最后一条需 Playwright、/usr/bin/chromium 与 Noto Sans CJK SC，会重建 PDF 和练习 CSV。嘉立创实时 DRC 和模型复跑方法见各自说明。
+官方规则以[赛事页](https://oshwhub.com/activities/ai-hardware-tool-ecosystem)及[FAQ](https://oshwhub.com/article/article_lmhssouw)为准；[官方同步活动页](https://activity.jlc-bbs.com/activity-detail/26120400562)列出开源与演示等交付要求。
 
-    node test.cjs
-    python -B validation/test_schedule.py
-    python hardware/r1/verify.py
-    python hardware/r1/gerber.py
-    python validation/build.py
+## 冷启动一次真实调用验收
 
-## 盲测操作
+在本机项目根目录运行，确保命令 `python` 指向 Python 3；本项目不安装模型、不下载权重，也不接触登录凭据。对于已有 Qwen/llama.cpp 服务，使用本地已授权的 OpenAI-compatible Chat Completions 端点和真实服务模型 ID，**不是原 extract.py 自定义接口**。无此服务时不要虚构 URL，不要另开 GPU 来做形式验证。
 
-**排练**　validation/cards.pdf、questions.csv、key.pdf 保留原 12 题，只换顺序。甲组按表、乙组交换工具。每种工具各 6 题，含 1 道未标通道题，其余五题按 A/B 分成 3/2 或 2/3。该组不能计入正式成绩。paper.pdf 为纸卡工具。
+```sh
+python -B jarvis_first/workbench/lookup.py prepare
+node judge/one-live-call.cjs
+# 仅当已在私有环境配置上面的 RETEST_MODEL_* 且同意消耗一条请求时：
+node judge/one-live-call.cjs --one-live-call > first-live-result.json
+```
 
-**正式**　由未参与开发的人按 [独立制题与排程说明](validation/README.md) 编写未见题并保管答案。每人两轮，每轮每种工具做 A 三题和 B 三题。每人只见每道题一次。两种工具可见相同原文、原始读数、单位、通道核验、判级和基线，只遮注入跳线、色环和答案。均计入录入与等待时间。实物测验前必须先过手册验收。
+第一条 Node 命令只读取配置状态，不访问模型。第二条只向配置提供方发送一条带随机件号的全新合成交班，成功或失败均不重试。若模型给出正确矩阵，脚本才继续在真实手机 HTTP 路径模拟人工核对并实际查询 R1 文件、生成未签认小票。这是**随机化公开冒烟、非独立盲测、非真人复核**。输出保留业务响应、模型服务自报字段与请求摘要，但不打印密钥、完整地址或会话证明。若失败请原样保留首答。确切环境下有授权模型时，另由新手实际走一次 /live。无配置时返回 UNCONFIGURED_NO_CALL，本轮只有该状态和协议模拟结果，没有真实新模型成绩。
 
-**评分**　validation/scores.csv 每人每题一行，readings.csv 每笔测量一行。空白表示未测。首答动作、对象正确且有原句依据才得分，缺项题不可提前按终态评分。无依据定性、错误分流或放行记误判 1，无效复测逐次计数。按人按轮配对比较，分母为当轮当工具已答题数，缺失单列，不完整配对不判增益。正确分流率不得降低，误判率不得上升，同一指标（首答中位秒数或每题平均无效复测次数）连续两轮下降才继续评估。未复现则保留纸卡。小样本不宣称显著。比较的是整个助手流程，无法单独归因于模型。
+当前 /live 在真实 R1.1 手机源上，复用了实际 Sonnet v3 视觉来源（CSS色彩/分隔、进度、固定按钮与低动态），**没有复用单点默认确认，也不是原版 v3 四题复测逐帧复刻**。新入口三态是「已做／明确未做／无法确认」，计划保留在证据；「建议与原话不符」另行阻断。原 /study 仍是旧的本机十题练习，不能拿它代替陌生输入评测。新输入修改后撤销陈旧结果、修改前置项重置后续核对。端到端软件测试不是当日真实 LLM 或真人成绩，保留原有负结果。第三方 HTTP 输入不可信，持有真实模型令牌的服务器**只能绑定回环或独立可信访问控制**，不得直接公开线上端口。
 
-## 历史恢复
-
-从 [v0.5 原包](https://drive.google.com/file/d/1bsYVKmYugw1VaxarUzUhwFNshLXnvb__/view) 的 history.bundle 连续开发，原包 SHA-256 为 `690f5d4b69c32e038be082aa85a1a14bb3cc4637d069370c4a24ad432a92ae8f`。解压 v0.6 后在 retest 目录执行以下命令。最后一条应无差异。历史进度见 PROGRESS.md。
-
-    git clone history.bundle retest-local
-    git -C retest-local log --oneline v0.5..v0.6
-    git -C retest-local diff --exit-code bb907af v0.6 -- hardware board.py test.cjs validation/test_board.py
+材料入口：[本轮独立验收](judge/evidence/12-23-独立验收摘要.md)、[演示录制说明](judge/media/RECORDER.md)、[历史基线 README](judge/archives/README-v0.6-历史原文.md)。复盘全文和包含 gold 的私有审计不作为新题。

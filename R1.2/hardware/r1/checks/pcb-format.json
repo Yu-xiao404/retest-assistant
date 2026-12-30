@@ -1,0 +1,155 @@
+{
+  "ok": true,
+  "input": {
+    "kind": "file",
+    "bytes": 119013,
+    "records": 401,
+    "bom": false,
+    "crlf": false,
+    "path": "PCB1.epcb2"
+  },
+  "docs": [
+    {
+      "index": 0,
+      "uuid": "1fcd326331ef8d47",
+      "docType": "SYMBOL",
+      "records": 15,
+      "atoms": 14,
+      "deleted": false,
+      "startLine": 1
+    },
+    {
+      "index": 1,
+      "uuid": "6ccb3de28fbf3b69",
+      "docType": "SYMBOL",
+      "records": 16,
+      "atoms": 15,
+      "deleted": false,
+      "startLine": 16
+    },
+    {
+      "index": 2,
+      "uuid": "2705a7a546125362",
+      "docType": "SYMBOL",
+      "records": 16,
+      "atoms": 15,
+      "deleted": false,
+      "startLine": 32
+    },
+    {
+      "index": 3,
+      "uuid": "939f5e8f8f2714e8",
+      "docType": "SYMBOL",
+      "records": 11,
+      "atoms": 10,
+      "deleted": false,
+      "startLine": 48
+    },
+    {
+      "index": 4,
+      "uuid": "a2d741dd77c7588d",
+      "docType": "FOOTPRINT",
+      "records": 4,
+      "atoms": 3,
+      "deleted": false,
+      "startLine": 59
+    },
+    {
+      "index": 5,
+      "uuid": "c5b9f9c362c36b36",
+      "docType": "FOOTPRINT",
+      "records": 5,
+      "atoms": 4,
+      "deleted": false,
+      "startLine": 63
+    },
+    {
+      "index": 6,
+      "uuid": "d8a7ace79f3dc94e",
+      "docType": "FOOTPRINT",
+      "records": 5,
+      "atoms": 4,
+      "deleted": false,
+      "startLine": 68
+    },
+    {
+      "index": 7,
+      "uuid": "98a9388abd301cc3",
+      "docType": "FOOTPRINT",
+      "records": 5,
+      "atoms": 4,
+      "deleted": false,
+      "startLine": 73
+    },
+    {
+      "index": 8,
+      "uuid": "d7b52882bdf82c50",
+      "docType": "DEVICE",
+      "records": 2,
+      "atoms": 1,
+      "deleted": false,
+      "startLine": 78
+    },
+    {
+      "index": 9,
+      "uuid": "14ef8f8b8860c562",
+      "docType": "DEVICE",
+      "records": 2,
+      "atoms": 1,
+      "deleted": false,
+      "startLine": 80
+    },
+    {
+      "index": 10,
+      "uuid": "49074d2c076c5247",
+      "docType": "DEVICE",
+      "records": 2,
+      "atoms": 1,
+      "deleted": false,
+      "startLine": 82
+    },
+    {
+      "index": 11,
+      "uuid": "3b880b010da577d7",
+      "docType": "DEVICE",
+      "records": 2,
+      "atoms": 1,
+      "deleted": false,
+      "startLine": 84
+    },
+    {
+      "index": 12,
+      "uuid": "a2b49eecb432a547",
+      "docType": "PCB",
+      "records": 316,
+      "atoms": 315,
+      "deleted": false,
+      "startLine": 86
+    }
+  ],
+  "summary": {
+    "error": 0,
+    "warning": 0,
+    "info": 1,
+    "byCode": {
+      "REF_UNVERIFIABLE": 1
+    }
+  },
+  "problems": [
+    {
+      "severity": "info",
+      "code": "REF_UNVERIFIABLE",
+      "message": "META.board=\"912c7adbe984c5f6\" 指向工程内另一份文档；本文件不含该文档，无法校验",
+      "field": "board",
+      "value": "912c7adbe984c5f6",
+      "docIndex": 12,
+      "docUuid": "a2b49eecb432a547",
+      "docType": "PCB",
+      "recordIndex": 86,
+      "fileLine": 87,
+      "offset": 27657,
+      "type": "META",
+      "id": "META"
+    }
+  ]
+}

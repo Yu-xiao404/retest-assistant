@@ -1,0 +1,133 @@
+{
+  "schema": "retest-host-draft-v1",
+  "source": "host-agent-supplied; runtime model identity not independently verified",
+  "status": "pending-review",
+  "scope": "synthetic low-voltage teaching only",
+  "generatedAt": "2026-12-26T10:08:48.146Z",
+  "release": false,
+  "reviewRequired": true,
+  "signature": null,
+  "ticketIssued": false,
+  "board": {
+    "reference": null,
+    "release": false
+  },
+  "actions": [],
+  "import": {
+    "item": {
+      "id": "K7-18",
+      "text": "虚构交班。T492 在 A 路初测偏高。B 路用标准负载实测正常，至今没有换线。参考件 L651 经独立实测正常。L651 已经在 A 路完成本轮复测。便签写着打算把 T492 送 B 路复测，交班时没人能确认执行情况。"
+    },
+    "receipt": {
+      "status": "completed",
+      "business_output": "{\"id\":\"K7-18\",\"initial\":{\"id\":\"T492\",\"channel\":\"A\",\"quote\":\"T492 在 A 路初测偏高。\"},\"backup\":{\"channel\":\"B\",\"state\":\"yes\",\"quote\":\"B 路用标准负载实测正常，至今没有换线。\"},\"reference\":{\"id\":\"L651\",\"state\":\"yes\",\"quote\":\"参考件 L651 经独立实测正常。\"},\"cross\":{\"id\":\"T492\",\"channel\":\"B\",\"state\":\"unknown\",\"quote\":\"便签写着打算把 T492 送 B 路复测，交班时没人能确认执行情况。\"},\"reference_original\":{\"id\":\"L651\",\"channel\":\"A\",\"state\":\"done\",\"quote\":\"L651 已经在 A 路完成本轮复测。\"}}",
+      "provenance": "host-agent-supplied",
+      "returned_model_identifiers": [],
+      "providerIdentityVerified": false,
+      "source_sha256": "3322e5b51fa9393852064f9ec6be9dcec556bcc6b50814cc114c3a38af7947b1",
+      "input_sha256": "9a3a0f744c67c30685cc19f8e911976850eb9c76a2a694622879cc04918e9fb9",
+      "business_sha256": "0fed72daadb7164a6a71712a1e0428c4f3bccb9d502d30a1906fbbf75abcf396"
+    }
+  },
+  "inspection": {
+    "source": {
+      "id": "K7-18",
+      "text": "虚构交班。T492 在 A 路初测偏高。B 路用标准负载实测正常，至今没有换线。参考件 L651 经独立实测正常。L651 已经在 A 路完成本轮复测。便签写着打算把 T492 送 B 路复测，交班时没人能确认执行情况。"
+    },
+    "metadata": {
+      "recordId": "K7-18",
+      "providerReportedModels": [],
+      "actualRequestModel": null,
+      "requestEcho": null,
+      "inputSha": "9a3a0f744c67c30685cc19f8e911976850eb9c76a2a694622879cc04918e9fb9",
+      "businessSha256": "0fed72daadb7164a6a71712a1e0428c4f3bccb9d502d30a1906fbbf75abcf396",
+      "sourceSha256": "3322e5b51fa9393852064f9ec6be9dcec556bcc6b50814cc114c3a38af7947b1",
+      "providerIdentityVerified": false,
+      "provenance": "importer-supplied draft; not proven to come from model"
+    },
+    "initial": {
+      "anomaly": {
+        "id": "T492",
+        "channel": "A",
+        "quote": "T492 在 A 路初测偏高。"
+      },
+      "backup": {
+        "channel": "B",
+        "eligible": "yes",
+        "quote": "B 路用标准负载实测正常，至今没有换线。"
+      },
+      "reference": {
+        "id": "L651",
+        "normal": "yes",
+        "quote": "参考件 L651 经独立实测正常。"
+      },
+      "sampleTest": {
+        "id": "T492",
+        "channel": "B",
+        "state": "unknown",
+        "quote": "便签写着打算把 T492 送 B 路复测，交班时没人能确认执行情况。"
+      },
+      "referenceTest": {
+        "id": "L651",
+        "channel": "A",
+        "state": "done",
+        "quote": "L651 已经在 A 路完成本轮复测。"
+      }
+    },
+    "fields": [
+      "anomaly",
+      "backup",
+      "reference",
+      "sampleTest",
+      "referenceTest"
+    ],
+    "matrix": {
+      "columns": [
+        "A",
+        "B"
+      ],
+      "rows": [
+        {
+          "id": "T492",
+          "cells": {
+            "A": {
+              "status": "initial-abnormal",
+              "quote": "T492 在 A 路初测偏高。"
+            },
+            "B": {
+              "status": "unknown",
+              "quote": "便签写着打算把 T492 送 B 路复测，交班时没人能确认执行情况。"
+            }
+          }
+        },
+        {
+          "id": "L651",
+          "cells": {
+            "B": {
+              "status": "not-recorded-not-required",
+              "quote": null
+            },
+            "A": {
+              "status": "done",
+              "quote": "L651 已经在 A 路完成本轮复测。"
+            }
+          },
+          "independentNormalQuote": "参考件 L651 经独立实测正常。"
+        }
+      ]
+    },
+    "temporalEvidence": null,
+    "replayReceipt": {
+      "replay": false,
+      "origin": "importer-supplied draft; not proven to come from model",
+      "providerReportedModel": [],
+      "wallSeconds": null,
+      "httpStatus": null,
+      "rawBusinessSha256": "0fed72daadb7164a6a71712a1e0428c4f3bccb9d502d30a1906fbbf75abcf396",
+      "reviewSha256": null
+    },
+    "release": false,
+    "reviewRequired": true,
+    "signature": null
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "id": "K7-42",
+  "initial": {"id":"C671","channel":"B","quote":"C671 在 B 路初测偏高。"},
+  "backup": {"channel":"A","state":"yes","quote":"A 路刚用标准负载实测合格，接线保持不变。"},
+  "reference": {"id":"P830","state":"yes","quote":"对照件 P830 在独立台位实测正常。"},
+  "cross": {"id":"C671","channel":"A","state":"missing","quote":"交班人确认 C671 这轮尚未在 A 路复测。"},
+  "reference_original": {"id":"P830","channel":"B","state":"done","quote":"P830 在 B 路本轮已经复测，数字还没抄。"}
+}

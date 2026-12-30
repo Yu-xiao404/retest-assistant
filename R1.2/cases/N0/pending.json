@@ -1,0 +1,133 @@
+{
+  "schema": "retest-host-draft-v1",
+  "source": "host-agent-supplied; runtime model identity not independently verified",
+  "status": "pending-review",
+  "scope": "synthetic low-voltage teaching only",
+  "generatedAt": "2026-12-23T03:46:06.902Z",
+  "release": false,
+  "reviewRequired": true,
+  "signature": null,
+  "ticketIssued": false,
+  "board": {
+    "reference": null,
+    "release": false
+  },
+  "actions": [],
+  "import": {
+    "item": {
+      "id": "Z-645",
+      "text": "低压教学台本次交接：送检件A29在A路初次读数偏高。B路刚用标准负载实测合格，保持当前接线。留作对照的Y74在独立工位实测正常。A29本次明确还没有在B路做交叉复测。Y74已经在A路实际复测，读数仍未录入表格。"
+    },
+    "receipt": {
+      "status": "completed",
+      "business_output": "{\"id\":\"Z-645\",\"initial\":{\"id\":\"A29\",\"channel\":\"A\",\"quote\":\"送检件A29在A路初次读数偏高\"},\"backup\":{\"channel\":\"B\",\"state\":\"yes\",\"quote\":\"B路刚用标准负载实测合格，保持当前接线\"},\"reference\":{\"id\":\"Y74\",\"state\":\"yes\",\"quote\":\"留作对照的Y74在独立工位实测正常\"},\"cross\":{\"id\":\"A29\",\"channel\":\"B\",\"state\":\"missing\",\"quote\":\"A29本次明确还没有在B路做交叉复测\"},\"reference_original\":{\"id\":\"Y74\",\"channel\":\"A\",\"state\":\"done\",\"quote\":\"Y74已经在A路实际复测，读数仍未录入表格\"}}",
+      "provenance": "host-agent-supplied",
+      "returned_model_identifiers": [],
+      "providerIdentityVerified": false,
+      "source_sha256": "2d6e5d54788c25b1bade585569d65af34200eb5ede2d7cc629ff6385307f7a8f",
+      "input_sha256": "5d884829ab40da170471efd90d17ef21a9dcd506d870b5ee3514f6b07d5da9ef",
+      "business_sha256": "ceb63dfb0edd9d630bf5a068ec1d6546d123023d40da548c1456fd9ca9de1be9"
+    }
+  },
+  "inspection": {
+    "source": {
+      "id": "Z-645",
+      "text": "低压教学台本次交接：送检件A29在A路初次读数偏高。B路刚用标准负载实测合格，保持当前接线。留作对照的Y74在独立工位实测正常。A29本次明确还没有在B路做交叉复测。Y74已经在A路实际复测，读数仍未录入表格。"
+    },
+    "metadata": {
+      "recordId": "Z-645",
+      "providerReportedModels": [],
+      "actualRequestModel": null,
+      "requestEcho": null,
+      "inputSha": "5d884829ab40da170471efd90d17ef21a9dcd506d870b5ee3514f6b07d5da9ef",
+      "businessSha256": "ceb63dfb0edd9d630bf5a068ec1d6546d123023d40da548c1456fd9ca9de1be9",
+      "sourceSha256": "2d6e5d54788c25b1bade585569d65af34200eb5ede2d7cc629ff6385307f7a8f",
+      "providerIdentityVerified": false,
+      "provenance": "importer-supplied draft; not proven to come from model"
+    },
+    "initial": {
+      "anomaly": {
+        "id": "A29",
+        "channel": "A",
+        "quote": "送检件A29在A路初次读数偏高"
+      },
+      "backup": {
+        "channel": "B",
+        "eligible": "yes",
+        "quote": "B路刚用标准负载实测合格，保持当前接线"
+      },
+      "reference": {
+        "id": "Y74",
+        "normal": "yes",
+        "quote": "留作对照的Y74在独立工位实测正常"
+      },
+      "sampleTest": {
+        "id": "A29",
+        "channel": "B",
+        "state": "missing",
+        "quote": "A29本次明确还没有在B路做交叉复测"
+      },
+      "referenceTest": {
+        "id": "Y74",
+        "channel": "A",
+        "state": "done",
+        "quote": "Y74已经在A路实际复测，读数仍未录入表格"
+      }
+    },
+    "fields": [
+      "anomaly",
+      "backup",
+      "reference",
+      "sampleTest",
+      "referenceTest"
+    ],
+    "matrix": {
+      "columns": [
+        "A",
+        "B"
+      ],
+      "rows": [
+        {
+          "id": "A29",
+          "cells": {
+            "A": {
+              "status": "initial-abnormal",
+              "quote": "送检件A29在A路初次读数偏高"
+            },
+            "B": {
+              "status": "missing",
+              "quote": "A29本次明确还没有在B路做交叉复测"
+            }
+          }
+        },
+        {
+          "id": "Y74",
+          "cells": {
+            "B": {
+              "status": "not-recorded-not-required",
+              "quote": null
+            },
+            "A": {
+              "status": "done",
+              "quote": "Y74已经在A路实际复测，读数仍未录入表格"
+            }
+          },
+          "independentNormalQuote": "留作对照的Y74在独立工位实测正常"
+        }
+      ]
+    },
+    "temporalEvidence": null,
+    "replayReceipt": {
+      "replay": false,
+      "origin": "importer-supplied draft; not proven to come from model",
+      "providerReportedModel": [],
+      "wallSeconds": null,
+      "httpStatus": null,
+      "rawBusinessSha256": "ceb63dfb0edd9d630bf5a068ec1d6546d123023d40da548c1456fd9ca9de1be9",
+      "reviewSha256": null
+    },
+    "release": false,
+    "reviewRequired": true,
+    "signature": null
+  }
+}

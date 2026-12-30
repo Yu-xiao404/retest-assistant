@@ -1,0 +1,8 @@
+{
+  "id": "K7-18",
+  "initial": {"id":"T492","channel":"A","quote":"T492 在 A 路初测偏高。"},
+  "backup": {"channel":"B","state":"yes","quote":"B 路用标准负载实测正常，至今没有换线。"},
+  "reference": {"id":"L651","state":"yes","quote":"参考件 L651 经独立实测正常。"},
+  "cross": {"id":"T492","channel":"B","state":"unknown","quote":"便签写着打算把 T492 送 B 路复测，交班时没人能确认执行情况。"},
+  "reference_original": {"id":"L651","channel":"A","state":"done","quote":"L651 已经在 A 路完成本轮复测。"}
+}

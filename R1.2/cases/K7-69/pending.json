@@ -1,0 +1,133 @@
+{
+  "schema": "retest-host-draft-v1",
+  "source": "host-agent-supplied; runtime model identity not independently verified",
+  "status": "pending-review",
+  "scope": "synthetic low-voltage teaching only",
+  "generatedAt": "2026-12-26T10:09:14.600Z",
+  "release": false,
+  "reviewRequired": true,
+  "signature": null,
+  "ticketIssued": false,
+  "board": {
+    "reference": null,
+    "release": false
+  },
+  "actions": [],
+  "import": {
+    "item": {
+      "id": "K7-69",
+      "text": "虚构交班。V327 在 A 路初测偏低。B 路在交叉复测前用标准负载实测合格，工况与接线一直未变。备用参考件 D815 在独立工位实测正常。V327 本轮已在有效的 B 路同工况复测，仍偏低。D815 本轮也已在 A 路完成复测，未填读数。"
+    },
+    "receipt": {
+      "status": "completed",
+      "business_output": "{\"id\":\"K7-69\",\"initial\":{\"id\":\"V327\",\"channel\":\"A\",\"quote\":\"V327 在 A 路初测偏低。\"},\"backup\":{\"channel\":\"B\",\"state\":\"yes\",\"quote\":\"B 路在交叉复测前用标准负载实测合格，工况与接线一直未变。\"},\"reference\":{\"id\":\"D815\",\"state\":\"yes\",\"quote\":\"备用参考件 D815 在独立工位实测正常。\"},\"cross\":{\"id\":\"V327\",\"channel\":\"B\",\"state\":\"done\",\"quote\":\"V327 本轮已在有效的 B 路同工况复测，仍偏低。\"},\"reference_original\":{\"id\":\"D815\",\"channel\":\"A\",\"state\":\"done\",\"quote\":\"D815 本轮也已在 A 路完成复测，未填读数。\"}}",
+      "provenance": "host-agent-supplied",
+      "returned_model_identifiers": [],
+      "providerIdentityVerified": false,
+      "source_sha256": "8861f1a1edf6094a369c3fab15e89efbb54376417bcda75d5997844abd2fac6b",
+      "input_sha256": "13c3673a20236cec1a5a5dd0a930e65f6fc5ca616d827939270c98cfe374803e",
+      "business_sha256": "f17b2ea82fb15be9d99763e01ce80659f3e453a7cc7d5e0100391c4390159a82"
+    }
+  },
+  "inspection": {
+    "source": {
+      "id": "K7-69",
+      "text": "虚构交班。V327 在 A 路初测偏低。B 路在交叉复测前用标准负载实测合格，工况与接线一直未变。备用参考件 D815 在独立工位实测正常。V327 本轮已在有效的 B 路同工况复测，仍偏低。D815 本轮也已在 A 路完成复测，未填读数。"
+    },
+    "metadata": {
+      "recordId": "K7-69",
+      "providerReportedModels": [],
+      "actualRequestModel": null,
+      "requestEcho": null,
+      "inputSha": "13c3673a20236cec1a5a5dd0a930e65f6fc5ca616d827939270c98cfe374803e",
+      "businessSha256": "f17b2ea82fb15be9d99763e01ce80659f3e453a7cc7d5e0100391c4390159a82",
+      "sourceSha256": "8861f1a1edf6094a369c3fab15e89efbb54376417bcda75d5997844abd2fac6b",
+      "providerIdentityVerified": false,
+      "provenance": "importer-supplied draft; not proven to come from model"
+    },
+    "initial": {
+      "anomaly": {
+        "id": "V327",
+        "channel": "A",
+        "quote": "V327 在 A 路初测偏低。"
+      },
+      "backup": {
+        "channel": "B",
+        "eligible": "yes",
+        "quote": "B 路在交叉复测前用标准负载实测合格，工况与接线一直未变。"
+      },
+      "reference": {
+        "id": "D815",
+        "normal": "yes",
+        "quote": "备用参考件 D815 在独立工位实测正常。"
+      },
+      "sampleTest": {
+        "id": "V327",
+        "channel": "B",
+        "state": "done",
+        "quote": "V327 本轮已在有效的 B 路同工况复测，仍偏低。"
+      },
+      "referenceTest": {
+        "id": "D815",
+        "channel": "A",
+        "state": "done",
+        "quote": "D815 本轮也已在 A 路完成复测，未填读数。"
+      }
+    },
+    "fields": [
+      "anomaly",
+      "backup",
+      "reference",
+      "sampleTest",
+      "referenceTest"
+    ],
+    "matrix": {
+      "columns": [
+        "A",
+        "B"
+      ],
+      "rows": [
+        {
+          "id": "V327",
+          "cells": {
+            "A": {
+              "status": "initial-abnormal",
+              "quote": "V327 在 A 路初测偏低。"
+            },
+            "B": {
+              "status": "cross-recorded",
+              "quote": "V327 本轮已在有效的 B 路同工况复测，仍偏低。"
+            }
+          }
+        },
+        {
+          "id": "D815",
+          "cells": {
+            "B": {
+              "status": "not-recorded-not-required",
+              "quote": null
+            },
+            "A": {
+              "status": "done",
+              "quote": "D815 本轮也已在 A 路完成复测，未填读数。"
+            }
+          },
+          "independentNormalQuote": "备用参考件 D815 在独立工位实测正常。"
+        }
+      ]
+    },
+    "temporalEvidence": null,
+    "replayReceipt": {
+      "replay": false,
+      "origin": "importer-supplied draft; not proven to come from model",
+      "providerReportedModel": [],
+      "wallSeconds": null,
+      "httpStatus": null,
+      "rawBusinessSha256": "f17b2ea82fb15be9d99763e01ce80659f3e453a7cc7d5e0100391c4390159a82",
+      "reviewSha256": null
+    },
+    "release": false,
+    "reviewRequired": true,
+    "signature": null
+  }
+}

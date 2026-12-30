@@ -1,0 +1,486 @@
+{
+  "version": "2.0.0",
+  "projectId": "d56a23b36b5cf89d3f0108615a4b1f437ec12b6c9bfeece76e920051150d4793",
+  "components": {
+    "8a95b1ee6416bfe9": {
+      "props": {
+        "Add into BOM": "yes",
+        "Convert to PCB": "yes",
+        "Device": "3b880b010da577d7",
+        "Footprint": "a2d741dd77c7588d",
+        "PCB Layer": "Default",
+        "Symbol": "939f5e8f8f2714e8",
+        "Designator": "A1",
+        "Unique ID": "8a95b1ee6416bfe9",
+        "Value": "PROBE",
+        "Name": "PROBE",
+        "Group ID": "",
+        "Channel ID": "$1I1",
+        "Reuse Block": "",
+        "DeviceName": "TP",
+        "FootprintName": "TP_145mil_PTH"
+      },
+      "altLibs": {
+        "devices": [],
+        "footprints": []
+      },
+      "pinInfoMap": {
+        "1": {
+          "name": "1",
+          "number": "1",
+          "net": "A_IN",
+          "pinClass": "",
+          "pinDifferentialPairClass": "",
+          "props": {
+            "Pin Number": "1"
+          }
+        }
+      }
+    },
+    "3f26097443159094": {
+      "props": {
+        "Add into BOM": "yes",
+        "Convert to PCB": "yes",
+        "Device": "d7b52882bdf82c50",
+        "Footprint": "c5b9f9c362c36b36",
+        "PCB Layer": "Default",
+        "Symbol": "1fcd326331ef8d47",
+        "Designator": "R1",
+        "Unique ID": "3f26097443159094",
+        "Value": "100R 1%",
+        "Name": "100R 1%",
+        "Group ID": "",
+        "Channel ID": "$1I2",
+        "Reuse Block": "",
+        "DeviceName": "R",
+        "FootprintName": "AXIAL_P10.16"
+      },
+      "altLibs": {
+        "devices": [],
+        "footprints": []
+      },
+      "pinInfoMap": {
+        "1": {
+          "name": "1",
+          "number": "1",
+          "net": "A_IN",
+          "pinClass": "",
+          "pinDifferentialPairClass": "",
+          "props": {
+            "Pin Number": "1"
+          }
+        },
+        "2": {
+          "name": "2",
+          "number": "2",
+          "net": "A_MID",
+          "pinClass": "",
+          "pinDifferentialPairClass": "",
+          "props": {
+            "Pin Number": "2"
+          }
+        }
+      }
+    },
+    "5568a4676011a248": {
+      "props": {
+        "Add into BOM": "yes",
+        "Convert to PCB": "yes",
+        "Device": "49074d2c076c5247",
+        "Footprint": "d8a7ace79f3dc94e",
+        "PCB Layer": "Default",
+        "Symbol": "2705a7a546125362",
+        "Designator": "JP1",
+        "Unique ID": "5568a4676011a248",
+        "Value": "BYPASS",
+        "Name": "BYPASS",
+        "Group ID": "",
+        "Channel ID": "$1I3",
+        "Reuse Block": "",
+        "DeviceName": "JP",
+        "FootprintName": "HEADER_1X02_P2.54"
+      },
+      "altLibs": {
+        "devices": [],
+        "footprints": []
+      },
+      "pinInfoMap": {
+        "1": {
+          "name": "1",
+          "number": "1",
+          "net": "A_IN",
+          "pinClass": "",
+          "pinDifferentialPairClass": "",
+          "props": {
+            "Pin Number": "1"
+          }
+        },
+        "2": {
+          "name": "2",
+          "number": "2",
+          "net": "A_MID",
+          "pinClass": "",
+          "pinDifferentialPairClass": "",
+          "props": {
+            "Pin Number": "2"
+          }
+        }
+      }
+    },
+    "5b9ece51ee1b7239": {
+      "props": {
+        "Add into BOM": "yes",
+        "Convert to PCB": "yes",
+        "Device": "14ef8f8b8860c562",
+        "Footprint": "98a9388abd301cc3",
+        "PCB Layer": "Default",
+        "Symbol": "6ccb3de28fbf3b69",
+        "Designator": "J1",
+        "Unique ID": "5b9ece51ee1b7239",
+        "Value": "SAMPLE",
+        "Name": "SAMPLE",
+        "Group ID": "",
+        "Channel ID": "$1I4",
+        "Reuse Block": "",
+        "DeviceName": "J",
+        "FootprintName": "SOCKET_1X02_P2.54"
+      },
+      "altLibs": {
+        "devices": [],
+        "footprints": []
+      },
+      "pinInfoMap": {
+        "1": {
+          "name": "1",
+          "number": "1",
+          "net": "A_MID",
+          "pinClass": "",
+          "pinDifferentialPairClass": "",
+          "props": {
+            "Pin Number": "1"
+          }
+        },
+        "2": {
+          "name": "2",
+          "number": "2",
+          "net": "A_OUT",
+          "pinClass": "",
+          "pinDifferentialPairClass": "",
+          "props": {
+            "Pin Number": "2"
+          }
+        }
+      }
+    },
+    "d850f95170495a41": {
+      "props": {
+        "Add into BOM": "yes",
+        "Convert to PCB": "yes",
+        "Device": "3b880b010da577d7",
+        "Footprint": "a2d741dd77c7588d",
+        "PCB Layer": "Default",
+        "Symbol": "939f5e8f8f2714e8",
+        "Designator": "A2",
+        "Unique ID": "d850f95170495a41",
+        "Value": "PROBE",
+        "Name": "PROBE",
+        "Group ID": "",
+        "Channel ID": "$1I5",
+        "Reuse Block": "",
+        "DeviceName": "TP",
+        "FootprintName": "TP_145mil_PTH"
+      },
+      "altLibs": {
+        "devices": [],
+        "footprints": []
+      },
+      "pinInfoMap": {
+        "1": {
+          "name": "1",
+          "number": "1",
+          "net": "A_OUT",
+          "pinClass": "",
+          "pinDifferentialPairClass": "",
+          "props": {
+            "Pin Number": "1"
+          }
+        }
+      }
+    },
+    "1e07947c74703467": {
+      "props": {
+        "Add into BOM": "yes",
+        "Convert to PCB": "yes",
+        "Device": "3b880b010da577d7",
+        "Footprint": "a2d741dd77c7588d",
+        "PCB Layer": "Default",
+        "Symbol": "939f5e8f8f2714e8",
+        "Designator": "B1",
+        "Unique ID": "1e07947c74703467",
+        "Value": "PROBE",
+        "Name": "PROBE",
+        "Group ID": "",
+        "Channel ID": "$1I6",
+        "Reuse Block": "",
+        "DeviceName": "TP",
+        "FootprintName": "TP_145mil_PTH"
+      },
+      "altLibs": {
+        "devices": [],
+        "footprints": []
+      },
+      "pinInfoMap": {
+        "1": {
+          "name": "1",
+          "number": "1",
+          "net": "B_IN",
+          "pinClass": "",
+          "pinDifferentialPairClass": "",
+          "props": {
+            "Pin Number": "1"
+          }
+        }
+      }
+    },
+    "093fe89cd6ec7d09": {
+      "props": {
+        "Add into BOM": "yes",
+        "Convert to PCB": "yes",
+        "Device": "d7b52882bdf82c50",
+        "Footprint": "c5b9f9c362c36b36",
+        "PCB Layer": "Default",
+        "Symbol": "1fcd326331ef8d47",
+        "Designator": "R2",
+        "Unique ID": "093fe89cd6ec7d09",
+        "Value": "100R 1%",
+        "Name": "100R 1%",
+        "Group ID": "",
+        "Channel ID": "$1I7",
+        "Reuse Block": "",
+        "DeviceName": "R",
+        "FootprintName": "AXIAL_P10.16"
+      },
+      "altLibs": {
+        "devices": [],
+        "footprints": []
+      },
+      "pinInfoMap": {
+        "1": {
+          "name": "1",
+          "number": "1",
+          "net": "B_IN",
+          "pinClass": "",
+          "pinDifferentialPairClass": "",
+          "props": {
+            "Pin Number": "1"
+          }
+        },
+        "2": {
+          "name": "2",
+          "number": "2",
+          "net": "B_MID",
+          "pinClass": "",
+          "pinDifferentialPairClass": "",
+          "props": {
+            "Pin Number": "2"
+          }
+        }
+      }
+    },
+    "4b923269e1b74dcb": {
+      "props": {
+        "Add into BOM": "yes",
+        "Convert to PCB": "yes",
+        "Device": "49074d2c076c5247",
+        "Footprint": "d8a7ace79f3dc94e",
+        "PCB Layer": "Default",
+        "Symbol": "2705a7a546125362",
+        "Designator": "JP2",
+        "Unique ID": "4b923269e1b74dcb",
+        "Value": "BYPASS",
+        "Name": "BYPASS",
+        "Group ID": "",
+        "Channel ID": "$1I8",
+        "Reuse Block": "",
+        "DeviceName": "JP",
+        "FootprintName": "HEADER_1X02_P2.54"
+      },
+      "altLibs": {
+        "devices": [],
+        "footprints": []
+      },
+      "pinInfoMap": {
+        "1": {
+          "name": "1",
+          "number": "1",
+          "net": "B_IN",
+          "pinClass": "",
+          "pinDifferentialPairClass": "",
+          "props": {
+            "Pin Number": "1"
+          }
+        },
+        "2": {
+          "name": "2",
+          "number": "2",
+          "net": "B_MID",
+          "pinClass": "",
+          "pinDifferentialPairClass": "",
+          "props": {
+            "Pin Number": "2"
+          }
+        }
+      }
+    },
+    "d5ea3b9a0bb3851b": {
+      "props": {
+        "Add into BOM": "yes",
+        "Convert to PCB": "yes",
+        "Device": "14ef8f8b8860c562",
+        "Footprint": "98a9388abd301cc3",
+        "PCB Layer": "Default",
+        "Symbol": "6ccb3de28fbf3b69",
+        "Designator": "J2",
+        "Unique ID": "d5ea3b9a0bb3851b",
+        "Value": "SAMPLE",
+        "Name": "SAMPLE",
+        "Group ID": "",
+        "Channel ID": "$1I9",
+        "Reuse Block": "",
+        "DeviceName": "J",
+        "FootprintName": "SOCKET_1X02_P2.54"
+      },
+      "altLibs": {
+        "devices": [],
+        "footprints": []
+      },
+      "pinInfoMap": {
+        "1": {
+          "name": "1",
+          "number": "1",
+          "net": "B_MID",
+          "pinClass": "",
+          "pinDifferentialPairClass": "",
+          "props": {
+            "Pin Number": "1"
+          }
+        },
+        "2": {
+          "name": "2",
+          "number": "2",
+          "net": "B_OUT",
+          "pinClass": "",
+          "pinDifferentialPairClass": "",
+          "props": {
+            "Pin Number": "2"
+          }
+        }
+      }
+    },
+    "3e70e15b7115e38f": {
+      "props": {
+        "Add into BOM": "yes",
+        "Convert to PCB": "yes",
+        "Device": "3b880b010da577d7",
+        "Footprint": "a2d741dd77c7588d",
+        "PCB Layer": "Default",
+        "Symbol": "939f5e8f8f2714e8",
+        "Designator": "B2",
+        "Unique ID": "3e70e15b7115e38f",
+        "Value": "PROBE",
+        "Name": "PROBE",
+        "Group ID": "",
+        "Channel ID": "$1I10",
+        "Reuse Block": "",
+        "DeviceName": "TP",
+        "FootprintName": "TP_145mil_PTH"
+      },
+      "altLibs": {
+        "devices": [],
+        "footprints": []
+      },
+      "pinInfoMap": {
+        "1": {
+          "name": "1",
+          "number": "1",
+          "net": "B_OUT",
+          "pinClass": "",
+          "pinDifferentialPairClass": "",
+          "props": {
+            "Pin Number": "1"
+          }
+        }
+      }
+    }
+  },
+  "designRule": {
+    "trackPhysics": {
+      "copperThickness1oz": {
+        "name": "copperThickness1oz",
+        "isDefault": true,
+        "unit": "mm",
+        "strokeValue": {
+          "common": {
+            "min": 0.127,
+            "max": 2.54,
+            "default": 0.254
+          }
+        }
+      },
+      "copperThickness2oz": {
+        "name": "copperThickness2oz",
+        "isDefault": false,
+        "unit": "mm",
+        "strokeValue": {
+          "common": {
+            "min": 0.203,
+            "max": 2.54,
+            "default": 0.254
+          }
+        }
+      }
+    },
+    "netRule": {
+      "A_IN": {
+        "net": "A_IN",
+        "ruleMap": {
+          "TrackPhysics": ""
+        }
+      },
+      "A_MID": {
+        "net": "A_MID",
+        "ruleMap": {
+          "TrackPhysics": ""
+        }
+      },
+      "A_OUT": {
+        "net": "A_OUT",
+        "ruleMap": {
+          "TrackPhysics": ""
+        }
+      },
+      "B_IN": {
+        "net": "B_IN",
+        "ruleMap": {
+          "TrackPhysics": ""
+        }
+      },
+      "B_MID": {
+        "net": "B_MID",
+        "ruleMap": {
+          "TrackPhysics": ""
+        }
+      },
+      "B_OUT": {
+        "net": "B_OUT",
+        "ruleMap": {
+          "TrackPhysics": ""
+        }
+      }
+    }
+  },
+  "differentialPair": {},
+  "netClass": {},
+  "equalLengthNetGroup": {},
+  "differentialPairGroups": {}
+}

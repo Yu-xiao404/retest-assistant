@@ -1,0 +1,74 @@
+{
+  "item": {
+    "id": "PUBLIC-R1-F18",
+    "text": "虚构教学台交班：样件F18在B通道初测偏高，换到经标准负载确认正常的A通道后，F18已在A实测，读数正常。参考件G24已独立确认正常，交班前还没把G24接回B通道测。"
+  },
+  "receipt": {
+    "index": 1,
+    "input_sha256": "77013dbb3af67a7abfdf0694c356fb8f5a3ad686ea3578895c6bd17cd9816649",
+    "input_bytes": 2414,
+    "cli_input_limit_bytes": 16384,
+    "business_output": "{\"id\":\"PUBLIC-R1-F18\",\"initial\":{\"id\":\"F18\",\"channel\":\"B\",\"quote\":\"样件F18在B通道初测偏高\"},\"backup\":{\"channel\":\"A\",\"state\":\"yes\",\"quote\":\"换到经标准负载确认正常的A通道后\"},\"reference\":{\"id\":\"G24\",\"state\":\"yes\",\"quote\":\"参考件G24已独立确认正常\"},\"cross\":{\"id\":\"F18\",\"channel\":\"A\",\"state\":\"done\",\"quote\":\"F18已在A实测，读数正常\"},\"reference_original\":{\"id\":\"G24\",\"channel\":\"B\",\"state\":\"missing\",\"quote\":\"交班前还没把G24接回B通道测。\"}}",
+    "status": "completed",
+    "requested_model_echo": "gpt-6.1-sol",
+    "elapsed_s": 18.45,
+    "input_tokens": 10683,
+    "output_tokens": 155,
+    "exit_code": 0,
+    "elapsed_wall_s": 18.5,
+    "network": {
+      "actual_request_model": "gpt-6-astra",
+      "http_status": 200
+    },
+    "returned_model_identifiers": [
+      "gpt-6-astra"
+    ],
+    "model_identity_note": "response model identifier, if present, is a provider report, not independently authenticated; requested_model_echo is not actual backend identity",
+    "cli_stdout_chars": 595,
+    "cli_stderr_chars": 0
+  },
+  "review": {
+    "id": "PUBLIC-R1-F18",
+    "release": false,
+    "reviewRequired": true,
+    "action": "dispatch",
+    "actions": [
+      {
+        "role": "reference",
+        "id": "G24",
+        "channel": "B"
+      }
+    ],
+    "issues": [],
+    "prediction": {
+      "id": "PUBLIC-R1-F18",
+      "initial": {
+        "id": "F18",
+        "channel": "B",
+        "quote": "样件F18在B通道初测偏高"
+      },
+      "backup": {
+        "channel": "A",
+        "state": "yes",
+        "quote": "换到经标准负载确认正常的A通道后"
+      },
+      "reference": {
+        "id": "G24",
+        "state": "yes",
+        "quote": "参考件G24已独立确认正常"
+      },
+      "cross": {
+        "id": "F18",
+        "channel": "A",
+        "state": "done",
+        "quote": "F18已在A实测，读数正常"
+      },
+      "reference_original": {
+        "id": "G24",
+        "channel": "B",
+        "state": "missing",
+        "quote": "交班前还没把G24接回B通道测。"
+      }
+    }
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "id": "K7-69",
+  "initial": {"id":"V327","channel":"A","quote":"V327 在 A 路初测偏低。"},
+  "backup": {"channel":"B","state":"yes","quote":"B 路在交叉复测前用标准负载实测合格，工况与接线一直未变。"},
+  "reference": {"id":"D815","state":"yes","quote":"备用参考件 D815 在独立工位实测正常。"},
+  "cross": {"id":"V327","channel":"B","state":"done","quote":"V327 本轮已在有效的 B 路同工况复测，仍偏低。"},
+  "reference_original": {"id":"D815","channel":"A","state":"done","quote":"D815 本轮也已在 A 路完成复测，未填读数。"}
+}

@@ -1,0 +1,65 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>复测核对 · 本机宿主待核草稿</title>
+<style>
+:root{color-scheme:light;--bg:#fff;--ink:#161a1c;--mute:#636a6e;--line:#dde1e2;--act:#00675a;--on:#fff;--warn:#8a5000;--wbg:#fff3da;--ok:#1a9255;--red:#c53030;--rbg:#fdeaea}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--ok:#4cd08a;--red:#ff7b72;--rbg:#3a1d1d;--bg:#121516;--ink:#eef1f2;--mute:#9aa3a7;--line:#2d3336;--act:#5fd3bd;--on:#06231e;--warn:#ffc466;--wbg:#33270f}}
+:root[data-theme=dark]{color-scheme:dark;--ok:#4cd08a;--red:#ff7b72;--rbg:#3a1d1d;--bg:#121516;--ink:#eef1f2;--mute:#9aa3a7;--line:#2d3336;--act:#5fd3bd;--on:#06231e;--warn:#ffc466;--wbg:#33270f}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,"PingFang SC","Noto Sans CJK SC",sans-serif}
+main{max-width:600px;margin:auto;padding:env(safe-area-inset-top,0px) 20px 180px}
+header,footer{display:flex;justify-content:space-between;align-items:center;gap:8px;color:var(--mute);font-size:13px}
+header{padding:8px 0}button,select,a{font:inherit;color:inherit;background:none;border:0;cursor:pointer;min-height:44px}
+select{font-size:14px;color:var(--mute);max-width:60%}
+#overview{padding:12px 0 18px;border-bottom:2px solid var(--ink)}#parts{font-size:14px;color:var(--mute)}
+h1{margin:2px 0;font-size:30px;line-height:1.3}#hint{margin:0;color:var(--mute)}
+.warn h1{color:var(--warn)}.warn #hint{color:var(--ink);font-size:19px}.done h1{font-size:40px;color:var(--act)}
+ol{list-style:none;margin:0;padding:0}li{border-bottom:1px solid var(--line);padding:2px 0}
+.top{display:flex;align-items:center;gap:10px;width:100%;min-height:48px;padding:0;text-align:left}
+.mark{width:22px;font-weight:700}.label{flex:1}.val{font-size:14px;color:var(--mute)}
+.todo{color:var(--mute)}.open{color:var(--ink)}.open .label{font-weight:700;font-size:18px}
+#next{display:inline-flex;align-items:center;white-space:nowrap}
+.redo{font-size:13px;color:var(--mute);text-decoration:underline;padding:0 0 0 8px}
+.soft .mark,.soft .val,.bad .mark{color:var(--warn);font-weight:700}
+button,a,summary{-webkit-tap-highlight-color:transparent;transition:transform .12s,filter .12s,background-color .2s}
+#bar button:active,#bar a:active{transform:scale(.96);filter:brightness(.88)}.top:active,.redo:active,#more:active,select:active{filter:brightness(.6)}
+#meter i{overflow:hidden}#meter b{display:block;height:100%;transform:scaleX(0);transform-origin:left;transition:transform .5s cubic-bezier(.3,.7,.2,1),background-color .25s}
+#meter .ok b{transform:none;background:var(--ok)}#meter .bad b{transform:none;background:var(--red)}
+.err h1,li.bad .mark{color:var(--red)!important}li.bad{background:var(--rbg)!important}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+#meter{display:flex;gap:4px;margin-top:14px}#meter i{flex:1;height:6px;border-radius:3px;background:var(--line)}
+#more{width:100%;text-align:left;padding:0;border-bottom:1px solid var(--line);color:var(--mute)}[hidden]{display:none!important}li.open{scroll-margin-bottom:170px}
+.quote{text-wrap:pretty;margin:0 0 14px 32px;font-size:20px;line-height:1.6;font-weight:500}
+li.bad,li.flag{background:var(--wbg);margin:0 -20px;padding:2px 20px}
+dl{display:grid;grid-template-columns:4em 1fr;gap:6px;margin:14px 0 4px;font-size:22px;font-weight:650}dt{color:var(--mute);font-size:14px;font-weight:400;align-self:center}dd{margin:0}
+.note{font-size:13px;color:var(--mute);margin:0 0 14px}#receipt:empty,#bar:empty{display:none}#receipt{border-bottom:1px solid var(--line)}
+#bar{position:fixed;left:0;right:0;bottom:0;max-width:600px;margin:auto;display:flex;flex-wrap:wrap;gap:10px;padding:12px 20px calc(12px + env(safe-area-inset-bottom,0px));background:var(--bg);border-top:1px solid var(--line)}
+#bar p{width:100%;margin:0;font-size:14px;color:var(--mute)}
+#bar button,#bar a{flex:1;min-height:52px;border:1.5px solid var(--act);border-radius:8px;color:var(--act);font-weight:650;display:flex;align-items:center;justify-content:center;text-decoration:none}
+#bar .main{flex:2.5;background:var(--act);color:var(--on)}#bar [aria-pressed=true]{background:var(--rbg);border-color:var(--red);color:var(--red)}
+button:disabled{opacity:.4;cursor:default}details{padding:6px 0}summary{min-height:44px;line-height:44px}
+
+/* Live UI adaptation of preserved R1.1 Sonnet v3 visual stylesheet. */
+h2{font-size:18px;margin:6px 0}textarea,input{font:inherit;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);padding:10px;width:100%}textarea{min-height:100px}label{display:block;margin:8px 0}input[type=checkbox]{width:auto}
+section{margin-bottom:14px}#current{padding:12px 0;border-bottom:1px solid var(--line)}
+#current button,#extract,#dispute,#receipt button,#receipt a{font:inherit;border:1px solid var(--act);color:var(--act);padding:10px;border-radius:8px;text-decoration:none}
+#extract.main,#receipt button.main,#receipt a.main{background:var(--act);color:var(--on)}
+#current .quote{margin:12px 0;border-left:3px solid var(--act);padding:0 0 0 12px;color:var(--ink)}
+#choices{position:fixed;left:0;right:0;bottom:0;max-width:600px;margin:auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;padding:12px 20px calc(12px + env(safe-area-inset-bottom,0px));background:var(--bg);border-top:1px solid var(--line);z-index:10}
+#choices button{min-height:48px;margin:0;font-weight:650;white-space:normal}#choices #disputeCurrent{border-color:var(--red);color:var(--red)}
+#list .row{display:flex;gap:10px;align-items:center;border-bottom:1px solid var(--line);width:100%;padding:9px 0;text-align:left}#list .row span:nth-child(2){flex:1}#list .row small{color:var(--mute)}#list .row.active{font-weight:700}#list .row.checked span:first-child{color:var(--ok)}
+#issue{color:var(--warn)}#overview,#current,#source,#receipt{overflow-wrap:anywhere}#receipt pre{white-space:pre-wrap;overflow-wrap:anywhere}#receipt > *{margin-bottom:8px}#modelStatus{color:var(--mute)}#inputPanel{border-bottom:1px solid var(--line);padding-bottom:10px}
+#progress{font-size:14px;color:var(--mute)}
+@media(max-width:370px){main{padding-left:12px;padding-right:12px}#choices{padding-left:12px;padding-right:12px;grid-template-columns:repeat(2,minmax(0,1fr))}h1{font-size:25px}.done h1{font-size:30px}}
+
+#meter .pending b{transform:none;background:var(--warn)}#list .row.checked span:first-child{color:var(--mute)}#list .row.checked.verified span:first-child{color:var(--ok)}
+</style></head><body>
+<main>
+<header><b><svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#006e62"/><path d="M7 10h10l3 3M7 21h6l4-4 3 3 6-7" stroke="white" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="7" cy="10" r="2" fill="white"/><circle cx="7" cy="21" r="2" fill="white"/></svg>复测核对</b><span>仅本机宿主文件</span></header>
+<p id="modelStatus" aria-live="polite">读取宿主待核文件…</p><p class="note">本机宿主代理提供候选，模型身份未独立核验；无实时模型请求。请核原话；只用于虚构训练。</p>
+<section id="overview" aria-live="polite"><h1>读取待核草稿</h1><p>模型候选不等于事实，未核对不出测点。</p></section>
+<p role="alert" id="issue"></p>
+<section id="current" hidden></section>
+<section id="receipt" hidden></section>
+<section id="list" aria-label="核对清单"></section>
+<details id="source" hidden><summary>交班全文</summary><p></p></details><section id="rejectBox" hidden><button id="dispute">建议与原话不符</button><p>有疑问与确认错误不是同一回事；按下将撤销当前模型建议，不给测点。</p></section>
+<footer><span>本机宿主导入　虚构练习 · 未签认 · 不放行</span></footer>
+</main><script src="/host-review.js"></script></body></html>

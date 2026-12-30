@@ -1,0 +1,8 @@
+{
+  "id":"Z-645",
+  "initial":{"id":"A29","channel":"A","quote":"送检件A29在A路初次读数偏高"},
+  "backup":{"channel":"B","state":"yes","quote":"B路刚用标准负载实测合格，保持当前接线"},
+  "reference":{"id":"Y74","state":"yes","quote":"留作对照的Y74在独立工位实测正常"},
+  "cross":{"id":"A29","channel":"B","state":"missing","quote":"A29本次明确还没有在B路做交叉复测"},
+  "reference_original":{"id":"Y74","channel":"A","state":"done","quote":"Y74已经在A路实际复测，读数仍未录入表格"}
+}

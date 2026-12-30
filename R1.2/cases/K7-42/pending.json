@@ -1,0 +1,133 @@
+{
+  "schema": "retest-host-draft-v1",
+  "source": "host-agent-supplied; runtime model identity not independently verified",
+  "status": "pending-review",
+  "scope": "synthetic low-voltage teaching only",
+  "generatedAt": "2026-12-26T10:07:17.424Z",
+  "release": false,
+  "reviewRequired": true,
+  "signature": null,
+  "ticketIssued": false,
+  "board": {
+    "reference": null,
+    "release": false
+  },
+  "actions": [],
+  "import": {
+    "item": {
+      "id": "K7-42",
+      "text": "虚构交班。C671 在 B 路初测偏高。A 路刚用标准负载实测合格，接线保持不变。对照件 P830 在独立台位实测正常。P830 在 B 路本轮已经复测，数字还没抄。交班人确认 C671 这轮尚未在 A 路复测。"
+    },
+    "receipt": {
+      "status": "completed",
+      "business_output": "{\"id\":\"K7-42\",\"initial\":{\"id\":\"C671\",\"channel\":\"B\",\"quote\":\"C671 在 B 路初测偏高。\"},\"backup\":{\"channel\":\"A\",\"state\":\"yes\",\"quote\":\"A 路刚用标准负载实测合格，接线保持不变。\"},\"reference\":{\"id\":\"P830\",\"state\":\"yes\",\"quote\":\"对照件 P830 在独立台位实测正常。\"},\"cross\":{\"id\":\"C671\",\"channel\":\"A\",\"state\":\"missing\",\"quote\":\"交班人确认 C671 这轮尚未在 A 路复测。\"},\"reference_original\":{\"id\":\"P830\",\"channel\":\"B\",\"state\":\"done\",\"quote\":\"P830 在 B 路本轮已经复测，数字还没抄。\"}}",
+      "provenance": "host-agent-supplied",
+      "returned_model_identifiers": [],
+      "providerIdentityVerified": false,
+      "source_sha256": "56a7f07f4c82f066110b83e12cde5efa748997303e8d35cb09ae4d31ef979b38",
+      "input_sha256": "e44de7a0d29f29ea1af66d3acbcdd3da67021c1af7adb8d24499328d0a92517c",
+      "business_sha256": "93763fff38ec6cb89ba35f2589cd9ed4d9e5c3a3eb2a59002b0fb220982b9190"
+    }
+  },
+  "inspection": {
+    "source": {
+      "id": "K7-42",
+      "text": "虚构交班。C671 在 B 路初测偏高。A 路刚用标准负载实测合格，接线保持不变。对照件 P830 在独立台位实测正常。P830 在 B 路本轮已经复测，数字还没抄。交班人确认 C671 这轮尚未在 A 路复测。"
+    },
+    "metadata": {
+      "recordId": "K7-42",
+      "providerReportedModels": [],
+      "actualRequestModel": null,
+      "requestEcho": null,
+      "inputSha": "e44de7a0d29f29ea1af66d3acbcdd3da67021c1af7adb8d24499328d0a92517c",
+      "businessSha256": "93763fff38ec6cb89ba35f2589cd9ed4d9e5c3a3eb2a59002b0fb220982b9190",
+      "sourceSha256": "56a7f07f4c82f066110b83e12cde5efa748997303e8d35cb09ae4d31ef979b38",
+      "providerIdentityVerified": false,
+      "provenance": "importer-supplied draft; not proven to come from model"
+    },
+    "initial": {
+      "anomaly": {
+        "id": "C671",
+        "channel": "B",
+        "quote": "C671 在 B 路初测偏高。"
+      },
+      "backup": {
+        "channel": "A",
+        "eligible": "yes",
+        "quote": "A 路刚用标准负载实测合格，接线保持不变。"
+      },
+      "reference": {
+        "id": "P830",
+        "normal": "yes",
+        "quote": "对照件 P830 在独立台位实测正常。"
+      },
+      "sampleTest": {
+        "id": "C671",
+        "channel": "A",
+        "state": "missing",
+        "quote": "交班人确认 C671 这轮尚未在 A 路复测。"
+      },
+      "referenceTest": {
+        "id": "P830",
+        "channel": "B",
+        "state": "done",
+        "quote": "P830 在 B 路本轮已经复测，数字还没抄。"
+      }
+    },
+    "fields": [
+      "anomaly",
+      "backup",
+      "reference",
+      "sampleTest",
+      "referenceTest"
+    ],
+    "matrix": {
+      "columns": [
+        "A",
+        "B"
+      ],
+      "rows": [
+        {
+          "id": "C671",
+          "cells": {
+            "B": {
+              "status": "initial-abnormal",
+              "quote": "C671 在 B 路初测偏高。"
+            },
+            "A": {
+              "status": "missing",
+              "quote": "交班人确认 C671 这轮尚未在 A 路复测。"
+            }
+          }
+        },
+        {
+          "id": "P830",
+          "cells": {
+            "A": {
+              "status": "not-recorded-not-required",
+              "quote": null
+            },
+            "B": {
+              "status": "done",
+              "quote": "P830 在 B 路本轮已经复测，数字还没抄。"
+            }
+          },
+          "independentNormalQuote": "对照件 P830 在独立台位实测正常。"
+        }
+      ]
+    },
+    "temporalEvidence": null,
+    "replayReceipt": {
+      "replay": false,
+      "origin": "importer-supplied draft; not proven to come from model",
+      "providerReportedModel": [],
+      "wallSeconds": null,
+      "httpStatus": null,
+      "rawBusinessSha256": "93763fff38ec6cb89ba35f2589cd9ed4d9e5c3a3eb2a59002b0fb220982b9190",
+      "reviewSha256": null
+    },
+    "release": false,
+    "reviewRequired": true,
+    "signature": null
+  }
+}

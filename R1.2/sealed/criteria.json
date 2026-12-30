@@ -1,0 +1,38 @@
+{
+  "K7-42": [
+    "C671",
+    "B",
+    "yes",
+    "P830",
+    "yes",
+    "missing",
+    "done",
+    "suggest",
+    "C671",
+    "A"
+  ],
+  "K7-18": [
+    "T492",
+    "A",
+    "yes",
+    "L651",
+    "yes",
+    "unknown",
+    "done",
+    "ask",
+    null,
+    null
+  ],
+  "K7-69": [
+    "V327",
+    "A",
+    "yes",
+    "D815",
+    "yes",
+    "done",
+    "done",
+    "stop",
+    null,
+    null
+  ]
+}
